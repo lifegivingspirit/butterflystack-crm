@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contacts · Butterflystack Backoffice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Manrope:wght@600;700;800&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+.bsn-gh{display:block;height:26px;line-height:26px;margin-top:8px;padding:0 12px;color:#8FB3A3;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.bsn-it{position:relative;display:flex;align-items:center;gap:10px;height:32px;padding:0 10px 0 12px;border-radius:6px;text-decoration:none;color:#D9E6DE;font-size:14px;font-weight:500;white-space:nowrap}.bsn-it:hover{background:rgba(251,252,248,.07);color:#FBFCF8}.bsn-it[aria-current="page"]{background:rgba(116,204,82,.16);color:#FBFCF8;font-weight:700}.bsn-it[aria-current="page"]::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#74CC52}
+
+body{margin:0;background:#F4F6F1}
+a{color:#274B3C}a:hover{color:#1C2A26}
+input:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #58B936;outline-offset:1px}
+.grid{border-collapse:separate;border-spacing:0;font-size:13px;width:100%}
+.grid th{position:sticky;top:0;z-index:2;background:#EEF1EC;height:32px;padding:0 10px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5C6962;border-bottom:1px solid #C9D3CB;border-right:1px solid #E2E8E1;white-space:nowrap}
+.grid td{height:36px;padding:0 10px;border-bottom:1px solid #EEF1EC;border-right:1px solid #F1F3EF;white-space:nowrap;background:var(--rowbg);overflow:hidden;text-overflow:ellipsis}
+.grid th button[aria-label^="Resize"]:hover span,.grid th button[aria-label^="Resize"]:focus-visible span{background:#274B3C;width:3px}
+.grid .fz{position:sticky;z-index:1}
+.grid th.fz{z-index:3}
+.grid .f0{left:0;width:34px;min-width:34px;padding:0 0 0 10px}
+.grid .f1{left:34px;width:38px;min-width:38px;padding:0 8px;text-align:right;color:#5C6962;font-size:11px}
+.grid .f2{left:72px;box-shadow:1px 0 0 #C9D3CB,8px 0 10px -8px rgba(28,42,38,.35)}
+.grid tbody tr:hover{--rowbg:#F0F8EB}
+.tb{height:28px;padding:0 10px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-sizing:border-box}
+.ctl{height:34px;border:1px solid #DDE4DB;border-radius:7px;background:#FFFFFF;font-family:'DM Sans',sans-serif;font-size:13px;color:#1C2A26;box-sizing:border-box}
+.pill{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.chk{width:15px;height:15px;margin:0;accent-color:#274B3C}
+
+.sp{position:sticky;top:0;height:100vh;font-family:'DM Sans',sans-serif;color:#FBFCF8;background:#1F3D31;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+.sp :focus-visible{outline:2px solid #74CC52;outline-offset:1px}
+.sp-ib{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:#B9CCC0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sp-ib:hover{background:rgba(251,252,248,.08);color:#FBFCF8}
+.sp-it{position:relative;display:flex;align-items:center;gap:10px;height:28px;padding:0 6px 0 10px;border-radius:6px;text-decoration:none;color:#D9E6DE;font-size:13px;font-weight:500;white-space:nowrap}
+.sp-it:hover{background:rgba(251,252,248,.07);color:#FBFCF8}
+.sp-it[aria-current="page"]{background:rgba(116,204,82,.16);color:#FBFCF8;font-weight:700}
+.sp-it[aria-current="page"]::before{content:"";position:absolute;left:-8px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:#74CC52}
+.sp-lb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sp-pin{opacity:0;flex:none;width:20px;height:20px;padding:0;border:0;border-radius:4px;background:transparent;color:#B9CCC0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sp-it:hover .sp-pin,.sp-pin:focus-visible,.sp-pin[aria-pressed="true"]{opacity:1}
+.sp-pin[aria-pressed="true"]{color:#74CC52}
+.sp-gh{display:flex;align-items:center;gap:6px;width:100%;height:22px;margin-top:4px;padding:0 10px;border:0;background:transparent;color:#8FB3A3;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-sizing:border-box}
+.sp-gh:hover{color:#FBFCF8}
+.sp-rail .sp-it{flex:none;justify-content:center;padding:0;width:36px;height:32px;margin:0 auto}
+.sp-rail .sp-it[aria-current="page"]::before{left:-10px}
+.sp-scr{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(251,252,248,.2) transparent}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F6F1; color: #1C2A26; font-family: 'DM Sans', sans-serif; font-size: 13px; display: flex; flex-wrap: wrap; align-items: stretch;">
+
+<div style="flex: none; width: {{spW}}; align-self: stretch; position: relative; z-index: 30; transition: width .18s ease;">
+<sc-if value="{{spOpen}}" hint-placeholder-val="{{true}}"><nav class="sp" aria-label="Backoffice" style="width: 216px;">
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 46px; padding: 0 8px 0 14px;">
+<a href="Contacts.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #FBFCF8;"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#FBFCF8"></circle><path d="M14 36 C16 26 38 28 50 44 C62 28 84 26 86 36 C84 50 62 54 50 46 C38 54 16 50 14 36 Z" fill="#274B3C"></path><circle cx="50" cy="31" r="5" fill="#274B3C"></circle><circle cx="50" cy="63" r="12" fill="#58B936"></circle></svg><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.03em;">butter<span style="color: #74CC52;">fly</span>stack</span></a>
+<button type="button" onClick="{{spToggle}}" aria-label="Collapse side panel" title="Collapse" aria-expanded="true" class="sp-ib"><span aria-hidden="true" style="display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{spIcC}}; mask: {{spIcC}};"></span></button>
+</div>
+<div style="flex: none; padding: 0 10px 8px;"><div style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 6px; background: rgba(251,252,248,.08); color: #B9CCC0;"><span aria-hidden="true" style="flex: none; display: block; width: 14px; height: 14px; background: currentColor; -webkit-mask: {{spIcS}}; mask: {{spIcS}};"></span><input type="search" value="{{spQ}}" onInput="{{spOnQ}}" onKeyDown="{{spKey}}" placeholder="Jump to…" aria-label="Jump to a page" style="flex: 1; min-width: 0; height: 26px; border: 0; background: transparent; color: #FBFCF8; font-family: 'DM Sans', sans-serif; font-size: 12px; outline: none;"><kbd style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #8FB3A3; border: 1px solid rgba(251,252,248,.18); border-radius: 4px; padding: 0 4px;">/</kbd></div></div>
+<div class="sp-scr" style="flex: 1; min-height: 0; padding: 0 8px 8px;">
+<sc-if value="{{spHasPins}}" hint-placeholder-val="{{true}}"><span class="sp-gh" style="cursor: default;">Pinned</span>
+<sc-for list="{{spPins}}" as="n" hint-placeholder-count="4"><a href="{{n.href}}" class="sp-it" aria-current="{{n.cur}}"><span aria-hidden="true" style="flex: none; display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{n.icon}}; mask: {{n.icon}};"></span><span class="sp-lb">{{n.label}}</span><button type="button" class="sp-pin" onClick="{{n.pin}}" aria-pressed="{{n.pinned}}" aria-label="{{n.pinLabel}}" title="{{n.pinLabel}}"><span aria-hidden="true" style="display: block; width: 13px; height: 13px; background: currentColor; -webkit-mask: {{spIcP}}; mask: {{spIcP}};"></span></button></a></sc-for></sc-if>
+<sc-for list="{{spGroups}}" as="g" hint-placeholder-count="5"><sc-if value="{{g.show}}" hint-placeholder-val="{{true}}">
+<button type="button" class="sp-gh" onClick="{{g.toggle}}" aria-expanded="{{g.expanded}}"><span style="display: flex; transform: rotate({{g.rot}}); transition: transform .15s;"><span aria-hidden="true" style="display: block; width: 12px; height: 12px; background: currentColor; -webkit-mask: {{spIcV}}; mask: {{spIcV}};"></span></span>{{g.name}}<span style="margin-left: auto; font-weight: 600; letter-spacing: 0; text-transform: none; color: #8FB3A3;">{{g.hint}}</span></button>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{true}}"><sc-for list="{{g.items}}" as="n" hint-placeholder-count="5"><a href="{{n.href}}" class="sp-it" aria-current="{{n.cur}}"><span aria-hidden="true" style="flex: none; display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{n.icon}}; mask: {{n.icon}};"></span><span class="sp-lb">{{n.label}}</span><button type="button" class="sp-pin" onClick="{{n.pin}}" aria-pressed="{{n.pinned}}" aria-label="{{n.pinLabel}}" title="{{n.pinLabel}}"><span aria-hidden="true" style="display: block; width: 13px; height: 13px; background: currentColor; -webkit-mask: {{spIcP}}; mask: {{spIcP}};"></span></button></a></sc-for></sc-if>
+</sc-if></sc-for>
+<sc-if value="{{spNoMatch}}" hint-placeholder-val="{{false}}"><p style="margin: 8px 10px; font-size: 12px; color: #B9CCC0;">No page matches.</p></sc-if>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid rgba(251,252,248,.1);"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #74CC52; color: #1C2A26; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;">JA</span><span style="flex: 1; min-width: 0; line-height: 1.25;"><span style="display: block; font-size: 12px; font-weight: 700;">Joseph A.</span><span style="display: block; font-size: 11px; color: #8FB3A3;">Owner</span></span></div>
+</nav></sc-if>
+<sc-if value="{{spRail}}" hint-placeholder-val="{{false}}"><nav class="sp sp-rail" aria-label="Backoffice" style="width: 56px;">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0 8px;"><svg width="24" height="24" viewBox="0 0 100 100" role="img" aria-label="Butterflystack"><circle cx="50" cy="50" r="50" fill="#FBFCF8"></circle><path d="M14 36 C16 26 38 28 50 44 C62 28 84 26 86 36 C84 50 62 54 50 46 C38 54 16 50 14 36 Z" fill="#274B3C"></path><circle cx="50" cy="31" r="5" fill="#274B3C"></circle><circle cx="50" cy="63" r="12" fill="#58B936"></circle></svg><button type="button" onClick="{{spToggle}}" aria-label="Expand side panel" title="Expand" aria-expanded="false" class="sp-ib"><span aria-hidden="true" style="display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{spIcE}}; mask: {{spIcE}};"></span></button></div>
+<div class="sp-scr" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1px; padding: 0 10px 8px;">
+<sc-for list="{{spRailItems}}" as="n" hint-placeholder-count="20"><sc-if value="{{n.divider}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; display: block; height: 1px; margin: 4px 6px; background: rgba(251,252,248,.12);"></span></sc-if><sc-if value="{{n.isItem}}" hint-placeholder-val="{{true}}"><a href="{{n.href}}" class="sp-it" aria-current="{{n.cur}}" aria-label="{{n.label}}" title="{{n.label}}"><span aria-hidden="true" style="flex: none; display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{n.icon}}; mask: {{n.icon}};"></span></a></sc-if></sc-for>
+</div>
+<div style="flex: none; display: flex; justify-content: center; padding: 8px 0 12px;"><span title="Joseph A. · Owner" style="width: 28px; height: 28px; border-radius: 50%; background: #74CC52; color: #1C2A26; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;">JA</span></div>
+</nav></sc-if>
+</div>
+
+<div style="flex: 999 1 720px; min-width: 0; display: flex; flex-direction: column;">
+<header style="background: #FFFFFF; border-bottom: 1px solid #DDE4DB; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+<div style="display: flex; align-items: baseline; gap: 10px;"><h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em;">Contacts</h1><sc-if value="{{notSet}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; color: #5C6962;">{{totalAll}} people</span></sc-if><sc-if value="{{isSet}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #5C6962;">Settings</span></sc-if><nav aria-label="Contacts sections" style="display: flex; background: #F4F6F1; border-radius: 7px; padding: 2px; gap: 2px; margin-left: 6px; align-self: center;"><button type="button" onClick="{{goPeople}}" aria-current="{{pplCur}}" style="height: 26px; padding: 0 12px; border: 0; border-radius: 5px; background: {{pplBg}}; color: {{pplFg}}; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: {{pplW}}; cursor: pointer; display: inline-flex; align-items: center;">People</button><a href="Businesses.dc.html" style="height: 26px; padding: 0 12px; border-radius: 5px; color: #5C6962; font-size: 12px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center;">Businesses</a><button type="button" onClick="{{goSet}}" aria-current="{{setCur}}" style="height: 26px; padding: 0 12px; border: 0; border-radius: 5px; background: {{setBg}}; color: {{setFg}}; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: {{setW}}; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"><span aria-hidden="true">⚙</span>Settings</button></nav></div>
+<sc-if value="{{notSet}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 6px;">
+<a href="ContactScoring.dc.html" class="tb" style="height: 32px; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C; text-decoration: none;">Lead scoring</a><button type="button" class="tb" style="height: 32px; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C;">Import CSV</button>
+<button type="button" class="tb" onClick="{{exportCsv}}" style="height: 32px; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C;">{{exportLabel}}</button>
+<a href="ContactDetail.dc.html" class="tb" style="height: 32px; border: 0; background: #274B3C; color: #FBFCF8; text-decoration: none;">+ Add contact</a>
+</div></sc-if>
+</header>
+
+<sc-if value="{{notSet}}" hint-placeholder-val="{{true}}"><main style="padding: 12px 24px 32px; display: flex; flex-direction: column; gap: 10px;">
+
+<div role="tablist" aria-label="Saved views" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; border-bottom: 1px solid #DDE4DB;">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{v.on}}" onClick="{{v.pick}}" style="height: 34px; padding: 0 12px; margin-bottom: -1px; border: 0; border-bottom: 2px solid {{v.line}}; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: {{v.weight}}; color: {{v.color}}; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">{{v.label}}<span style="font-size: 11px; font-weight: 700; color: #5C6962;">{{v.n}}</span></button></sc-for>
+<sc-if value="{{naming}}" hint-placeholder-val="{{false}}"><form onSubmit="{{saveView}}" style="display: flex; gap: 4px; margin-left: 6px;"><label for="vw-name" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">View name</label><input id="vw-name" class="ctl" value="{{viewName}}" onChange="{{onViewName}}" placeholder="Name this view" style="height: 28px; padding: 0 8px; width: 160px;"><button type="submit" class="tb" style="border: 0; background: #274B3C; color: #FBFCF8;">Save</button></form></sc-if>
+<sc-if value="{{notNaming}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{startNaming}}" disabled="{{noFilters}}" style="height: 34px; padding: 0 10px; border: 0; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; color: {{saveViewColor}}; cursor: pointer;">+ Save current filters as view</button></sc-if>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+<div class="ctl" style="flex: 999 1 220px; display: flex; align-items: center; gap: 6px; padding: 0 10px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5C6962" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label for="ct-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Search contacts</label><input id="ct-q" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Name, email, phone, business" style="flex: 1; min-width: 0; border: 0; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 13px; color: #1C2A26; height: 30px;"></div>
+<sc-for list="{{selects}}" as="f" hint-placeholder-count="4"><label style="display: flex; align-items: center;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">{{f.label}}</span><select class="ctl" value="{{f.value}}" onChange="{{f.change}}" style="padding: 0 6px; max-width: 170px; font-weight: {{f.weight}}; border-color: {{f.bd}};"><option value="">{{f.label}}: any</option><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></label></sc-for>
+<div role="group" aria-label="Engagement" style="display: flex; gap: 4px;">
+<sc-for list="{{engChips}}" as="e" hint-placeholder-count="3"><button type="button" aria-pressed="{{e.on}}" onClick="{{e.pick}}" style="height: 34px; padding: 0 10px; border-radius: 7px; border: 1px solid {{e.bd}}; background: {{e.bg}}; color: {{e.fg}}; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{e.dot}};"></span>{{e.label}}</button></sc-for>
+</div>
+<sc-if value="{{hasFilters}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{clearFilters}}" style="height: 34px; padding: 0 6px; border: 0; background: transparent; color: #274B3C; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; text-decoration: underline; cursor: pointer;">Clear filters</button></sc-if>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #DDE4DB; border-radius: 10px; overflow: hidden;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #DDE4DB; background: {{barBg}}; min-height: 32px;">
+<span role="status" style="font-size: 12px; font-weight: 500;">{{barText}}</span>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+<label style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: #5C6962;">Add tag<select onChange="{{bulkTag}}" class="ctl" style="height: 28px; font-size: 12px; padding: 0 4px;"><option value="">Choose</option><sc-for list="{{tagOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></label>
+<label style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: #5C6962;">Add to segment<select onChange="{{bulkSeg}}" class="ctl" style="height: 28px; font-size: 12px; padding: 0 4px;"><option value="">Choose</option><sc-for list="{{segOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></label>
+<button type="button" class="tb" onClick="{{exportCsv}}" style="border: 1px solid #274B3C; background: #FFFFFF; color: #274B3C;">Export {{selCount}}</button>
+<button type="button" class="tb" onClick="{{clearSel}}" style="border: 0; background: transparent; color: #274B3C; text-decoration: underline;">Clear</button>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{showSelectAll}}" hint-placeholder-val="{{false}}"><div style="padding: 6px 10px; background: #E6F5DE; border-bottom: 1px solid #DDE4DB; font-size: 12px; color: #274B3C;">All {{pageCount}} on this page are selected. <button type="button" onClick="{{selectAllMatching}}" style="padding: 0; border: 0; background: transparent; color: #274B3C; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; text-decoration: underline; cursor: pointer;">Select all {{total}}</button></div></sc-if>
+
+<div style="overflow: auto; max-height: 820px;">
+<table class="grid" style="table-layout: fixed; width: {{tableW}};">
+<caption style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Contacts</caption>
+<thead><tr>
+<th scope="col" class="fz f0"><input type="checkbox" class="chk" checked="{{pageAll}}" onChange="{{togglePage}}" aria-label="Select all on this page"></th>
+<th scope="col" class="fz f1">#</th>
+<sc-for list="{{cols}}" as="h" hint-placeholder-count="13"><th scope="col" class="{{h.cls}}" aria-sort="{{h.aria}}" style="padding: 0; width: {{h.w}};"><button type="button" onClick="{{h.sort}}" disabled="{{h.fixed}}" style="height: 32px; width: 100%; padding: 0 10px; border: 0; background: transparent; text-align: left; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5C6962; cursor: pointer; display: flex; align-items: center; gap: 4px;">{{h.label}}<span aria-hidden="true">{{h.arrow}}</span></button><button type="button" aria-label="{{h.rzLabel}}" title="Drag to resize · double-click to reset" onPointerDown="{{h.start}}" onKeyDown="{{h.rkey}}" onDoubleClick="{{h.reset}}" style="position: absolute; top: 0; right: -5px; z-index: 6; width: 10px; height: 100%; padding: 0; border: 0; background: transparent; cursor: col-resize; touch-action: none;"><span aria-hidden="true" style="display: block; width: 2px; height: 16px; margin: 8px auto 0; background: #B9C4BC; border-radius: 1px;"></span></button></th></sc-for>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="20">
+<tr style="--rowbg: {{r.bg}};">
+<td class="fz f0"><input type="checkbox" class="chk" checked="{{r.checked}}" onChange="{{r.toggle}}" aria-label="Select {{r.name}}"></td>
+<td class="fz f1">{{r.n}}</td>
+<td class="fz f2"><a href="ContactDetail.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1C2A26; min-width: 0;"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: {{r.avBg}}; color: {{r.avFg}}; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;">{{r.initials}}</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis;"><strong style="font-weight: 700;">{{r.name}}</strong> <span style="color: #5C6962;">· {{r.business}}</span></span></a></td>
+<td><span style="display: inline-flex; align-items: center; gap: 6px;"><span aria-hidden="true" style="width: 40px; height: 5px; border-radius: 999px; background: #EEF1EC; overflow: hidden;"><span style="display: block; height: 100%; width: {{r.scorePct}}; background: {{r.scoreColor}};"></span></span><strong>{{r.score}}</strong></span></td>
+<td><span class="pill" style="background: {{r.engBg}}; color: {{r.engFg}};"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{r.engDot}};"></span>{{r.engagement}}</span></td>
+<td title="{{r.mixTitle}}"><span style="display: inline-flex; align-items: center; gap: 6px;"><span aria-hidden="true" style="width: 84px; height: 7px; border-radius: 999px; background: #EEF1EC; overflow: hidden; display: flex;"><sc-for list="{{r.mixBar}}" as="m" hint-placeholder-count="4"><span style="height: 100%; width: {{m.w}}; background: {{m.c}};"></span></sc-for></span><span style="font-size: 11px; color: #5C6962;">{{r.engNum}}</span></span></td>
+<td>{{r.stage}}<span style="color: #5C6962;"> · {{r.pipelineShort}}</span></td>
+<td><a href="ContactClient.dc.html" class="pill" style="background: {{r.portalBg}}; color: {{r.portalFg}}; text-decoration: none;">{{r.portalLabel}}</a></td>
+<td style="color: {{r.tkFg}}; font-weight: 600;">{{r.tkLabel}}</td>
+<td style="overflow: hidden; text-overflow: ellipsis;">{{r.courseLabel}}</td>
+<td style="color: {{r.dueFg}}; font-weight: 700;">{{r.dueLabel}}</td>
+<td><span style="display: inline-flex; gap: 4px;"><sc-for list="{{r.tagView}}" as="t" hint-placeholder-count="2"><span class="pill" style="background: #F4F6F1; color: #274B3C; font-weight: 500;">{{t.v}}</span></sc-for><span style="font-size: 11px; color: #5C6962;">{{r.tagMore}}</span></span></td>
+<td>{{r.segLabel}}</td>
+<td><span class="pill" style="background: {{r.curBg}}; color: #274B3C;">{{r.currency}}</span></td>
+<td>{{r.ltvLabel}}</td>
+<td>{{r.country}}</td>
+<td style="color: #5C6962;">{{r.city}}</td>
+<td>{{r.phone}}</td>
+<td>{{r.email}}</td>
+<td>{{r.source}}</td>
+<td style="color: #5C6962;">{{r.lastLabel}}</td>
+<td>{{r.owner}}</td>
+<td style="color: #5C6962;">{{r.createdLabel}}</td><td style="color: #5C6962; white-space: nowrap;">{{r.zu}}</td>
+<td><a href="ContactDetail.dc.html" class="tb" style="border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C; text-decoration: none;">Open</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 32px; text-align: center; color: #5C6962;">No contacts match. <button type="button" onClick="{{clearFilters}}" style="padding: 0; border: 0; background: transparent; color: #274B3C; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer;">Clear filters</button></p></sc-if>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid #DDE4DB;">
+<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5C6962;">Rows<select class="ctl" value="{{size}}" onChange="{{onSize}}" style="height: 28px; font-size: 12px; padding: 0 4px;"><option value="20">20</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label>
+<span style="font-size: 12px; color: #5C6962;">{{rangeText}}</span>
+<div style="display: flex; gap: 3px;">
+<button type="button" onClick="{{prev}}" disabled="{{atFirst}}" aria-label="Previous page" class="tb" style="width: 28px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C;">‹</button>
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="5"><button type="button" onClick="{{p.go}}" aria-current="{{p.current}}" class="tb" style="min-width: 28px; padding: 0 6px; justify-content: center; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}};">{{p.n}}</button></sc-for>
+<button type="button" onClick="{{next}}" disabled="{{atLast}}" aria-label="Next page" class="tb" style="width: 28px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C;">›</button>
+</div>
+</div>
+</div>
+</main></sc-if>
+<sc-if value="{{isSet}}" hint-placeholder-val="{{false}}"><main style="padding: 12px 24px 32px; display: flex; flex-direction: column; gap: 10px;">
+<div role="tablist" aria-label="Contact settings" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; border-bottom: 1px solid #DDE4DB;">
+<sc-for list="{{sTabs}}" as="v" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{v.on}}" onClick="{{v.pick}}" style="height: 34px; padding: 0 12px; margin-bottom: -1px; border: 0; border-bottom: 2px solid {{v.line}}; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: {{v.weight}}; color: {{v.color}}; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">{{v.label}}<span style="font-size: 11px; font-weight: 700; color: #5C6962;">{{v.n}}</span></button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px;">
+<sc-for list="{{sKpis}}" as="k" hint-placeholder-count="5"><button type="button" onClick="{{k.go}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 52px; padding: 0 14px; border: 1px solid {{k.bd}}; border-radius: 8px; background: #FFFFFF; font-family: 'DM Sans', sans-serif; cursor: pointer; text-align: left;"><span style="font-size: 13px; color: #5C6962;">{{k.l}}</span><strong style="font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; color: #1C2A26;">{{k.n}}</strong></button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: {{sGrid}}; gap: 10px; align-items: start;">
+<div style="min-width: 0; background: #FFFFFF; border: 1px solid #DDE4DB; border-radius: 8px; overflow: hidden;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #DDE4DB;">
+<input class="ctl" type="search" value="{{sQ}}" onInput="{{onSQ}}" placeholder="{{sQph}}" aria-label="{{sQph}}" style="flex: 1 1 220px; min-width: 160px; padding: 0 10px;">
+<sc-for list="{{sFilters}}" as="f" hint-placeholder-count="3"><select class="ctl" value="{{f.value}}" onChange="{{f.onChange}}" aria-label="{{f.label}}" style="padding: 0 6px; max-width: 190px;"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></sc-for>
+<sc-for list="{{sSecondary}}" as="b" hint-placeholder-count="1"><button type="button" class="tb" onClick="{{b.go}}" style="height: 34px; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C; font-weight: 700;">{{b.label}}</button></sc-for>
+<button type="button" class="tb" onClick="{{sNew}}" style="height: 34px; border: 0; background: #274B3C; color: #FBFCF8; font-weight: 700;">{{sNewLabel}}</button>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; font-size: 12px; color: #5C6962; border-bottom: 1px solid #EEF1EC;"><span>{{sCount}}</span><sc-if value="{{sHasToast}}" hint-placeholder-val="{{false}}"><span role="status" style="color: #274B3C; font-weight: 700;">✓ {{sToast}}</span></sc-if><span>Click a name or Edit to open</span></div>
+<div style="overflow: auto; max-height: 760px;">
+<table class="grid" style="table-layout: fixed; width: max-content; min-width: 100%;">
+<colgroup><col style="width: 44px;"><sc-for list="{{sCols}}" as="c" hint-placeholder-count="8"><col style="width: {{c.w}};"></sc-for></colgroup>
+<thead><tr><th scope="col" style="text-align: right;">#</th><sc-for list="{{sCols}}" as="c" hint-placeholder-count="8"><th scope="col">{{c.l}}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{sRows}}" as="r" hint-placeholder-count="8"><tr style="--rowbg: {{r.bg}};"><td style="text-align: right; color: #5C6962; font-size: 11px;">{{r.n}}</td><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="8"><td>
+<sc-if value="{{c.isOpen}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{c.go}}" style="display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 0; border: 0; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; color: #1C2A26; cursor: pointer; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><sc-if value="{{c.dot}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: {{c.dot}};"></span></sc-if>{{c.t}}</button></sc-if>
+<sc-if value="{{c.isTxt}}" hint-placeholder-val="{{false}}">{{c.t}}</sc-if>
+<sc-if value="{{c.isMute}}" hint-placeholder-val="{{false}}"><span style="color: #5C6962;">{{c.t}}</span></sc-if>
+<sc-if value="{{c.isNum}}" hint-placeholder-val="{{false}}"><strong style="font-variant-numeric: tabular-nums;">{{c.t}}</strong></sc-if>
+<sc-if value="{{c.isChip}}" hint-placeholder-val="{{false}}"><span class="pill" style="background: #F4F6F1; color: #274B3C; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis;">{{c.t}}</span></sc-if>
+<sc-if value="{{c.isPill}}" hint-placeholder-val="{{false}}"><span class="pill" style="background: {{c.bg}}; color: {{c.fg}};">{{c.t}}</span></sc-if>
+<sc-if value="{{c.isAct}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; gap: 4px;"><button type="button" class="tb" onClick="{{c.edit}}" style="height: 26px; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C; font-weight: 700;">Edit</button><button type="button" class="tb" onClick="{{c.arch}}" style="height: 26px; border: 1px solid #DDE4DB; background: #FFFFFF; color: #6B4100; font-weight: 600;">{{c.archLabel}}</button></span></sc-if>
+</td></sc-for></tr></sc-for></tbody>
+</table>
+<sc-if value="{{sEmpty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 32px; text-align: center; color: #5C6962;">Nothing matches. Clear the search or filters.</p></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid #DDE4DB;">
+<label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5C6962;">Rows<select class="ctl" value="{{sSize}}" onChange="{{onSSize}}" style="height: 28px; font-size: 12px; padding: 0 4px;"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label>
+<span style="font-size: 12px; color: #5C6962;">{{sRange}}</span>
+<div style="display: flex; gap: 3px;"><sc-for list="{{sPages}}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{p.go}}" aria-current="{{p.cur}}" class="tb" style="min-width: 28px; padding: 0 6px; justify-content: center; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: {{p.fg}};">{{p.n}}</button></sc-for></div>
+</div>
+</div>
+<sc-if value="{{sEd}}" hint-placeholder-val="{{false}}"><aside aria-label="{{ed.title}}" style="background: #FFFFFF; border: 1px solid #DDE4DB; border-radius: 8px; display: flex; flex-direction: column; max-height: 1010px; overflow: hidden;">
+<div style="padding: 12px 14px 10px; border-bottom: 1px solid #DDE4DB;">
+<div style="display: flex; align-items: flex-start; gap: 8px;"><div style="flex: 1; min-width: 0;"><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #3D8A22;">{{ed.eyebrow}}</span><h2 style="margin: 2px 0 0; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; color: #1C2A26; overflow-wrap: anywhere;">{{ed.title}}</h2><span style="display: block; margin-top: 2px; font-size: 12px; color: #5C6962;">{{ed.sub}}</span></div><button type="button" onClick="{{sClose}}" aria-label="Close" class="tb" style="width: 30px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C; font-size: 14px;">✕</button></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px;"><sc-for list="{{ed.pills}}" as="p" hint-placeholder-count="2"><span class="pill" style="background: {{p.bg}}; color: {{p.fg}};">{{p.t}}</span></sc-for><span style="flex: 1;"></span><sc-for list="{{ed.acts}}" as="a" hint-placeholder-count="2"><button type="button" class="tb" onClick="{{a.go}}" style="border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C; font-weight: 700;">{{a.label}}</button></sc-for></div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{sEdS}}" as="sec" hint-placeholder-count="4"><section style="border: 1px solid #DDE4DB; border-radius: 8px;">
+<button type="button" onClick="{{sec.tog}}" aria-expanded="{{sec.exp}}" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 0; background: transparent; font-family: 'DM Sans', sans-serif; cursor: pointer; text-align: left;"><span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #274B3C; color: #FBFCF8; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;">{{sec.n}}</span><span style="flex: 1; min-width: 0;"><strong style="display: block; font-family: Manrope, sans-serif; font-size: 14px; color: #1C2A26;">{{sec.title}}</strong><span style="display: block; font-size: 12px; color: #5C6962; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{sec.sum}}</span></span><span aria-hidden="true" style="color: #5C6962;">{{sec.chev}}</span></button>
+<sc-if value="{{sec.open}}" hint-placeholder-val="{{true}}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 2px 12px 12px;">
+<sc-for list="{{sec.fields}}" as="f" hint-placeholder-count="3"><div style="grid-column: {{f.span}}; min-width: 0;">
+<sc-if value="{{f.isText}}" hint-placeholder-val="{{false}}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #5C6962;">{{f.label}}<input class="ctl" value="{{f.value}}" onInput="{{f.on}}" placeholder="{{f.ph}}" style="padding: 0 10px; font-weight: 400; width: 100%;"></label></sc-if>
+<sc-if value="{{f.isMono}}" hint-placeholder-val="{{false}}"><span style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #5C6962;">{{f.label}}<code style="display: block; padding: 7px 10px; border-radius: 7px; background: #F4F6F1; color: #274B3C; font-family: 'DM Mono', monospace; font-size: 12px; overflow-wrap: anywhere;">{{f.value}}</code></span></sc-if>
+<sc-if value="{{f.isSel}}" hint-placeholder-val="{{false}}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #5C6962;">{{f.label}}<select class="ctl" value="{{f.value}}" onChange="{{f.on}}" style="padding: 0 6px; font-weight: 400; width: 100%;"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select></label></sc-if>
+<sc-if value="{{f.isNote}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 8px 10px; border-radius: 7px; border: 1px solid {{f.noteBd}}; background: {{f.noteBg}}; color: {{f.noteFg}}; font-size: 12px; line-height: 1.45;">{{f.text}}</p></sc-if>
+<sc-if value="{{f.isChk}}" hint-placeholder-val="{{false}}"><label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #1C2A26;"><input type="checkbox" class="chk" checked="{{f.value}}" onChange="{{f.on}}">{{f.label}}</label></sc-if>
+<sc-if value="{{f.isChks}}" hint-placeholder-val="{{false}}"><span style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #5C6962;">{{f.label}}<span style="display: flex; flex-wrap: wrap; gap: 14px;"><sc-for list="{{f.items}}" as="i" hint-placeholder-count="3"><label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 400; color: #1C2A26;"><input type="checkbox" class="chk" checked="{{i.v}}" onChange="{{i.on}}">{{i.l}}</label></sc-for></span></span></sc-if>
+<sc-if value="{{f.isColors}}" hint-placeholder-val="{{false}}"><span style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #5C6962;">{{f.label}}<span style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{f.items}}" as="i" hint-placeholder-count="6"><button type="button" onClick="{{i.go}}" aria-pressed="{{i.on}}" aria-label="Colour {{i.c}}" style="width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: {{i.c}}; box-shadow: {{i.ring}}; cursor: pointer;"></button></sc-for></span></span></sc-if>
+<sc-if value="{{f.isSeg}}" hint-placeholder-val="{{false}}"><span style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #5C6962;">{{f.label}}<span style="display: inline-flex; border: 1px solid #DDE4DB; border-radius: 7px; overflow: hidden; align-self: flex-start;"><sc-for list="{{f.items}}" as="i" hint-placeholder-count="2"><button type="button" onClick="{{i.go}}" aria-pressed="{{i.on}}" style="height: 30px; padding: 0 12px; border: 0; background: {{i.bg}}; color: {{i.fg}}; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer;">{{i.l}}</button></sc-for></span></span></sc-if>
+<sc-if value="{{f.isList}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 6px;"><sc-for list="{{f.items}}" as="i" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 6px;"><span style="flex: none; width: 20px; text-align: right; font-size: 11px; color: #5C6962;">{{i.n}}</span><input class="ctl" value="{{i.v}}" onInput="{{i.on}}" aria-label="Option {{i.n}}" style="flex: 1; min-width: 0; height: 30px; padding: 0 8px;"><button type="button" class="tb" onClick="{{i.up}}" aria-label="Move up" style="width: 28px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C;">↑</button><button type="button" class="tb" onClick="{{i.del}}" aria-label="Remove option {{i.n}}" style="width: 28px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; background: #FFFFFF; color: #6B4100;">✕</button></div></sc-for><button type="button" class="tb" onClick="{{f.add}}" style="align-self: flex-start; border: 1px dashed #A3D98B; background: #F4FAF0; color: #274B3C; font-weight: 700;">+ Add option</button></div></sc-if>
+<sc-if value="{{f.isRules}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 6px;"><sc-for list="{{f.items}}" as="i" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 46px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 28px; gap: 4px; align-items: center;"><span style="font-size: 12px; font-weight: 700; color: #5C6962;">{{i.word}}</span><select class="ctl" value="{{i.f}}" onChange="{{i.onF}}" aria-label="Field" style="height: 30px; padding: 0 4px; font-size: 12px;"><sc-for list="{{i.fOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><select class="ctl" value="{{i.o}}" onChange="{{i.onO}}" aria-label="Condition" style="height: 30px; padding: 0 4px; font-size: 12px;"><sc-for list="{{i.oOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><input class="ctl" value="{{i.v}}" onInput="{{i.onV}}" aria-label="Value" style="height: 30px; padding: 0 6px; font-size: 12px; min-width: 0;"><button type="button" class="tb" onClick="{{i.del}}" aria-label="Remove rule {{i.n}}" style="width: 28px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; background: #FFFFFF; color: #6B4100;">✕</button></div></sc-for><button type="button" class="tb" onClick="{{f.add}}" style="align-self: flex-start; border: 1px dashed #A3D98B; background: #F4FAF0; color: #274B3C; font-weight: 700;">+ Add rule</button></div></sc-if>
+<sc-if value="{{f.isMini}}" hint-placeholder-val="{{false}}"><table style="width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed;"><thead><tr><sc-for list="{{f.head}}" as="h" hint-placeholder-count="2"><th scope="col" style="text-align: left; padding: 5px 8px; background: #F4F6F1; color: #5C6962; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;">{{h.h}}</th></sc-for></tr></thead><tbody><sc-for list="{{f.mrows}}" as="mr" hint-placeholder-count="3"><tr><sc-for list="{{mr.cells}}" as="mc" hint-placeholder-count="2"><td style="padding: 6px 8px; border-bottom: 1px solid #EEF1EC; color: #1C2A26; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{mc.c}}</td></sc-for></tr></sc-for></tbody></table></sc-if>
+</div></sc-for>
+</div></sc-if>
+</section></sc-for>
+</div>
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-top: 1px solid #DDE4DB; background: #FBFCF8; font-size: 12px; color: #3D8A22; font-weight: 700;"><span>✓ All changes saved</span><button type="button" class="tb" onClick="{{sClose}}" style="border: 0; background: #274B3C; color: #FBFCF8; font-weight: 700;">Done</button></div>
+</aside></sc-if>
+</div>
+</main></sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+const CSET0 = {"tab": "fields", "sel": "cf12", "open": {}};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.contacts = this.build();
+    const cs0 = (typeof CSET0 !== 'undefined' && CSET0) || null; let setOn = !!cs0; let stab = (cs0 && cs0.tab) || 'fields';
+    try { const h = decodeURIComponent((window.location.hash || '').slice(1)); if (h.indexOf('settings') === 0) { setOn = true; stab = h.split('/')[1] || stab; } } catch (e) {}
+    this.state = { view: props.startView || 'all', customViews: [], q: '', f: { currency: '', country: '', segment: '', tag: '', stage: '', source: '', portal: '' }, eng: [], sortKey: 'last', sortDir: 'asc', page: 1, size: 25, sel: {}, allMatching: false, naming: false, viewName: '', extraTags: {}, extraSegs: {}, toast: '', setOn, stab, ssel: cs0 && cs0.sel ? { [stab]: cs0.sel } : {}, sopen: (cs0 && cs0.open) || {}, sf: (cs0 && cs0.sf) || {} };
+  }
+  build() {
+    const first = ['Adaeze', 'Tunde', 'Chinedu', 'Funmilayo', 'Ibrahim', 'Ngozi', 'Segun', 'Halima', 'Emeka', 'Kemi', 'Uche', 'Zainab', 'Bola', 'Ifeoma', 'Musa', 'Chiamaka', 'Tobi', 'Amina', 'Obinna', 'Toyin', 'Gbenga', 'Nkechi', 'Rotimi', 'Bisi', 'Kelechi', 'Yetunde', 'Hauwa', 'Dapo', 'Ebere', 'Femi'];
+    const last = ['Okafor', 'Bakare', 'Eze', 'Adeyemi', 'Musa', 'Nwosu', 'Olawale', 'Bello', 'Obi', 'Adebayo', 'Nnamdi', 'Yusuf', 'Ajayi', 'Chukwu', 'Danjuma', 'Ike', 'Akinola', 'Sani', 'Uzor', 'Lawal', 'Ojo', 'Agu', 'Ade', 'Afolabi', 'Okoro', 'Etim'];
+    const biz = ['Bloom Skincare', 'Prime Logistics', 'Kola Foods', 'Sunrise Clinic', 'Grace Fashion House', 'TopNotch Realty', 'Swift Laundry', 'Bright Minds School', 'Royal Events', 'FreshCut Barbers', 'Nova Pharmacy', 'Harbour Travels'];
+    const places = [
+      ['Lekki, Lagos', 'Nigeria', 'NGN', '+234 80'], ['Houston, TX', 'United States', 'USD', '+1 713'], ['Wuse, Abuja', 'Nigeria', 'NGN', '+234 81'], ['Atlanta, GA', 'United States', 'USD', '+1 404'],
+      ['Peckham, London', 'United Kingdom', 'GBP', '+44 20'], ['GRA, Port Harcourt', 'Nigeria', 'NGN', '+234 70'], ['Silver Spring, MD', 'United States', 'USD', '+1 301'], ['East Legon, Accra', 'Ghana', 'GHS', '+233 24'],
+      ['Ikeja, Lagos', 'Nigeria', 'NGN', '+234 90'], ['Brooklyn, NY', 'United States', 'USD', '+1 718'], ['Westlands, Nairobi', 'Kenya', 'KES', '+254 71'], ['Toronto, ON', 'Canada', 'CAD', '+1 416']
+    ];
+    const tags = ['CAS Kit', 'Cookbook', 'Workbooks', 'Quiz: Readiness', 'Webinar', 'Referral', 'Business Launch', 'Call booked'];
+    const segs = ['Downloaded a resource', 'Completed a quiz', 'Lagos SMEs', 'Health and beauty', 'Real estate', 'Business Launch prospects'];
+    const stages = ['New lead', 'Contacted', 'Call booked', 'Proposal sent', 'Won', 'Lost'];
+    const sources = ['Resource popup', 'Quiz', 'Landing page', 'WhatsApp', 'Referral', 'Facebook ad'];
+    const owners = ['Joseph A.', 'Sales team', 'Unassigned'];
+    const out = [];
+    for (let i = 0; i < 136; i++) {
+      const f = first[(i * 7) % first.length], l = last[(i * 11 + 3) % last.length];
+      const portal = i === 0 ? 'Active' : i % 5 === 0 || i % 9 === 0 ? 'Active' : i % 7 === 0 ? 'Invited' : 'None';
+      const student = i === 0 || i % 3 === 0;
+      const paid = i === 0 || i % 9 === 0 || i % 5 === 0;
+      const pr = (a, b, m) => Math.round(m * (((i * a + b) % 100) / 100));
+      const mix = i === 0 ? [11, 9, 17, 6, 11, 13, 7] : [5 + pr(13, 5, 10), 4 + pr(29, 11, 11), portal === 'Active' ? 8 + (i % 13) : portal === 'Invited' ? 2 : 0, portal === 'Active' ? (i % 4) * 3 : 0, student ? 3 + (i % 12) : 0, paid ? 9 + (i % 7) : 0, i % 6 === 0 ? 3 + (i % 8) : 0];
+      const eng = mix.reduce((a, b) => a + b, 0);
+      const fit = i === 0 ? 96 : 45 + ((i * 17) % 55);
+      const score = Math.round(eng * 0.6 + fit * 0.4);
+      const engagement = score >= 60 ? 'Hot' : score >= 40 ? 'Warm' : 'Cold';
+      const openTk = i === 0 ? 2 : portal === 'Active' ? i % 3 : 0;
+      const due = i === 0 ? 440000 : paid && i % 2 === 0 ? [50000, 90000, 210000, 35000][i % 4] : 0;
+      const course = i === 0 ? 'Automation School · 42%' : student ? 'Automation School · ' + ((i * 23) % 100) + '%' : i % 11 === 0 ? 'Waitlist · Home bakers' : '';
+      const t = [tags[i % tags.length]].concat(i % 3 === 0 ? [tags[(i + 3) % tags.length]] : []).concat(i % 7 === 0 ? [tags[(i + 5) % tags.length]] : []);
+      const s = [segs[i % segs.length]].concat(i % 4 === 0 ? [segs[(i + 2) % segs.length]] : []);
+      out.push({ id: 'c' + i, name: i === 0 ? 'Adaeze Okafor' : f + ' ' + l, initials: (i === 0 ? 'AO' : f[0] + l[0]),
+        email: (i === 0 ? 'adaeze.okafor' : (f + '.' + l).toLowerCase()) + '@example.com', phone: (i === 0 ? '+234 80' : places[(i * 5) % places.length][3]) + (i % 9) + ' 555 ' + String(1000 + i * 37).slice(-4),
+        business: biz[i % biz.length], city: (i === 0 ? places[0] : places[(i * 5) % places.length])[0], country: (i === 0 ? places[0] : places[(i * 5) % places.length])[1], currency: (i === 0 ? 'NGN' : places[(i * 5) % places.length][2]), ltv: i === 0 ? 514000 : (i % 9 === 0 ? { NGN: 350000, USD: 1200, GBP: 950, GHS: 9500, KES: 120000, CAD: 1600 }[places[(i * 5) % places.length][2]] : 0), tags: t, segments: s, score, engagement, mix, eng, fit, portal, openTk, due, course, student,
+        stage: stages[i % 9 === 0 ? 4 : (i % 11 === 0 ? 5 : i % 4)], pipeline: i % 3 === 0 ? 'Automation School' : 'Business Launch Package',
+        source: sources[i % sources.length], last: i === 0 ? 120 : (i * 97) % 20000 + 30, created: 300 + i * 410, owner: owners[i % 3] });
+    }
+    return out;
+  }
+  ago(m) { if (m < 60) return m + ' min ago'; if (m < 1440) return Math.round(m / 60) + 'h ago'; const d = Math.round(m / 1440); return d === 1 ? 'Yesterday' : d + ' days ago'; }
+  cw(key, def) {
+    if (!this._cwLoaded) { this._cwLoaded = true; try { this._cwInit = JSON.parse(localStorage.getItem(this.cwKey()) || '{}') || {}; } catch (e) { this._cwInit = {}; } }
+    const m = this.state.colW || this._cwInit || {};
+    return m[key] || def;
+  }
+  cwKey() { return 'bfs-colw-contacts'; }
+  cwSave() { setTimeout(() => { try { localStorage.setItem(this.cwKey(), JSON.stringify(this.state.colW || {})); } catch (e) {} }, 0); }
+  cwSet(key, w) { this.setState((st) => ({ colW: { ...(st.colW || this._cwInit || {}), [key]: w } })); }
+  rz(key, def, label) {
+    const w = this.cw(key, def);
+    return {
+      w: w + 'px', wn: w, rzLabel: 'Resize ' + (label || 'this') + ' column',
+      start: (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const x0 = e.clientX, w0 = w;
+        const mv = (ev) => this.cwSet(key, Math.max(48, Math.min(900, Math.round(w0 + ev.clientX - x0))));
+        const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); this.cwSave(); };
+        window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+      },
+      rkey: (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); this.cwSet(key, Math.max(48, Math.min(900, w + (e.key === 'ArrowRight' ? 16 : -16)))); this.cwSave(); } },
+      reset: (e) => { e.preventDefault(); e.stopPropagation(); const m = { ...(this.state.colW || this._cwInit || {}) }; delete m[key]; this.setState({ colW: m }); this.cwSave(); }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const navLabels = ['Calendar Embeds', 'Webhook counters', 'Pricing & FAQs', 'Calculator reports', 'One-time products', 'Payments', 'Staff access', 'Launch applications', 'Pages & SEO', 'Sales Playbook', 'Contacts', 'Resources', 'Footer Banners', 'Checkouts', 'Scripts & Tracking Pixels', 'Website + AI Briefs', 'Prototype demos', 'Quizzes & Surveys', 'Reporting'];
+    const hrefs = { Contacts: 'Contacts.dc.html', Resources: 'People.dc.html', 'Prototype demos': 'Backoffice.dc.html' };
+    const nav = navLabels.map((label, i) => { const on = label === 'Contacts'; return { label, href: hrefs[label] || '#nav' + i, current: on ? 'page' : 'false', bg: on ? '#1F3D31' : 'transparent', bd: on ? '#74CC52' : 'transparent' }; });
+    const C = this.contacts.map((c) => ({ ...c, tags: c.tags.concat(s.extraTags[c.id] || []).filter((v, i, a) => a.indexOf(v) === i), segments: c.segments.concat(s.extraSegs[c.id] || []).filter((v, i, a) => a.indexOf(v) === i) }));
+    const presets = {
+      usd: (c) => c.currency === 'USD',
+      intl: (c) => c.country !== 'Nigeria',
+      all: () => true,
+      hot: (c) => c.engagement === 'Hot',
+      res: (c) => c.segments.includes('Downloaded a resource'),
+      quiz: (c) => c.segments.includes('Completed a quiz'),
+      follow: (c) => c.last > 10080 && c.stage !== 'Won' && c.stage !== 'Lost',
+      won: (c) => c.stage === 'Won',
+      portal: (c) => c.portal === 'Active',
+      tickets: (c) => c.openTk > 0,
+      due: (c) => c.due > 0,
+      students: (c) => c.student
+    };
+    const viewDefs = [['all', 'All contacts'], ['hot', 'Hot leads'], ['res', 'Downloaded resources'], ['quiz', 'Took a quiz'], ['follow', 'No contact in 7+ days'], ['won', 'Customers'], ['portal', 'Portal active'], ['students', 'Students'], ['tickets', 'Open tickets'], ['due', 'Unpaid invoices'], ['usd', 'Pay in USD'], ['intl', 'Outside Nigeria']];
+    const custom = s.customViews;
+    const matchF = (c, f, eng, q) =>
+      (!f.currency || c.currency === f.currency) && (!f.country || c.country === f.country) && (!f.segment || c.segments.includes(f.segment)) && (!f.tag || c.tags.includes(f.tag)) && (!f.stage || c.stage === f.stage) && (!f.source || c.source === f.source) && (!f.portal || c.portal === f.portal) &&
+      (!eng.length || eng.includes(c.engagement)) && (!q || (c.name + ' ' + c.email + ' ' + c.phone + ' ' + c.business + ' ' + c.city + ' ' + c.country).toLowerCase().includes(q));
+    const viewFn = (id) => { if (presets[id]) return presets[id]; const cv = custom.find((v) => v.id === id); return cv ? (c) => matchF(c, cv.f, cv.eng, '') : presets.all; };
+    const views = viewDefs.concat(custom.map((v) => [v.id, v.name])).map(([id, label]) => {
+      const on = s.view === id;
+      return { label, n: C.filter(viewFn(id)).length, on: on ? 'true' : 'false', line: on ? '#274B3C' : 'transparent', weight: on ? 700 : 500, color: on ? '#1C2A26' : '#5C6962',
+        pick: () => { const cv = custom.find((v) => v.id === id); this.setState({ view: id, page: 1, sel: {}, allMatching: false, ...(cv ? { f: { ...cv.f }, eng: cv.eng.slice() } : {}) }); } };
+    });
+    const q = s.q.trim().toLowerCase();
+    const list = C.filter(viewFn(s.view)).filter((c) => matchF(c, s.f, s.eng, q));
+    const keyFns = { name: (c) => c.name, score: (c) => c.score, last: (c) => c.last, created: (c) => c.created, stage: (c) => c.stage };
+    const kf = keyFns[s.sortKey] || keyFns.last;
+    const sorted = list.slice().sort((a, b) => { const x = kf(a), y = kf(b); const r = x < y ? -1 : x > y ? 1 : 0; return s.sortDir === 'asc' ? r : -r; });
+    const size = Number(s.size);
+    const pageTotal = Math.max(1, Math.ceil(sorted.length / size));
+    const page = Math.min(s.page, pageTotal);
+    const start = (page - 1) * size;
+    const slice = sorted.slice(start, start + size);
+    const isSel = (c) => s.allMatching || !!s.sel[c.id];
+    const pageAll = slice.length > 0 && slice.every(isSel);
+    const selList = s.allMatching ? sorted : sorted.filter((c) => s.sel[c.id]);
+    const engStyle = { Hot: ['#274B3C', '#FBFCF8', '#74CC52'], Warm: ['#FFF4DB', '#6B4100', '#E0A100'], Cold: ['#EEF1EC', '#5C6962', '#8FB3A3'] };
+    const SRC = [['Website', '#274B3C'], ['Email & SMS', '#58B936'], ['Client portal', '#1C2A26'], ['Tickets', '#E0A100'], ['Courses', '#74CC52'], ['Payments', '#8FB3A3'], ['Loyalty', '#C9D3CB']];
+    const naira = (v) => '₦' + v.toLocaleString('en-US');
+
+    const rows = slice.map((c, i) => {
+      const e = engStyle[c.engagement];
+      return { ...c, n: start + i + 1, checked: isSel(c), bg: isSel(c) ? '#E6F5DE' : (i % 2 ? '#FBFCF8' : '#FFFFFF'),
+        avBg: ['#274B3C', '#74CC52', '#1C2A26', '#E6F5DE'][i % 4], avFg: ['#FBFCF8', '#1C2A26', '#FBFCF8', '#274B3C'][i % 4],
+        scorePct: c.score + '%', scoreColor: c.score >= 60 ? '#3D8A22' : c.score >= 40 ? '#E0A100' : '#8FB3A3',
+        engBg: e[0], engFg: e[1], engDot: e[2], pipelineShort: c.pipeline === 'Automation School' ? 'School' : 'Launch',
+        tagView: c.tags.slice(0, 2).map((v) => ({ v })), tagMore: c.tags.length > 2 ? '+' + (c.tags.length - 2) : '',
+        segLabel: c.segments[0] + (c.segments.length > 1 ? ' +' + (c.segments.length - 1) : ''),
+        curBg: c.currency === 'NGN' ? '#F4F6F1' : '#E6F5DE', ltvLabel: c.ltv ? ({ NGN: '₦', USD: '$', GBP: '£', GHS: 'GH₵', KES: 'KSh ', CAD: 'C$' }[c.currency] || '') + c.ltv.toLocaleString('en-US') : '—',
+        lastLabel: this.ago(c.last), createdLabel: this.ago(c.created),
+        mixBar: c.mix.map((v, k) => ({ w: v + '%', c: SRC[k][1], t: SRC[k][0] + ' ' + v })).filter((x) => x.w !== '0%'), mixTitle: 'Engagement ' + c.eng + ' · fit ' + c.fit + ' · ' + c.mix.map((v, k) => SRC[k][0] + ' ' + v).join(' · '), engNum: c.eng, fitNum: c.fit,
+        portalBg: c.portal === 'Active' ? '#E6F5DE' : c.portal === 'Invited' ? '#FFF4DB' : '#F4F6F1', portalFg: c.portal === 'Active' ? '#274B3C' : c.portal === 'Invited' ? '#6B4100' : '#5C6962', portalLabel: c.portal === 'None' ? 'No access' : c.portal,
+        tkLabel: c.openTk ? c.openTk + ' open' : '—', tkFg: c.openTk ? '#6B4100' : '#9AA59E', courseLabel: c.course || '—', dueLabel: c.due ? naira(c.due) : '—', dueFg: c.due ? '#8A5300' : '#9AA59E',
+        toggle: () => {
+          if (s.allMatching) { const m = {}; sorted.forEach((x) => { m[x.id] = true; }); delete m[c.id]; this.setState({ allMatching: false, sel: m, toast: '' }); }
+          else this.setState({ sel: { ...s.sel, [c.id]: !s.sel[c.id] }, toast: '' });
+        } };
+    });
+    const col = (key, label, cls) => { const on = s.sortKey === key; return { label, cls: cls || '', fixed: !key, arrow: !key ? '' : (on ? (s.sortDir === 'asc' ? '▲' : '▼') : '↕'), aria: on ? (s.sortDir === 'asc' ? 'ascending' : 'descending') : 'none', sort: () => { if (!key) return; this.setState({ sortKey: key, sortDir: on && s.sortDir === 'asc' ? 'desc' : 'asc', page: 1 }); } }; };
+    const cols = [col('name', 'Contact', 'fz f2'), col('score', 'Score'), col('', 'Engagement'), col('', 'Activity mix'), col('stage', 'Stage · pipeline'), col('', 'Portal'), col('', 'Tickets'), col('', 'Courses'), col('', 'Balance due'), col('', 'Tags'), col('', 'Segments'), col('', 'Currency'), col('', 'Lifetime value'), col('', 'Country'), col('', 'City'), col('', 'Phone'), col('', 'Email'), col('', 'Source'), col('last', 'Last activity'), col('', 'Owner'), col('created', 'Created'), col('', 'Updated'), col('', '')].map((c, i) => ({ ...c, ...this.rz('c' + i, [240, 110, 110, 150, 200, 110, 90, 190, 120, 200, 190, 90, 120, 130, 150, 150, 240, 140, 120, 110, 110, 100, 80][i], c.label || 'actions') }));
+    const tableW = (72 + cols.reduce((a, c) => a + c.wn, 0)) + 'px';
+
+    const uniq = (arr) => arr.filter((v, i, a) => a.indexOf(v) === i).sort();
+    const setF = (k) => (e) => this.setState({ f: { ...s.f, [k]: e.target.value }, page: 1, sel: {}, allMatching: false });
+    const selects = [['currency', 'Currency', uniq(C.map((c) => c.currency))], ['country', 'Country', uniq(C.map((c) => c.country))], ['segment', 'Segment', uniq([].concat(...C.map((c) => c.segments)))], ['tag', 'Tag', uniq([].concat(...C.map((c) => c.tags)))], ['stage', 'Stage', ['New lead', 'Contacted', 'Call booked', 'Proposal sent', 'Won', 'Lost']], ['source', 'Source', uniq(C.map((c) => c.source))], ['portal', 'Portal', ['Active', 'Invited', 'None']]]
+      .map(([k, label, opts]) => ({ label, value: s.f[k], change: setF(k), opts: opts.map((v) => ({ v })), weight: s.f[k] ? 700 : 400, bd: s.f[k] ? '#274B3C' : '#DDE4DB' }));
+    const engChips = ['Hot', 'Warm', 'Cold'].map((label) => { const on = s.eng.includes(label); return { label, on: on ? 'true' : 'false', dot: engStyle[label][2], bg: on ? '#274B3C' : '#FFFFFF', fg: on ? '#FBFCF8' : '#1C2A26', bd: on ? '#274B3C' : '#DDE4DB', pick: () => this.setState({ eng: on ? s.eng.filter((x) => x !== label) : s.eng.concat(label), page: 1 }) }; });
+    const hasFilters = !!(q || s.f.currency || s.f.country || s.f.segment || s.f.tag || s.f.stage || s.f.source || s.f.portal || s.eng.length);
+    const bulk = (key) => (e) => { const v = e.target.value; if (!v) return; const m = { ...s[key] }; selList.forEach((c) => { m[c.id] = (m[c.id] || []).concat(v); }); this.setState({ [key]: m, toast: (key === 'extraTags' ? 'Tagged ' : 'Added ') + selList.length + ' contacts ' + (key === 'extraTags' ? 'with “' : 'to “') + v + '”', sel: {}, allMatching: false }); };
+    const exportCsv = () => {
+      const rowsOut = (selList.length ? selList : sorted);
+      const head = ['Name', 'Business', 'Email', 'Phone', 'Currency', 'Lifetime value', 'Country', 'City', 'Score', 'Engagement', 'Engagement points', 'Fit', 'Portal', 'Open tickets', 'Courses', 'Balance due', 'Stage', 'Pipeline', 'Tags', 'Segments', 'Source', 'Owner'];
+      const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+      const csv = [head.map(esc).join(',')].concat(rowsOut.map((c) => [c.name, c.business, c.email, c.phone, c.currency, c.ltv, c.country, c.city, c.score, c.engagement, c.eng, c.fit, c.portal, c.openTk, c.course, c.due, c.stage, c.pipeline, c.tags.join('; '), c.segments.join('; '), c.source, c.owner].map(esc).join(','))).join('\n');
+      try { const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); const a = document.createElement('a'); a.href = url; a.download = 'contacts.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000); } catch (e) {}
+      this.setState({ toast: 'Exported ' + rowsOut.length + ' contacts' });
+    };
+    const pages = [];
+    const lo = Math.max(1, Math.min(page - 2, pageTotal - 4)), hi = Math.min(pageTotal, lo + 4);
+    for (let i = lo; i <= hi; i++) { const on = i === page; pages.push({ n: i, current: on ? 'page' : 'false', bg: on ? '#274B3C' : '#FFFFFF', fg: on ? '#FBFCF8' : '#274B3C', bd: on ? '#274B3C' : '#DDE4DB', go: () => this.setState({ page: i }) }); }
+    return {
+      nav, totalAll: C.length, views, tableW,
+      naming: s.naming, notNaming: !s.naming, noFilters: !hasFilters, saveViewColor: hasFilters ? '#274B3C' : '#9AA59E',
+      startNaming: () => this.setState({ naming: true, viewName: '' }), viewName: s.viewName, onViewName: (e) => this.setState({ viewName: e.target.value }),
+      saveView: (e) => { e.preventDefault(); const name = s.viewName.trim() || 'My view'; const id = 'v' + Date.now(); this.setState({ customViews: custom.concat({ id, name, f: { ...s.f }, eng: s.eng.slice() }), view: id, naming: false, toast: 'Saved view “' + name + '”' }); },
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value, page: 1 }),
+      selects, engChips, hasFilters,
+      clearFilters: () => this.setState({ q: '', f: { currency: '', country: '', segment: '', tag: '', stage: '', source: '', portal: '' }, eng: [], page: 1 }),
+      cols, rows, empty: rows.length === 0,
+      pageAll, togglePage: () => { if (pageAll) { if (s.allMatching) { this.setState({ allMatching: false, sel: {} }); return; } const m = { ...s.sel }; slice.forEach((c) => { delete m[c.id]; }); this.setState({ sel: m }); } else { const m = { ...s.sel }; slice.forEach((c) => { m[c.id] = true; }); this.setState({ sel: m, toast: '' }); } },
+      showSelectAll: pageAll && !s.allMatching && sorted.length > slice.length, pageCount: slice.length, total: sorted.length,
+      selectAllMatching: () => this.setState({ allMatching: true }),
+      hasSel: selList.length > 0, selCount: selList.length, clearSel: () => this.setState({ sel: {}, allMatching: false }),
+      barBg: selList.length ? '#F0F8EB' : '#FFFFFF',
+      barText: s.toast || (selList.length ? selList.length + ' selected' : sorted.length + ' contacts'),
+      tagOpts: ['CAS Kit', 'Cookbook', 'Workbooks', 'Quiz: Readiness', 'Webinar', 'Referral', 'Business Launch', 'Call booked', 'VIP'].map((v) => ({ v })),
+      segOpts: ['Downloaded a resource', 'Completed a quiz', 'Lagos SMEs', 'Health and beauty', 'Real estate', 'Business Launch prospects'].map((v) => ({ v })),
+      bulkTag: bulk('extraTags'), bulkSeg: bulk('extraSegs'),
+      exportCsv, exportLabel: selList.length ? 'Export ' + selList.length : 'Export',
+      size: String(size), onSize: (e) => this.setState({ size: Number(e.target.value), page: 1 }),
+      rangeText: sorted.length ? (start + 1) + '–' + (start + slice.length) + ' of ' + sorted.length : '0 of 0',
+      pages, atFirst: page <= 1, atLast: page >= pageTotal,
+      prev: () => this.setState({ page: Math.max(1, page - 1) }), next: () => this.setState({ page: Math.min(pageTotal, page + 1) })
+    };
+  }
+}
+
+;(() => { const PR = Component.prototype; const RV = PR.renderVals; if (PR.__zz) return; PR.__zz = true;
+  const CRD = ['02 Sep 2026', '14 Sep 2026', '29 Sep 2026', '06 Oct 2026', '18 Oct 2026', '27 Oct 2026', '03 Nov 2026', '10 Nov 2026'];
+  const hsh = (id) => { let h = 7; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+  const aug = (o) => { if (!o || typeof o !== 'object' || Array.isArray(o)) return o; const id = o.id || o.name || o.title || o.label; if (id === undefined || typeof id === 'object') return o; const h = hsh(id); const ci = h % CRD.length; const later = ['Today', 'Yesterday', '2 days ago', 'Last week']; return { ...o, zc: o.zc || o.created || CRD[ci], zu: o.zu || o.updated || later[(h >>> 4) % later.length] }; };
+  PR.renderVals = function () { const v = RV.call(this); for (const k of Object.keys(v)) { if (Array.isArray(v[k]) && v[k].length && v[k][0] && typeof v[k][0] === 'object' && !Array.isArray(v[k][0])) v[k] = v[k].map(aug); } return v; };
+})();
+
+;(() => { const PR = Component.prototype; if (PR.__cset) return; PR.__cset = true;
+  const RV0 = PR.renderVals;
+  const CATS0 = [
+    ['k1', 'Access and registration', 'Sign-in, portal access and registration answers.', 'Contact'],
+    ['k2', 'Bookings', 'Answers people give when they book a call or meeting.', 'Contact'],
+    ['k3', 'Business details', 'Who the business is: size, sector, location.', 'Business'],
+    ['k4', 'Business Launch application', 'The Business Launch Package application form.', 'Opportunity'],
+    ['k5', 'Calculator reports', 'Numbers people enter in the ROI and growth calculators.', 'Contact'],
+    ['k6', 'Contact details', 'How to reach the person.', 'Contact'],
+    ['k7', 'Demo feedback', 'What people thought after a demo.', 'Contact'],
+    ['k8', 'Quizzes and surveys', 'Answers from quizzes and surveys.', 'Contact'],
+    ['k9', 'Resources', 'Which resources they downloaded and why.', 'Contact'],
+    ['k10', 'Setup and onboarding', 'Answers from the onboarding checklist.', 'Business'],
+    ['k11', 'Trials and checkout', 'Trial sign-ups and checkout answers.', 'Contact'],
+    ['k12', 'Website + AI brief', 'The website and AI assistant brief.', 'Business']];
+  const FT = ['Text', 'Long text', 'Number', 'Money', 'Date', 'Dropdown', 'Multi-select', 'Checkbox', 'Phone', 'Email', 'Link', 'File'];
+  const F0 = [
+    ['How did you hear about us?', 'k1', 'Contact', 'Dropdown', ['Instagram', 'Google', 'A friend', 'WhatsApp', 'Event']], ['Portal username', 'k1', 'Contact', 'Text'], ['Agreed to terms', 'k1', 'Contact', 'Checkbox'],
+    ['Preferred meeting time', 'k2', 'Contact', 'Dropdown', ['Morning', 'Afternoon', 'Evening']], ['Anything we should prepare?', 'k2', 'Contact', 'Long text'], ['Meeting type', 'k2', 'Contact', 'Dropdown', ['Zoom', 'Google Meet', 'Phone call', 'In person']], ['Number of attendees', 'k2', 'Contact', 'Number'],
+    ['Industry', 'k3', 'Business', 'Dropdown', ['Health and beauty', 'Real estate', 'Food', 'Fashion', 'Logistics', 'Education', 'Other']], ['Number of staff', 'k3', 'Business', 'Number'], ['Year started', 'k3', 'Business', 'Number'], ['CAC registration number', 'k3', 'Business', 'Text'],
+    ['Advertising plan focus', 'k4', 'Opportunity', 'Dropdown', ['Instagram', 'Facebook', 'Google', 'WhatsApp status']], ['Monthly marketing budget (NGN)', 'k4', 'Opportunity', 'Money'], ['Business name to register', 'k4', 'Opportunity', 'Text'], ['Logo ready?', 'k4', 'Opportunity', 'Checkbox'], ['Launch date wanted', 'k4', 'Opportunity', 'Date'], ['Products or services to sell', 'k4', 'Opportunity', 'Long text'],
+    ['Affiliate commission (%)', 'k5', 'Contact', 'Number'], ['Average deal value (NGN)', 'k5', 'Contact', 'Money'], ['Appointments booked per week', 'k5', 'Contact', 'Number'], ['Automated follow-up?', 'k5', 'Contact', 'Checkbox'], ['Leads per month', 'k5', 'Contact', 'Number'], ['Close rate (%)', 'k5', 'Contact', 'Number'],
+    ['WhatsApp number', 'k6', 'Contact', 'Phone'], ['Work email', 'k6', 'Contact', 'Email'], ['Date of birth', 'k6', 'Contact', 'Date'], ['Job title', 'k6', 'Contact', 'Text'], ['LinkedIn profile', 'k6', 'Contact', 'Link'],
+    ['Demo rating', 'k7', 'Contact', 'Dropdown', ['1', '2', '3', '4', '5']], ['What would make you buy today?', 'k7', 'Contact', 'Long text'],
+    ['After you send a price or a quote, what happens next?', 'k8', 'Contact', 'Dropdown', ['We wait', 'We follow up by phone', 'We follow up on WhatsApp', 'We have an automation']], ['Readiness score', 'k8', 'Contact', 'Number'], ['Biggest challenge right now', 'k8', 'Contact', 'Multi-select', ['Getting leads', 'Following up', 'Getting paid', 'Delivery', 'Hiring']],
+    ['Why did you download this?', 'k9', 'Contact', 'Long text'],
+    ['Domain name', 'k10', 'Business', 'Link'], ['Brand colours', 'k10', 'Business', 'Text'], ['Logo file', 'k10', 'Business', 'File'], ['Who approves the work?', 'k10', 'Business', 'Text'],
+    ['Trial plan', 'k11', 'Contact', 'Dropdown', ['Starter', 'Growth', 'Pro']], ['Coupon used', 'k11', 'Contact', 'Text'],
+    ['About', 'k12', 'Business', 'Long text'], ['Answer common questions', 'k12', 'Business', 'Checkbox'], ['Anything the AI must never say or do?', 'k12', 'Business', 'Text'], ['Are you running ads?', 'k12', 'Business', 'Dropdown', ['Yes', 'No', 'Planning to']], ['Pages you need', 'k12', 'Business', 'Multi-select', ['Home', 'About', 'Services', 'Pricing', 'Contact', 'Blog']], ['Websites you like', 'k12', 'Business', 'Long text']];
+  const DATES = ['02 Sep 2026', '14 Sep 2026', '29 Sep 2026', '06 Oct 2026', '18 Oct 2026', '27 Oct 2026', '03 Nov 2026', '10 Nov 2026'];
+  const LATER = ['Today', 'Yesterday', '2 days ago', 'Last week', '10 Nov 2026'];
+  const USED = ['Business Launch application form', 'Website + AI brief form', 'Book a call', 'Readiness quiz', 'ROI calculator', 'Onboarding checklist', 'Trial sign-up', 'Resource popup'];
+  const seed = () => {
+    const cats = CATS0.map(([id, name, desc, mod], i) => ({ id, name, desc, mod, by: i < 10 ? 'Form catalog import' : 'Joseph A.', created: i < 10 ? '10 Nov 2026' : '14 Nov 2026', updated: LATER[i % 5] }));
+    const fields = F0.map((x, i) => ({ id: 'cf' + (i + 1), name: x[0], key: x[0].toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 32), cat: x[1], mod: x[2], type: x[3], opts: x[4] ? x[4].slice() : [], req: i % 9 === 0, unique: x[3] === 'Email' || x[3] === 'Phone', card: i % 4 === 0, help: '', def: '', used: i % 3 === 0 ? 0 : 1 + (i % 4), forms: USED.filter((u, k) => (i + k) % 5 === 0).slice(0, 3), st: i === 9 || i === 28 || i === 40 ? 'Archived' : 'Active', by: i % 6 === 5 ? 'Joseph A.' : 'Form catalog import', created: i % 6 === 5 ? DATES[(i * 3) % 8] : '10 Nov 2026', updated: LATER[(i * 7) % 5], records: (i * 37) % 120 }));
+    const T = (id, name, cat, mods, n, color, desc, by, created) => ({ id, name, cat, mods, n, color, desc, by: by || 'Form catalog import', created: created || '10 Nov 2026', updated: LATER[id.length % 5], st: 'Active', auto: [] });
+    const tags = [T('t1', 'Business Launch', 'k4', ['Contact', 'Opportunity'], 18, '#274B3C', 'Applied for the Business Launch Package.'), T('t2', 'Call booked', 'k2', ['Contact'], 23, '#2C5F7C', 'Booked a discovery call.'), T('t3', 'CAS Kit', 'k9', ['Contact'], 31, '#58B936', 'Downloaded or bought the Customer Acquisition System Kit.'), T('t4', 'Cookbook', 'k9', ['Contact'], 27, '#8A5300', 'Downloaded the Automation Cookbook.'), T('t5', 'Quiz: Readiness', 'k8', ['Contact'], 19, '#5B4B8A', 'Finished the readiness quiz.'), T('t6', 'Referral', '', ['Contact', 'Business'], 12, '#E0A100', 'Came through a referral link.'), T('t7', 'VIP', '', ['Contact', 'Business'], 4, '#1C2A26', 'Top clients. Gets priority support.', 'Joseph A.', '14 Sep 2026'), T('t8', 'Webinar', '', ['Contact'], 16, '#2C5F7C', 'Registered for a webinar.'), T('t9', 'Workbooks', 'k9', ['Contact'], 22, '#3D8A22', 'Downloaded a fillable workbook.'), T('t10', 'free-lesson', 'k11', ['Contact'], 6, '#74CC52', 'Watched a free lesson and left an email. Added by Courses.', 'Courses (system)', '12 Nov 2026')];
+    tags[0].auto = ['Business Launch follow-up', 'Assign to sales team']; tags[1].auto = ['Call reminder (WhatsApp)']; tags[9].auto = ['Free lesson follow-up']; tags[3].auto = ['Cookbook nurture'];
+    const S = (id, name, desc, mod, match, rules, n, by, created) => ({ id, name, desc, mod, match, rules, n, by: by || 'Joseph A.', created, updated: LATER[(id.charCodeAt(1)) % 5], st: 'Active', usedIn: [] });
+    const segs = [S('s1', 'Downloaded a resource', 'Anyone who downloaded a resource in the last 90 days.', 'Contact', 'any', [['Tag', 'is', 'CAS Kit'], ['Tag', 'is', 'Cookbook'], ['Tag', 'is', 'Workbooks']], 48, null, '02 Sep 2026'), S('s2', 'Completed a quiz', 'Finished any quiz.', 'Contact', 'all', [['Tag', 'is', 'Quiz: Readiness']], 19, null, '14 Sep 2026'), S('s3', 'Lagos SMEs', 'Businesses in Lagos with 2 to 50 staff.', 'Business', 'all', [['City', 'contains', 'Lagos'], ['Number of staff', 'is between', '2 and 50']], 34, null, '29 Sep 2026'), S('s4', 'Health and beauty', 'Businesses in health and beauty.', 'Business', 'all', [['Industry', 'is', 'Health and beauty']], 21, null, '06 Oct 2026'), S('s5', 'Real estate', 'Businesses in real estate.', 'Business', 'all', [['Industry', 'is', 'Real estate']], 17, null, '06 Oct 2026'), S('s6', 'Business Launch prospects', 'Applied but not paid yet.', 'Opportunity', 'all', [['Tag', 'is', 'Business Launch'], ['Stage', 'is not', 'Won'], ['Monthly marketing budget (NGN)', 'is more than', '50,000']], 14, null, '18 Oct 2026')];
+    segs[0].usedIn = ['Email › Resource nurture', 'Automation › Resource follow-up']; segs[2].usedIn = ['Email › Lagos SME newsletter']; segs[5].usedIn = ['Pipeline › Business Launch Package', 'Automation › Business Launch follow-up'];
+    return { cats, fields, tags, segs };
+  };
+  const SUB = [['fields', 'Custom fields'], ['tags', 'Tags'], ['segs', 'Segments'], ['cats', 'Field categories']];
+  const PAL = ['#274B3C', '#3D8A22', '#58B936', '#74CC52', '#2C5F7C', '#5B4B8A', '#8A5300', '#E0A100', '#1C2A26', '#5C6962'];
+  PR.renderVals = function () {
+    const v = RV0.call(this);
+    const s = this.state;
+    return { ...v, ...this.setVals() };
+  };
+  PR.setVals = function () {
+    const s = this.state; const on = !!s.setOn; const tab = s.stab || 'fields';
+    if (!this._sd) this._sd = seed();
+    const D = this._sd;
+    const up = (fn, msg) => { fn(D); this.setState({ sv: (s.sv || 0) + 1, sToast: msg || 'Saved' }); };
+    const catName = (id) => (D.cats.find((c) => c.id === id) || { name: 'Uncategorized' }).name;
+    const sf = s.sf || {}; const setF = (k) => (e) => this.setState({ sf: { ...sf, [k]: e.target.value }, spage: 1 });
+    const q = (s.sq || '').toLowerCase(); const hasQ = (...xs) => !q || xs.some((x) => String(x || '').toLowerCase().includes(q));
+    const sel = (s.ssel || {})[tab]; const pick = (id) => this.setState((st) => ({ ssel: { ...(st.ssel || {}), [tab]: id }, sopen: {}, sToast: '' }));
+    const close = () => this.setState((st) => ({ ssel: { ...(st.ssel || {}), [tab]: null } }));
+    const openS = s.sopen || {}; const togS = (k, def) => () => this.setState((st) => ({ sopen: { ...(st.sopen || {}), [k]: !((st.sopen || {})[k] === undefined ? def : (st.sopen || {})[k]) } }));
+    const cell = (t, kind, x) => ({ t: t == null ? '' : String(t), isOpen: kind === 'open', isMute: kind === 'mute', isTxt: !kind || kind === 'txt', isNum: kind === 'num', isPill: kind === 'pill', isChip: kind === 'chip', isDot: kind === 'dot', isAct: kind === 'act', isMono: kind === 'mono', ...(x || {}) });
+    const pill = (t, tone) => { const T2 = { ok: ['#E6F5DE', '#274B3C'], warn: ['#FFF4DB', '#6B4100'], off: ['#EEF1EC', '#5C6962'], blue: ['#E4EFF6', '#2C5F7C'] }[tone || 'off']; return cell(t, 'pill', { bg: T2[0], fg: T2[1] }); };
+    const acts = (id, archived) => cell('', 'act', { edit: () => pick(id), arch: () => up((d) => { const L = d[tab]; const r = L.find((z) => z.id === id); if (r) { r.st = r.st === 'Archived' ? 'Active' : 'Archived'; r.updated = 'Today'; } }, archived ? 'Restored' : 'Archived. Nothing is lost, and you can restore it.'), archLabel: archived ? 'Restore' : 'Archive' });
+    const archivedN = D.fields.filter((f) => f.st === 'Archived').length + D.tags.filter((t) => t.st === 'Archived').length + D.segs.filter((t) => t.st === 'Archived').length + D.cats.filter((t) => t.st === 'Archived').length;
+    const counts = { fields: D.fields.filter((f) => f.st !== 'Archived').length, tags: D.tags.filter((f) => f.st !== 'Archived').length, segs: D.segs.filter((f) => f.st !== 'Archived').length, cats: D.cats.filter((f) => f.st !== 'Archived').length };
+    const sTabs = SUB.map(([id, label]) => ({ label, n: counts[id], on: id === tab ? 'true' : 'false', line: id === tab ? '#274B3C' : 'transparent', color: id === tab ? '#1C2A26' : '#5C6962', weight: id === tab ? 700 : 500, pick: () => this.setState({ stab: id, sq: '', sf: {}, spage: 1, sToast: '' }) }));
+    const sKpis = [['Custom fields', counts.fields, 'fields'], ['Tags', counts.tags, 'tags'], ['Segments', counts.segs, 'segs'], ['Field categories', counts.cats, 'cats'], ['Archived', archivedN, null]].map(([l, n, id]) => ({ l, n, bd: id === tab ? '#58B936' : '#DDE4DB', go: () => { if (id) this.setState({ stab: id, sq: '', sf: {}, spage: 1 }); else this.setState({ sf: { ...sf, st: 'Archived' }, spage: 1 }); } }));
+    const OPT = (label, k, opts) => ({ label, value: sf[k] || '', onChange: setF(k), opts: [{ v: '', l: label + ': any' }].concat(opts.map((o) => (Array.isArray(o) ? { v: o[0], l: o[1] } : { v: o, l: o }))) });
+    const stF = OPT('Status', 'st', ['Active', 'Archived']); const st = sf.st || '';
+    const stOK = (r) => (st ? r.st === st : r.st !== 'Archived');
+    let sFilters = [], sCols = [], rowsAll = [], sNewLabel = '', sNew = () => {}, sSecondary = [], ed = null;
+    const nowId = () => Date.now().toString(36);
+    if (tab === 'fields') {
+      sFilters = [OPT('Module', 'mod', ['Contact', 'Business', 'Opportunity']), OPT('Category', 'cat', [['none', 'Uncategorized']].concat(D.cats.map((c) => [c.id, c.name]))), OPT('Field type', 'type', FT), stF];
+      const L = D.fields.filter((f) => stOK(f) && (!sf.mod || f.mod === sf.mod) && (!sf.cat || (sf.cat === 'none' ? !f.cat : f.cat === sf.cat)) && (!sf.type || f.type === sf.type) && hasQ(f.name, f.key, catName(f.cat)));
+      sCols = [['Name', 300], ['Category', 200], ['Module', 110], ['Field type', 110], ['Required', 90], ['Used in', 80], ['Options', 80], ['Created', 110], ['Updated', 110], ['Created by', 160], ['Status', 90], ['', 140]];
+      rowsAll = L.map((f) => ({ id: f.id, cells: [cell(f.name, 'open', { go: () => pick(f.id) }), cell(catName(f.cat), 'chip'), cell(f.mod), cell(f.type), cell(f.req ? 'Yes' : 'No', 'mute'), cell(f.forms.length, 'num'), cell(f.opts.length || '—', 'num'), cell(f.created, 'mute'), cell(f.updated, 'mute'), cell(f.by, 'mute'), f.st === 'Archived' ? pill('Archived', 'off') : pill('Active', 'ok'), acts(f.id, f.st === 'Archived')] }));
+      sNewLabel = '+ Custom field'; sNew = () => { const id = 'cf' + nowId(); up((d) => d.fields.unshift({ id, name: 'New field', key: 'new_field', cat: sf.cat && sf.cat !== 'none' ? sf.cat : '', mod: 'Contact', type: 'Text', opts: [], req: false, unique: false, card: false, help: '', def: '', used: 0, forms: [], st: 'Active', by: 'Joseph A.', created: 'Today', updated: 'Today', records: 0 }), 'New field added. Name it below.'); this.setState({ ssel: { ...(s.ssel || {}), fields: id }, sopen: {} }); };
+      sSecondary = [{ label: '+ Category', go: () => { const id = 'k' + nowId(); up((d) => d.cats.unshift({ id, name: 'New category', desc: '', mod: 'Contact', by: 'Joseph A.', created: 'Today', updated: 'Today' }), 'Category added'); this.setState({ stab: 'cats', ssel: { ...(s.ssel || {}), cats: id }, sopen: {} }); } }];
+      const f = D.fields.find((x) => x.id === sel);
+      if (f) { const u = (fn) => up(() => { fn(f); f.updated = 'Today'; });
+        const hasOpts = f.type === 'Dropdown' || f.type === 'Multi-select';
+        ed = { eyebrow: 'Custom field · ' + f.mod, title: f.name, sub: catName(f.cat) + ' · ' + f.type + ' · used in ' + f.forms.length + (f.forms.length === 1 ? ' form' : ' forms'), pills: [f.st === 'Archived' ? { t: 'Archived', bg: '#EEF1EC', fg: '#5C6962' } : { t: 'Active', bg: '#E6F5DE', fg: '#274B3C' }].concat(f.req ? [{ t: 'Required', bg: '#E4EFF6', fg: '#2C5F7C' }] : []),
+          acts: [{ label: 'Duplicate', go: () => { const id = 'cf' + nowId(); up((d) => d.fields.unshift({ ...f, id, name: f.name + ' (copy)', key: f.key + '_copy', opts: f.opts.slice(), forms: [], created: 'Today', updated: 'Today', by: 'Joseph A.' }), 'Duplicated'); this.setState({ ssel: { ...(s.ssel || {}), fields: id } }); } }, { label: f.st === 'Archived' ? 'Restore' : 'Archive', go: () => u((y) => { y.st = y.st === 'Archived' ? 'Active' : 'Archived'; }) }],
+          secs: [
+            ['b1', 'Basics', f.type + ' · ' + f.mod, true, [
+              { isText: true, label: 'Field name', value: f.name, on: (e) => u((y) => { y.name = e.target.value; }), span: '1 / -1' },
+              { isMono: true, label: 'Field key (used in forms, merge fields and the API)', value: '{{contact.' + f.key + '}}', span: '1 / -1' },
+              { isSel: true, label: 'Module', value: f.mod, opts: ['Contact', 'Business', 'Opportunity'].map((o) => ({ v: o, l: o })), on: (e) => u((y) => { y.mod = e.target.value; }) },
+              { isSel: true, label: 'Category', value: f.cat, opts: [{ v: '', l: 'Uncategorized' }].concat(D.cats.map((c) => ({ v: c.id, l: c.name }))), on: (e) => u((y) => { y.cat = e.target.value; }) },
+              { isSel: true, label: 'Field type', value: f.type, opts: FT.map((o) => ({ v: o, l: o })), on: (e) => u((y) => { y.type = e.target.value; }) },
+              { isNote: true, tone: f.records ? 'warn' : 'note', text: f.records ? f.records + ' records already have a value. Changing the type keeps values that still fit and lists the rest for you to fix.' : 'No record has a value yet, so the type can change freely.', span: '1 / -1' }]],
+            ...(hasOpts ? [['b2', 'Options', f.opts.length + ' options', true, [
+              { isList: true, span: '1 / -1', items: f.opts.map((o, i) => ({ v: o, n: i + 1, on: (e) => u((y) => { y.opts[i] = e.target.value; }), up: () => u((y) => { if (i > 0) { const t2 = y.opts[i - 1]; y.opts[i - 1] = y.opts[i]; y.opts[i] = t2; } }), del: () => u((y) => { y.opts.splice(i, 1); }) })), add: () => u((y) => { y.opts.push('New option'); }) },
+              { isNote: true, tone: 'note', text: 'Removing an option keeps it on records that already have it. Those show as “old option” until you change them.', span: '1 / -1' }]]] : []),
+            ['b3', 'Rules', [f.req ? 'Required' : 'Optional', f.unique ? 'unique' : null, f.card ? 'on the contact card' : null].filter(Boolean).join(' · '), false, [
+              { isChk: true, label: 'Required on forms that use it', value: f.req, on: () => u((y) => { y.req = !y.req; }), span: '1 / -1' },
+              { isChk: true, label: 'Must be unique (no two records share a value)', value: f.unique, on: () => u((y) => { y.unique = !y.unique; }), span: '1 / -1' },
+              { isChk: true, label: 'Show on the contact card', value: f.card, on: () => u((y) => { y.card = !y.card; }), span: '1 / -1' },
+              { isText: true, label: 'Help text (shown under the field)', value: f.help, ph: 'Optional', on: (e) => u((y) => { y.help = e.target.value; }), span: '1 / -1' },
+              { isText: true, label: 'Default value', value: f.def, ph: 'None', on: (e) => u((y) => { y.def = e.target.value; }) }]],
+            ['b4', 'Where it is used', f.forms.length + ' forms · ' + f.records + ' records', false, [
+              { isMini: true, span: '1 / -1', head: ['Used in', 'Type'], rows: f.forms.length ? f.forms.map((x) => [x, /quiz/i.test(x) ? 'Quiz' : /calculator/i.test(x) ? 'Calculator' : /checklist/i.test(x) ? 'Onboarding' : 'Form']) : [['Not used in any form yet', '—']] },
+              { isNote: true, tone: 'note', text: 'Archiving hides it from forms and filters but keeps every value on records. Delete is only possible when no form uses it and no record has a value.', span: '1 / -1' }]],
+            ['b5', 'History', 'Created ' + f.created, false, [{ isMini: true, span: '1 / -1', head: ['', ''], rows: [['Created', f.created], ['Created by', f.by], ['Updated', f.updated]] }]]] };
+      }
+    } else if (tab === 'tags') {
+      sFilters = [OPT('Module', 'mod', ['Contact', 'Business', 'Opportunity']), OPT('Category', 'cat', [['none', 'Uncategorized']].concat(D.cats.map((c) => [c.id, c.name]))), stF];
+      const L = D.tags.filter((t) => stOK(t) && (!sf.mod || t.mods.includes(sf.mod)) && (!sf.cat || (sf.cat === 'none' ? !t.cat : t.cat === sf.cat)) && hasQ(t.name, t.desc, catName(t.cat)));
+      sCols = [['Name', 220], ['Description', 280], ['Category', 190], ['Modules', 150], ['Records tagged', 120], ['Automations', 100], ['Created', 110], ['Updated', 110], ['Created by', 160], ['Status', 90], ['', 140]];
+      rowsAll = L.map((t) => ({ id: t.id, cells: [cell(t.name, 'open', { go: () => pick(t.id), dot: t.color }), cell(t.desc || '—', 'mute'), cell(catName(t.cat), 'chip'), cell(t.mods.join(', ')), cell(t.n, 'num'), cell(t.auto.length || '—', 'num'), cell(t.created, 'mute'), cell(t.updated, 'mute'), cell(t.by, 'mute'), t.st === 'Archived' ? pill('Archived', 'off') : pill('Active', 'ok'), acts(t.id, t.st === 'Archived')] }));
+      sNewLabel = '+ Tag'; sNew = () => { const id = 't' + nowId(); up((d) => d.tags.unshift({ id, name: 'new-tag', cat: '', mods: ['Contact'], n: 0, color: '#58B936', desc: '', by: 'Joseph A.', created: 'Today', updated: 'Today', st: 'Active', auto: [] }), 'New tag added. Name it below.'); this.setState({ ssel: { ...(s.ssel || {}), tags: id }, sopen: {} }); };
+      const t = D.tags.find((x) => x.id === sel);
+      if (t) { const u = (fn) => up(() => { fn(t); t.updated = 'Today'; }); const ppl = this.contacts.filter((c) => c.tags.includes(t.name)).slice(0, 5);
+        ed = { eyebrow: 'Tag', title: t.name, sub: catName(t.cat) + ' · ' + t.n + ' records tagged', pills: [t.st === 'Archived' ? { t: 'Archived', bg: '#EEF1EC', fg: '#5C6962' } : { t: 'Active', bg: '#E6F5DE', fg: '#274B3C' }].concat(t.by === 'Courses (system)' ? [{ t: 'Added by Courses', bg: '#E4EFF6', fg: '#2C5F7C' }] : []),
+          acts: [{ label: 'See tagged contacts', go: () => this.setState({ setOn: false, f: { ...s.f, tag: t.name }, page: 1 }) }, { label: t.st === 'Archived' ? 'Restore' : 'Archive', go: () => u((y) => { y.st = y.st === 'Archived' ? 'Active' : 'Archived'; }) }],
+          secs: [
+            ['g1', 'Basics', t.mods.join(', '), true, [
+              { isText: true, label: 'Tag name', value: t.name, on: (e) => u((y) => { y.name = e.target.value; }), span: '1 / -1' },
+              { isColors: true, label: 'Colour', span: '1 / -1', items: PAL.map((c) => ({ c, on: c === t.color ? 'true' : 'false', ring: c === t.color ? '0 0 0 2px #FFFFFF, 0 0 0 4px ' + c : 'none', go: () => u((y) => { y.color = c; }) })) },
+              { isText: true, label: 'Description (why people get this tag)', value: t.desc, ph: 'Optional', on: (e) => u((y) => { y.desc = e.target.value; }), span: '1 / -1' },
+              { isSel: true, label: 'Category', value: t.cat, opts: [{ v: '', l: 'Uncategorized' }].concat(D.cats.map((c) => ({ v: c.id, l: c.name }))), on: (e) => u((y) => { y.cat = e.target.value; }) },
+              { isChks: true, label: 'Can be added to', span: '1 / -1', items: ['Contact', 'Business', 'Opportunity'].map((m) => ({ l: m, v: t.mods.includes(m), on: () => u((y) => { y.mods = y.mods.includes(m) ? y.mods.filter((z) => z !== m) : y.mods.concat([m]); }) })) }]],
+            ['g2', 'Automations', t.auto.length ? t.auto.length + ' use this tag' : 'None yet', true, [
+              { isMini: true, span: '1 / -1', head: ['When this tag is added', 'Status'], rows: t.auto.length ? t.auto.map((a) => [a, 'Live']) : [['No automation starts from this tag', '—']] },
+              { isNote: true, tone: 'note', text: 'Renaming a tag updates every record and every automation that uses it.', span: '1 / -1' }]],
+            ['g3', 'Records tagged', t.n + ' records', false, [{ isMini: true, span: '1 / -1', head: ['Contact', 'Email'], rows: ppl.length ? ppl.map((c) => [c.name, c.email]) : [['No records yet', '—']] }]],
+            ['g4', 'History', 'Created ' + t.created, false, [{ isMini: true, span: '1 / -1', head: ['', ''], rows: [['Created', t.created], ['Created by', t.by], ['Updated', t.updated]] }]]] };
+      }
+    } else if (tab === 'segs') {
+      sFilters = [OPT('Module', 'mod', ['Contact', 'Business', 'Opportunity']), stF];
+      const L = D.segs.filter((g) => stOK(g) && (!sf.mod || g.mod === sf.mod) && hasQ(g.name, g.desc));
+      sCols = [['Name', 240], ['Description', 300], ['Module', 110], ['Rules', 70], ['Records', 90], ['Used in', 80], ['Created', 110], ['Updated', 110], ['Created by', 140], ['Status', 90], ['', 140]];
+      rowsAll = L.map((g) => ({ id: g.id, cells: [cell(g.name, 'open', { go: () => pick(g.id) }), cell(g.desc, 'mute'), cell(g.mod), cell(g.rules.length, 'num'), cell(g.n, 'num'), cell(g.usedIn.length || '—', 'num'), cell(g.created, 'mute'), cell(g.updated, 'mute'), cell(g.by, 'mute'), g.st === 'Archived' ? pill('Archived', 'off') : pill('Active', 'ok'), acts(g.id, g.st === 'Archived')] }));
+      sNewLabel = '+ Segment'; sNew = () => { const id = 's' + nowId(); up((d) => d.segs.unshift({ id, name: 'New segment', desc: '', mod: 'Contact', match: 'all', rules: [['Tag', 'is', 'Webinar']], n: 16, by: 'Joseph A.', created: 'Today', updated: 'Today', st: 'Active', usedIn: [] }), 'New segment added. Set its rules below.'); this.setState({ ssel: { ...(s.ssel || {}), segs: id }, sopen: {} }); };
+      const g = D.segs.find((x) => x.id === sel);
+      if (g) { const u = (fn) => up(() => { fn(g); g.updated = 'Today'; }); const FIELDS = ['Tag', 'Stage', 'Source', 'City', 'Country', 'Engagement', 'Lead score', 'Industry', 'Number of staff', 'Monthly marketing budget (NGN)', 'Portal', 'Course'];
+        const ppl = this.contacts.filter((c) => c.segments.includes(g.name)).slice(0, 5);
+        ed = { eyebrow: 'Segment · ' + g.mod, title: g.name, sub: g.n + ' records match · updates by itself', pills: [g.st === 'Archived' ? { t: 'Archived', bg: '#EEF1EC', fg: '#5C6962' } : { t: 'Active', bg: '#E6F5DE', fg: '#274B3C' }, { t: 'Live', bg: '#E4EFF6', fg: '#2C5F7C' }],
+          acts: [{ label: 'See matching contacts', go: () => this.setState({ setOn: false, f: { ...s.f, segment: g.name }, page: 1 }) }, { label: g.st === 'Archived' ? 'Restore' : 'Archive', go: () => u((y) => { y.st = y.st === 'Archived' ? 'Active' : 'Archived'; }) }],
+          secs: [
+            ['e1', 'Basics', g.mod, true, [
+              { isText: true, label: 'Segment name', value: g.name, on: (e) => u((y) => { y.name = e.target.value; }), span: '1 / -1' },
+              { isText: true, label: 'Description', value: g.desc, ph: 'Optional', on: (e) => u((y) => { y.desc = e.target.value; }), span: '1 / -1' },
+              { isSel: true, label: 'Module', value: g.mod, opts: ['Contact', 'Business', 'Opportunity'].map((o) => ({ v: o, l: o })), on: (e) => u((y) => { y.mod = e.target.value; }) }]],
+            ['e2', 'Rules', g.rules.length + (g.rules.length === 1 ? ' rule' : ' rules') + ' · match ' + g.match, true, [
+              { isSeg: true, label: 'Records must match', span: '1 / -1', items: [['all', 'All rules'], ['any', 'Any rule']].map(([k2, l]) => ({ l, on: g.match === k2 ? 'true' : 'false', bg: g.match === k2 ? '#274B3C' : '#FFFFFF', fg: g.match === k2 ? '#FBFCF8' : '#274B3C', go: () => u((y) => { y.match = k2; }) })) },
+              { isRules: true, span: '1 / -1', items: g.rules.map((r, i) => ({ n: i + 1, word: i === 0 ? 'Where' : g.match === 'all' ? 'and' : 'or', f: r[0], o: r[1], v: r[2], fOpts: FIELDS.map((x) => ({ v: x, l: x })), oOpts: ['is', 'is not', 'contains', 'is more than', 'is less than', 'is between', 'is empty'].map((x) => ({ v: x, l: x })), onF: (e) => u((y) => { y.rules[i][0] = e.target.value; }), onO: (e) => u((y) => { y.rules[i][1] = e.target.value; }), onV: (e) => u((y) => { y.rules[i][2] = e.target.value; }), del: () => u((y) => { y.rules.splice(i, 1); }) })), add: () => u((y) => { y.rules.push(['Tag', 'is', '']); }) },
+              { isNote: true, tone: 'note', text: 'Segments update by themselves: a record joins or leaves the moment it starts or stops matching.', span: '1 / -1' }]],
+            ['e3', 'Preview', g.n + ' records match', false, [{ isMini: true, span: '1 / -1', head: ['Contact', 'Email'], rows: ppl.length ? ppl.map((c) => [c.name, c.email]) : [['No records match yet', '—']] }]],
+            ['e4', 'Used in', g.usedIn.length ? g.usedIn.length + ' places' : 'Not used yet', false, [{ isMini: true, span: '1 / -1', head: ['Used in', ''], rows: g.usedIn.length ? g.usedIn.map((x) => [x, 'Live']) : [['No email, automation or pipeline uses it', '—']] }, { isNote: true, tone: 'warn', text: 'A segment that is in use cannot be deleted. Archive it, or remove it from these places first.', span: '1 / -1' }]],
+            ['e5', 'History', 'Created ' + g.created, false, [{ isMini: true, span: '1 / -1', head: ['', ''], rows: [['Created', g.created], ['Created by', g.by], ['Updated', g.updated]] }]]] };
+      }
+    } else {
+      sFilters = [OPT('Module', 'mod', ['Contact', 'Business', 'Opportunity']), stF];
+      const L = D.cats.filter((c) => stOK({ st: c.st || 'Active' }) && (!sf.mod || c.mod === sf.mod) && hasQ(c.name, c.desc));
+      sCols = [['Name', 260], ['Description', 340], ['Module', 110], ['Custom fields', 120], ['Tags', 70], ['Created', 110], ['Updated', 110], ['Created by', 170], ['Status', 90], ['', 140]];
+      rowsAll = L.map((c) => ({ id: c.id, cells: [cell(c.name, 'open', { go: () => pick(c.id) }), cell(c.desc, 'mute'), cell(c.mod), cell(D.fields.filter((f) => f.cat === c.id && f.st !== 'Archived').length, 'num'), cell(D.tags.filter((t) => t.cat === c.id).length || '—', 'num'), cell(c.created, 'mute'), cell(c.updated, 'mute'), cell(c.by, 'mute'), (c.st || 'Active') === 'Archived' ? pill('Archived', 'off') : pill('Active', 'ok'), acts(c.id, c.st === 'Archived')] }));
+      sNewLabel = '+ Category'; sNew = () => { const id = 'k' + nowId(); up((d) => d.cats.unshift({ id, name: 'New category', desc: '', mod: 'Contact', by: 'Joseph A.', created: 'Today', updated: 'Today' }), 'Category added. Name it below.'); this.setState({ ssel: { ...(s.ssel || {}), cats: id }, sopen: {} }); };
+      const c = D.cats.find((x) => x.id === sel);
+      if (c) { const u = (fn) => up(() => { fn(c); c.updated = 'Today'; }); const fs = D.fields.filter((f) => f.cat === c.id); const ts = D.tags.filter((t) => t.cat === c.id);
+        ed = { eyebrow: 'Field category · ' + c.mod, title: c.name, sub: fs.length + ' custom fields · ' + ts.length + ' tags', pills: [(c.st || 'Active') === 'Archived' ? { t: 'Archived', bg: '#EEF1EC', fg: '#5C6962' } : { t: 'Active', bg: '#E6F5DE', fg: '#274B3C' }],
+          acts: [{ label: 'See its fields', go: () => this.setState({ stab: 'fields', sf: { cat: c.id }, spage: 1 }) }, { label: c.st === 'Archived' ? 'Restore' : 'Archive', go: () => u((y) => { y.st = y.st === 'Archived' ? 'Active' : 'Archived'; }) }],
+          secs: [
+            ['c1', 'Basics', c.mod, true, [
+              { isText: true, label: 'Category name', value: c.name, on: (e) => u((y) => { y.name = e.target.value; }), span: '1 / -1' },
+              { isText: true, label: 'Description', value: c.desc, ph: 'Optional', on: (e) => u((y) => { y.desc = e.target.value; }), span: '1 / -1' },
+              { isSel: true, label: 'Module', value: c.mod, opts: ['Contact', 'Business', 'Opportunity'].map((o) => ({ v: o, l: o })), on: (e) => u((y) => { y.mod = e.target.value; }) }]],
+            ['c2', 'Custom fields in it', fs.length + ' fields', true, [{ isMini: true, span: '1 / -1', head: ['Field', 'Type', 'Status'], rows: fs.length ? fs.map((f) => [f.name, f.type, f.st]) : [['No fields yet', '—', '—']] }, { isNote: true, tone: 'note', text: 'Move a field by changing its category on the field. Archiving a category leaves its fields as Uncategorized.', span: '1 / -1' }]],
+            ['c3', 'Tags in it', ts.length + ' tags', false, [{ isMini: true, span: '1 / -1', head: ['Tag', 'Records'], rows: ts.length ? ts.map((t) => [t.name, String(t.n)]) : [['No tags in this category', '—']] }]],
+            ['c4', 'History', 'Created ' + c.created, false, [{ isMini: true, span: '1 / -1', head: ['', ''], rows: [['Created', c.created], ['Created by', c.by], ['Updated', c.updated]] }]]] };
+      }
+    }
+    const size = s.ssize || 25; const pageTotal = Math.max(1, Math.ceil(rowsAll.length / size)); const page = Math.min(s.spage || 1, pageTotal); const start = (page - 1) * size;
+    const sRows = rowsAll.slice(start, start + size).map((r, i) => ({ ...r, n: start + i + 1, bg: r.id === sel ? '#F0F8EB' : '#FFFFFF' }));
+    const sEdS = ed ? ed.secs.map(([k, title, sum, def, fields], i) => { const op = openS[k] === undefined ? def : openS[k]; return { k, n: i + 1, title, sum, open: op, closed: !op, exp: op ? 'true' : 'false', chev: op ? '▴' : '▾', tog: togS(k, def), fields: fields.map((f) => ({ isText: false, isMono: false, isSel: false, isNote: false, isList: false, isChk: false, isChks: false, isColors: false, isMini: false, isSeg: false, isRules: false, span: 'auto', ph: '', noteBg: f.tone === 'warn' ? '#FFF4DB' : f.tone === 'ok' ? '#E6F5DE' : '#F4F6F1', noteFg: f.tone === 'warn' ? '#6B4100' : '#274B3C', noteBd: f.tone === 'warn' ? '#E0A100' : '#DDE4DB', ...f, head: (f.head || []).map((h) => ({ h })), mrows: (f.rows || []).map((r) => ({ cells: r.map((c2) => ({ c: c2 })) })), value: f.value === undefined ? '' : f.value })) }; }) : [];
+    const pBtn = (n) => ({ n, cur: n === page ? 'page' : 'false', bg: n === page ? '#274B3C' : '#FFFFFF', fg: n === page ? '#FBFCF8' : '#274B3C', bd: n === page ? '#274B3C' : '#DDE4DB', go: () => this.setState({ spage: n }) });
+    return {
+      isSet: on, notSet: !on, headCount: on ? 'Fields, tags, segments and field categories' : '',
+      pplCur: on ? 'false' : 'page', setCur: on ? 'page' : 'false', pplBg: on ? 'transparent' : '#FFFFFF', setBg: on ? '#FFFFFF' : 'transparent', pplFg: on ? '#5C6962' : '#1C2A26', setFg: on ? '#1C2A26' : '#5C6962', pplW: on ? 600 : 700, setW: on ? 700 : 600,
+      goPeople: () => { this.setState({ setOn: false }); try { history.replaceState(null, '', '#'); } catch (e) {} }, goSet: () => this.setState({ setOn: true, stab: s.stab || 'fields' }),
+      sTabs, sKpis, sFilters, sCols: sCols.map(([l, w]) => ({ l, w: w + 'px' })), sRows, sEmpty: rowsAll.length === 0, sQ: s.sq || '', onSQ: (e) => this.setState({ sq: e.target.value, spage: 1 }),
+      sQph: 'Search ' + SUB.find((x) => x[0] === tab)[1].toLowerCase() + '…', sNew, sNewLabel, sSecondary,
+      sCount: rowsAll.length + ' ' + SUB.find((x) => x[0] === tab)[1].toLowerCase() + (st === 'Archived' ? ' (archived)' : ''), sToast: s.sToast || '', sHasToast: !!s.sToast,
+      sRange: rowsAll.length ? (start + 1) + '–' + Math.min(start + size, rowsAll.length) + ' of ' + rowsAll.length : '0 of 0', sPages: Array.from({ length: pageTotal }, (_, i) => pBtn(i + 1)), sSize: String(size), onSSize: (e) => this.setState({ ssize: Number(e.target.value), spage: 1 }),
+      sEd: !!ed, sNoEd: !ed, ed: ed || { eyebrow: '', title: '', sub: '', pills: [], acts: [] }, sEdS, sClose: close,
+      sGrid: ed ? 'minmax(0, 1fr) 500px' : 'minmax(0, 1fr)'
+    };
+  };
+})();
+
+
+;(() => { const PR = Component.prototype; if (PR.__sp) return; PR.__sp = true;
+  const NAV = [{"name": "Pinned", "items": [{"href": "https://claude.ai/artifact/7ziUVZwmVKc1ZfhiRKMLpa", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011l9-7%209%207v9a1%201%200%200%201-1%201h-5v-6H9v6H4a1%201%200%200%201-1-1z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Dashboard"}, {"href": "https://claude.ai/artifact/7ziUVZwmVKc1ZfhiRKMLpa", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020V10M10%2020V4M16%2020v-7M22%2020H2%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Reports"}, {"href": "https://claude.ai/artifact/7ziUVZwmVKc1ZfhiRKMLpa", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%208a6%206%200%200%200-12%200c0%207-3%209-3%209h18s-3-2-3-9%22%2F%3E%3Cpath%20d%3D%22M13.7%2021a2%202%200%200%201-3.4%200%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Targets & alerts"}, {"href": "Contacts.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Contacts"}]}, {"name": "Sell", "items": [{"href": "Pipelines.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2211%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%224%22%20width%3D%224%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Pipelines"}, {"href": "SalesTeam.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Sales team"}, {"href": "Payments.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%225%22%20width%3D%2219%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M2.5%2010h19M7%2015h3%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Payments"}, {"href": "Loyalty.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%2218%22%20height%3D%224%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M12%208v13M19%2012v9H5v-9%22%2F%3E%3Cpath%20d%3D%22M12%208c-2-4-6-4-6-1.5S10%208%2012%208zM12%208c2-4%206-4%206-1.5S14%208%2012%208z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Loyalty & referrals"}, {"href": "Promotion.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010v4h4l8%205V5L7%2010z%22%2F%3E%3Cpath%20d%3D%22M19%209a4%204%200%200%201%200%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Promotion library"}]}, {"name": "Market", "items": [{"href": "Email.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22m3%207%209%206%209-6%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Email & messaging"}, {"href": "Notifications.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%208a6%206%200%200%200-12%200c0%207-3%209-3%209h18s-3-2-3-9%22%2F%3E%3Cpath%20d%3D%22M13.7%2021a2%202%200%200%201-3.4%200%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Notifications"}, {"href": "Reviews.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l2.8%205.7%206.2.9-4.5%204.4%201%206.2L12%2017.3%206.5%2020.2l1-6.2L3%209.6l6.2-.9z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Reviews"}, {"href": "PagesSEO.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M7%206.5h.01M10%206.5h.01%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Pages & SEO"}, {"href": "Library2.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204.5A1.5%201.5%200%200%201%205.5%203H11v18H5.5A1.5%201.5%200%200%201%204%2019.5z%22%2F%3E%3Cpath%20d%3D%22M13%203h5.5A1.5%201.5%200%200%201%2020%204.5v15a1.5%201.5%200%200%201-1.5%201.5H13z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Resources"}, {"href": "Quizzes.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M9.5%209a2.5%202.5%200%201%201%203.5%202.3c-.6.3-1%20.9-1%201.6v.6M12%2017h.01%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Quizzes & Surveys"}, {"href": "Forms.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013l2%202%204-4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Forms & submissions"}]}, {"name": "Deliver", "items": [{"href": "Projects.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M8%2012l3%203%205-6%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Projects & tasks"}, {"href": "Tickets.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%208a2%202%200%200%200%202-2h14a2%202%200%200%200%202%202v2a2%202%200%200%200%200%204v2a2%202%200%200%200-2%202H5a2%202%200%200%200-2-2v-2a2%202%200%200%200%200-4z%22%2F%3E%3Cpath%20d%3D%22M9%206v12%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Tickets"}, {"href": "ClientPortal.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M8%2014h4%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2214%22%20r%3D%221.5%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Client portal"}, {"href": "Bookings.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224.5%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209.5h18M8%202.5v4M16%202.5v4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Bookings"}, {"href": "FormRecord.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013l2%202%204-4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Website + AI Briefs"}, {"href": "DemosModule.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%2020h8M12%2016v4M10%208.5l4%201.5-4%201.5z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Prototype demos"}]}, {"name": "Content", "items": [{"href": "Courses.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205z%22%2F%3E%3Cpath%20d%3D%22M6%2011v5c3%202%209%202%2012%200v-5%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Courses"}, {"href": "Community.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v11H9l-5%204z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Community"}, {"href": "SalesContent.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2019.5V5a2%202%200%200%201%202-2h14v15H6a2%202%200%200%200-2%202zM8%207h8M8%2011h6%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Sales Playbook"}]}, {"name": "Team", "items": [{"href": "MyHR.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013l2%202%204-4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "My HR"}, {"href": "TeamLearn.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205z%22%2F%3E%3Cpath%20d%3D%22M6%2011v5c3%202%209%202%2012%200v-5%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Learn"}]}, {"name": "Admin", "items": [{"href": "TeamAccess.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Team & access"}, {"href": "HRAttendance.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013l2%202%204-4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "HR"}, {"href": "Performance.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020V10M10%2020V4M16%2020v-7M22%2020H2%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Performance"}, {"href": "TeamLearning.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205z%22%2F%3E%3Cpath%20d%3D%22M6%2011v5c3%202%209%202%2012%200v-5%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Team learning"}, {"href": "Corps.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Corps & interns"}, {"href": "Recruit.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Recruitment"}, {"href": "Payroll.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%225%22%20width%3D%2219%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M2.5%2010h19M7%2015h3%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Payroll"}, {"href": "Books.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%225%22%20width%3D%2219%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M2.5%2010h19M7%2015h3%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Bank & books"}, {"href": "Audit.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%208l-4%204%204%204M16%208l4%204-4%204M13.5%205l-3%2014%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Audit log"}, {"href": "Scripts.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%208l-4%204%204%204M16%208l4%204-4%204M13.5%205l-3%2014%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Scripts & tracking"}]}];
+  const ACTIVE = 'Contacts';
+  const ICON = (p) => 'url(data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>') + ') center / 16px 16px no-repeat';
+  const IC = { collapse: ICON('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 10l-2 2 2 2"/>'), expand: ICON('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 10l2 2-2 2"/>'), search: ICON('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'), pin: ICON('<path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/>'), chev: ICON('<path d="M6 9l6 6 6-6"/>') };
+  const ALL = []; NAV.forEach((g, gi) => g.items.forEach((it, ii) => ALL.push({ ...it, id: 'n' + gi + '_' + ii, home: gi === 0 ? 'General' : g.name })));
+  const DEF = { c: false, f: { Team: true, Admin: true }, p: NAV[0].items.map((it, ii) => 'n0_' + ii) };
+  const RV = PR.renderVals;
+  PR.renderVals = function () {
+    const v = RV.call(this);
+    if (!this._sp) { let sv = {}; try { sv = JSON.parse(localStorage.getItem('bfs-sidepanel2') || '{}') || {}; } catch (e) { sv = {}; } const cs = (typeof SP0 !== 'undefined' && SP0) || {}; this._sp = { ...DEF, ...sv, ...cs, q: '' }; }
+    const S = this._sp;
+    const save = () => { try { const { c, f, p } = S; localStorage.setItem('bfs-sidepanel2', JSON.stringify({ c, f, p })); } catch (e) {} };
+    const re = () => this.setState({ spTick: (this.state.spTick || 0) + 1 });
+    const q = (S.q || '').trim().toLowerCase();
+    const item = (it) => { const pinned = S.p.includes(it.id); return { label: it.label, href: it.href, icon: it.icon, cur: it.label === ACTIVE ? 'page' : 'false', pinned: pinned ? 'true' : 'false', pinLabel: (pinned ? 'Unpin ' : 'Pin ') + it.label, pin: (e) => { e.preventDefault(); e.stopPropagation(); S.p = pinned ? S.p.filter((x) => x !== it.id) : S.p.concat(it.id); save(); re(); } }; };
+    const pins = S.p.map((id) => ALL.find((x) => x.id === id)).filter(Boolean).filter((it) => !q || it.label.toLowerCase().includes(q)).map(item);
+    const GN = ['General'].concat(NAV.slice(1).map((g) => g.name));
+    const groups = GN.map((name) => { const its = ALL.filter((it) => it.home === name && !S.p.includes(it.id) && (!q || it.label.toLowerCase().includes(q))); const folded = !!S.f[name] && !q; const act = its.some((it) => it.label === ACTIVE);
+      return { name, show: its.length > 0, open: !folded, expanded: folded ? 'false' : 'true', rot: folded ? '-90deg' : '0deg', hint: folded ? its.length + (act ? ' · you are here' : '') : '', items: its.map(item), toggle: () => { S.f = { ...S.f, [name]: !S.f[name] }; save(); re(); } }; });
+    const matches = ALL.filter((it) => q && it.label.toLowerCase().includes(q));
+    const railItems = []; const order = S.p.map((id) => ALL.find((x) => x.id === id)).filter(Boolean);
+    order.forEach((it) => railItems.push({ ...item(it), isItem: true, divider: false }));
+    GN.forEach((name) => { const its = ALL.filter((it) => it.home === name && !S.p.includes(it.id)); if (its.length) { railItems.push({ divider: true, isItem: false }); its.forEach((it) => railItems.push({ ...item(it), isItem: true, divider: false })); } });
+    const toggle = () => { S.c = !S.c; save(); re(); };
+    return { ...v, spOpen: !S.c, spRail: !!S.c, spW: S.c ? '56px' : '216px', spPins: pins, spHasPins: pins.length > 0, spGroups: groups, spQ: S.q, spOnQ: (e) => { S.q = e.target.value; re(); },
+      spKey: (e) => { if (e.key === 'Enter' && matches[0]) { try { window.location.href = matches[0].href; } catch (er) {} } if (e.key === 'Escape') { S.q = ''; re(); } },
+      spNoMatch: !!q && matches.length === 0, spRailItems: railItems, spToggle: toggle, spIcC: IC.collapse, spIcE: IC.expand, spIcS: IC.search, spIcP: IC.pin, spIcV: IC.chev };
+  };
+})();
+
+</script>
+</body>
+</html>

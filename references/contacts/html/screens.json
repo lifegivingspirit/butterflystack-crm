@@ -1,0 +1,163 @@
+[
+ {
+  "f": "Contacts.dc.html",
+  "t": "Contacts: lead score from 7 sources (activity mix), Portal, Tickets, Courses and Balance due columns, new views (Po",
+  "d": "Desktop",
+  "g": "Lists",
+  "w": 1440
+ },
+ {
+  "f": "ContactsPortal.dc.html",
+  "t": "Contacts › “Portal active” view: activity mix, portal, tickets, courses and balance due",
+  "d": "Desktop",
+  "g": "Lists",
+  "w": 1440
+ },
+ {
+  "f": "Businesses.dc.html",
+  "t": "Contacts › Businesses list",
+  "d": "Desktop",
+  "g": "Lists",
+  "w": 1440
+ },
+ {
+  "f": "ContactScoring.dc.html",
+  "t": "Contacts › Lead scoring & profile rules: 7 engagement sources with caps, points per event, fit rules, Hot/Warm/Col",
+  "d": "Desktop",
+  "g": "Lists",
+  "w": 1440
+ },
+ {
+  "f": "ContactDetail.dc.html",
+  "t": "Contact record: lead profile (engagement by source + fit), portal status, balance due, portal, ticket, course, invo",
+  "d": "Desktop",
+  "g": "Contact record",
+  "w": 1440
+ },
+ {
+  "f": "ContactInbox.dc.html",
+  "t": "Contact record › Inbox: Tickets (switch WhatsApp, Email, SMS, Tickets)",
+  "d": "Desktop",
+  "g": "Contact record",
+  "w": 1440
+ },
+ {
+  "f": "ContactInboxWa.dc.html",
+  "t": "Contact record › Inbox: WhatsApp",
+  "d": "Desktop",
+  "g": "Contact record",
+  "w": 1440
+ },
+ {
+  "f": "ContactPortal.dc.html",
+  "t": "Contact record › Portal & courses tab: access, what she sees, courses, tickets, portal visits",
+  "d": "Desktop",
+  "g": "Contact record",
+  "w": 1440
+ },
+ {
+  "f": "ContactInvoices.dc.html",
+  "t": "Contact record › Invoices tab: 6 invoices, who made them (sale, plan, renewal, by hand), locked",
+  "d": "Desktop",
+  "g": "Invoices",
+  "w": 1440
+ },
+ {
+  "f": "Purchases.dc.html",
+  "t": "Contact › Invoices: new invoice templates (Classic, Bold, Minimal), locked sale invoices, client picks ₦ or $, what",
+  "d": "Desktop",
+  "g": "Invoices",
+  "w": 1440
+ },
+ {
+  "f": "PurchasesPaid.dc.html",
+  "t": "Contact › Invoices: renewal invoice paid with card + points, Bold template, locked",
+  "d": "Desktop",
+  "g": "Invoices",
+  "w": 1440
+ },
+ {
+  "f": "PurchasesUSD.dc.html",
+  "t": "Contact › Invoices: client-picks invoice shown in US dollars (Stripe), Minimal template",
+  "d": "Desktop",
+  "g": "Invoices",
+  "w": 1440
+ },
+ {
+  "f": "ContactClient.dc.html",
+  "t": "Contact record › client portal view: files & links shared to her portal",
+  "d": "Desktop",
+  "g": "What the client sees (contact record › portal view)",
+  "w": 1440
+ },
+ {
+  "f": "ContactClientOrders.dc.html",
+  "t": "Contact record › orders & requests (skipped brief)",
+  "d": "Desktop",
+  "g": "What the client sees (contact record › portal view)",
+  "w": 1440
+ },
+ {
+  "f": "ContactClientProjects.dc.html",
+  "t": "Contact record › projects (what the client sees, post an update)",
+  "d": "Desktop",
+  "g": "What the client sees (contact record › portal view)",
+  "w": 1440
+ },
+ {
+  "f": "ContactClientPoints.dc.html",
+  "t": "Contact record › rewards & points (adjust)",
+  "d": "Desktop",
+  "g": "What the client sees (contact record › portal view)",
+  "w": 1440
+ },
+ {
+  "f": "Business.dc.html",
+  "t": "Business record with its people",
+  "d": "Desktop",
+  "g": "Business record",
+  "w": 1440
+ },
+ {
+  "f": "BusinessPortal.dc.html",
+  "t": "Business record › Portal access: the client’s collaborators (contacts, not team)",
+  "d": "Desktop",
+  "g": "Business record",
+  "w": 1440
+ },
+ {
+  "f": "ContactSettings.dc.html",
+  "t": "Contacts › Settings › Custom fields (a dropdown field with its options)",
+  "d": "Desktop",
+  "g": "Settings",
+  "w": 1440
+ },
+ {
+  "f": "ContactSettingsList.dc.html",
+  "t": "Contacts › Settings › Custom fields list (filters, no record open)",
+  "d": "Desktop",
+  "g": "Settings",
+  "w": 1440
+ },
+ {
+  "f": "ContactSettingsTags.dc.html",
+  "t": "Contacts › Settings › Tags (colour, category, modules, automations)",
+  "d": "Desktop",
+  "g": "Settings",
+  "w": 1440
+ },
+ {
+  "f": "ContactSettingsSegments.dc.html",
+  "t": "Contacts › Settings › Segments (rules that update by themselves)",
+  "d": "Desktop",
+  "g": "Settings",
+  "w": 1440
+ },
+ {
+  "f": "ContactSettingsCategories.dc.html",
+  "t": "Contacts › Settings › Field categories (fields and tags in each)",
+  "d": "Desktop",
+  "g": "Settings",
+  "w": 1440
+ }
+]

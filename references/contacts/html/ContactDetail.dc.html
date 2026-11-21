@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adaeze Okafor · Contact · Butterflystack Backoffice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Manrope:wght@600;700;800&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+.bsn-gh{display:block;height:26px;line-height:26px;margin-top:8px;padding:0 12px;color:#8FB3A3;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.bsn-it{position:relative;display:flex;align-items:center;gap:10px;height:32px;padding:0 10px 0 12px;border-radius:6px;text-decoration:none;color:#D9E6DE;font-size:14px;font-weight:500;white-space:nowrap}.bsn-it:hover{background:rgba(251,252,248,.07);color:#FBFCF8}.bsn-it[aria-current="page"]{background:rgba(116,204,82,.16);color:#FBFCF8;font-weight:700}.bsn-it[aria-current="page"]::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#74CC52}
+
+body{margin:0;background:#F4F6F1}
+a{color:#274B3C}a:hover{color:#1C2A26}
+input:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #58B936;outline-offset:1px}
+.card{background:#FFFFFF;border:1px solid #DDE4DB;border-radius:10px}
+.h{margin:0;font-family:Manrope,sans-serif;font-weight:700;font-size:13px;color:#1C2A26}
+.lbl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5C6962}
+.tb{height:26px;padding:0 9px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;box-sizing:border-box;text-decoration:none}
+.ctl{height:28px;border:1px solid #DDE4DB;border-radius:6px;background:#FFFFFF;font-family:'DM Sans',sans-serif;font-size:12px;color:#1C2A26;box-sizing:border-box}
+.pill{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.kv{display:grid;grid-template-columns:84px minmax(0,1fr);gap:5px 8px;font-size:12px;margin:0}
+.kv dt{color:#5C6962}.kv dd{margin:0;overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scroll{overflow-y:auto;min-height:0}
+.mini{width:100%;border-collapse:collapse;font-size:12px}
+.mini th{position:sticky;top:0;background:#EEF1EC;height:28px;padding:0 8px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5C6962;white-space:nowrap}
+.mini td{height:32px;padding:0 8px;border-bottom:1px solid #F1F3EF;white-space:nowrap}
+@media (max-width: 900px){
+  .vp,.vp-body,.vp-col,.scroll{height:auto !important;max-height:none !important;overflow:visible !important}
+  .side{display:none !important}
+}
+
+.sp{position:sticky;top:0;height:100vh;font-family:'DM Sans',sans-serif;color:#FBFCF8;background:#1F3D31;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+.sp :focus-visible{outline:2px solid #74CC52;outline-offset:1px}
+.sp-ib{width:28px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:#B9CCC0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sp-ib:hover{background:rgba(251,252,248,.08);color:#FBFCF8}
+.sp-it{position:relative;display:flex;align-items:center;gap:10px;height:28px;padding:0 6px 0 10px;border-radius:6px;text-decoration:none;color:#D9E6DE;font-size:13px;font-weight:500;white-space:nowrap}
+.sp-it:hover{background:rgba(251,252,248,.07);color:#FBFCF8}
+.sp-it[aria-current="page"]{background:rgba(116,204,82,.16);color:#FBFCF8;font-weight:700}
+.sp-it[aria-current="page"]::before{content:"";position:absolute;left:-8px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:#74CC52}
+.sp-lb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sp-pin{opacity:0;flex:none;width:20px;height:20px;padding:0;border:0;border-radius:4px;background:transparent;color:#B9CCC0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sp-it:hover .sp-pin,.sp-pin:focus-visible,.sp-pin[aria-pressed="true"]{opacity:1}
+.sp-pin[aria-pressed="true"]{color:#74CC52}
+.sp-gh{display:flex;align-items:center;gap:6px;width:100%;height:22px;margin-top:4px;padding:0 10px;border:0;background:transparent;color:#8FB3A3;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-sizing:border-box}
+.sp-gh:hover{color:#FBFCF8}
+.sp-rail .sp-it{flex:none;justify-content:center;padding:0;width:36px;height:32px;margin:0 auto}
+.sp-rail .sp-it[aria-current="page"]::before{left:-10px}
+.sp-scr{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(251,252,248,.2) transparent}
+</style>
+</helmet>
+<div class="vp" style="height: 100vh; overflow: hidden; background: #F4F6F1; color: #1C2A26; font-family: 'DM Sans', sans-serif; font-size: 13px; display: flex;">
+
+<div style="flex: none; width: {{spW}}; align-self: stretch; position: relative; z-index: 30; transition: width .18s ease;">
+<sc-if value="{{spOpen}}" hint-placeholder-val="{{true}}"><nav class="sp" aria-label="Backoffice" style="width: 216px;">
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 46px; padding: 0 8px 0 14px;">
+<a href="Contacts.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #FBFCF8;"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#FBFCF8"></circle><path d="M14 36 C16 26 38 28 50 44 C62 28 84 26 86 36 C84 50 62 54 50 46 C38 54 16 50 14 36 Z" fill="#274B3C"></path><circle cx="50" cy="31" r="5" fill="#274B3C"></circle><circle cx="50" cy="63" r="12" fill="#58B936"></circle></svg><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 16px; letter-spacing: -0.03em;">butter<span style="color: #74CC52;">fly</span>stack</span></a>
+<button type="button" onClick="{{spToggle}}" aria-label="Collapse side panel" title="Collapse" aria-expanded="true" class="sp-ib"><span aria-hidden="true" style="display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{spIcC}}; mask: {{spIcC}};"></span></button>
+</div>
+<div style="flex: none; padding: 0 10px 8px;"><div style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 6px; background: rgba(251,252,248,.08); color: #B9CCC0;"><span aria-hidden="true" style="flex: none; display: block; width: 14px; height: 14px; background: currentColor; -webkit-mask: {{spIcS}}; mask: {{spIcS}};"></span><input type="search" value="{{spQ}}" onInput="{{spOnQ}}" onKeyDown="{{spKey}}" placeholder="Jump to…" aria-label="Jump to a page" style="flex: 1; min-width: 0; height: 26px; border: 0; background: transparent; color: #FBFCF8; font-family: 'DM Sans', sans-serif; font-size: 12px; outline: none;"><kbd style="font-family: 'DM Sans', sans-serif; font-size: 10px; color: #8FB3A3; border: 1px solid rgba(251,252,248,.18); border-radius: 4px; padding: 0 4px;">/</kbd></div></div>
+<div class="sp-scr" style="flex: 1; min-height: 0; padding: 0 8px 8px;">
+<sc-if value="{{spHasPins}}" hint-placeholder-val="{{true}}"><span class="sp-gh" style="cursor: default;">Pinned</span>
+<sc-for list="{{spPins}}" as="n" hint-placeholder-count="4"><a href="{{n.href}}" class="sp-it" aria-current="{{n.cur}}"><span aria-hidden="true" style="flex: none; display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{n.icon}}; mask: {{n.icon}};"></span><span class="sp-lb">{{n.label}}</span><button type="button" class="sp-pin" onClick="{{n.pin}}" aria-pressed="{{n.pinned}}" aria-label="{{n.pinLabel}}" title="{{n.pinLabel}}"><span aria-hidden="true" style="display: block; width: 13px; height: 13px; background: currentColor; -webkit-mask: {{spIcP}}; mask: {{spIcP}};"></span></button></a></sc-for></sc-if>
+<sc-for list="{{spGroups}}" as="g" hint-placeholder-count="5"><sc-if value="{{g.show}}" hint-placeholder-val="{{true}}">
+<button type="button" class="sp-gh" onClick="{{g.toggle}}" aria-expanded="{{g.expanded}}"><span style="display: flex; transform: rotate({{g.rot}}); transition: transform .15s;"><span aria-hidden="true" style="display: block; width: 12px; height: 12px; background: currentColor; -webkit-mask: {{spIcV}}; mask: {{spIcV}};"></span></span>{{g.name}}<span style="margin-left: auto; font-weight: 600; letter-spacing: 0; text-transform: none; color: #8FB3A3;">{{g.hint}}</span></button>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{true}}"><sc-for list="{{g.items}}" as="n" hint-placeholder-count="5"><a href="{{n.href}}" class="sp-it" aria-current="{{n.cur}}"><span aria-hidden="true" style="flex: none; display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{n.icon}}; mask: {{n.icon}};"></span><span class="sp-lb">{{n.label}}</span><button type="button" class="sp-pin" onClick="{{n.pin}}" aria-pressed="{{n.pinned}}" aria-label="{{n.pinLabel}}" title="{{n.pinLabel}}"><span aria-hidden="true" style="display: block; width: 13px; height: 13px; background: currentColor; -webkit-mask: {{spIcP}}; mask: {{spIcP}};"></span></button></a></sc-for></sc-if>
+</sc-if></sc-for>
+<sc-if value="{{spNoMatch}}" hint-placeholder-val="{{false}}"><p style="margin: 8px 10px; font-size: 12px; color: #B9CCC0;">No page matches.</p></sc-if>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid rgba(251,252,248,.1);"><span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #74CC52; color: #1C2A26; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;">JA</span><span style="flex: 1; min-width: 0; line-height: 1.25;"><span style="display: block; font-size: 12px; font-weight: 700;">Joseph A.</span><span style="display: block; font-size: 11px; color: #8FB3A3;">Owner</span></span></div>
+</nav></sc-if>
+<sc-if value="{{spRail}}" hint-placeholder-val="{{false}}"><nav class="sp sp-rail" aria-label="Backoffice" style="width: 56px;">
+<div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0 8px;"><svg width="24" height="24" viewBox="0 0 100 100" role="img" aria-label="Butterflystack"><circle cx="50" cy="50" r="50" fill="#FBFCF8"></circle><path d="M14 36 C16 26 38 28 50 44 C62 28 84 26 86 36 C84 50 62 54 50 46 C38 54 16 50 14 36 Z" fill="#274B3C"></path><circle cx="50" cy="31" r="5" fill="#274B3C"></circle><circle cx="50" cy="63" r="12" fill="#58B936"></circle></svg><button type="button" onClick="{{spToggle}}" aria-label="Expand side panel" title="Expand" aria-expanded="false" class="sp-ib"><span aria-hidden="true" style="display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{spIcE}}; mask: {{spIcE}};"></span></button></div>
+<div class="sp-scr" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1px; padding: 0 10px 8px;">
+<sc-for list="{{spRailItems}}" as="n" hint-placeholder-count="20"><sc-if value="{{n.divider}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; display: block; height: 1px; margin: 4px 6px; background: rgba(251,252,248,.12);"></span></sc-if><sc-if value="{{n.isItem}}" hint-placeholder-val="{{true}}"><a href="{{n.href}}" class="sp-it" aria-current="{{n.cur}}" aria-label="{{n.label}}" title="{{n.label}}"><span aria-hidden="true" style="flex: none; display: block; width: 16px; height: 16px; background: currentColor; -webkit-mask: {{n.icon}}; mask: {{n.icon}};"></span></a></sc-if></sc-for>
+</div>
+<div style="flex: none; display: flex; justify-content: center; padding: 8px 0 12px;"><span title="Joseph A. · Owner" style="width: 28px; height: 28px; border-radius: 50%; background: #74CC52; color: #1C2A26; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;">JA</span></div>
+</nav></sc-if>
+</div>
+
+<div class="vp" style="flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column;">
+<header style="flex: none; background: #FFFFFF; border-bottom: 1px solid #DDE4DB; padding: 0 16px; height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+<nav aria-label="Breadcrumb" style="font-size: 12px; color: #5C6962; display: flex; gap: 6px; align-items: center; white-space: nowrap; overflow: hidden;"><a href="Contacts.dc.html">Contacts</a><span aria-hidden="true">/</span><a href="Contacts.dc.html">Hot leads</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #1C2A26; font-weight: 700;">Adaeze Okafor</span></nav>
+<div style="display: flex; align-items: center; gap: 4px;">
+<a href="ContactClient.dc.html" class="tb" style="height: 26px; margin-right: 8px; border: 0; background: #274B3C; color: #FBFCF8; text-decoration: none; font-weight: 700;">Client portal view</a>
+<a href="Contacts.dc.html" class="tb" aria-label="Previous contact" style="width: 26px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; color: #274B3C;">‹</a>
+<span style="font-size: 11px; color: #5C6962;">1 of 23</span>
+<a href="Contacts.dc.html" class="tb" aria-label="Next contact" style="width: 26px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; color: #274B3C;">›</a>
+</div>
+</header>
+
+<section aria-label="Contact summary" style="flex: none; background: #FFFFFF; border-bottom: 1px solid #DDE4DB; padding: 6px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+<span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #274B3C; color: #74CC52; font-family: Manrope, sans-serif; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;">AO</span>
+<div style="min-width: 0;"><h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; line-height: 1.1;">Adaeze Okafor</h1><p style="margin: 2px 0 0; font-size: 12px; color: #5C6962;">Founder, Bloom Skincare · Lekki, Lagos</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; flex: 1 1 240px; min-width: 0;">
+<span class="lbl">Tags</span>
+<sc-for list="{{tags}}" as="t" hint-placeholder-count="3"><span class="pill" style="background: #F4F6F1; color: #274B3C; padding-right: 2px;">{{t.v}}<button type="button" onClick="{{t.remove}}" aria-label="Remove tag {{t.v}}" style="width: 16px; height: 16px; border: 0; border-radius: 50%; background: transparent; color: #5C6962; font-size: 12px; cursor: pointer; padding: 0;">×</button></span></sc-for>
+<label><span class="sr">Add tag</span><select class="ctl" onChange="{{addTag}}" style="height: 20px; font-size: 11px; padding: 0 2px; border-style: dashed;"><option value="">+ Tag</option><sc-for list="{{tagOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></label>
+</div>
+<dl style="margin: 0; display: flex; gap: 6px;">
+<div style="border: 1px solid #E2E8E1; border-radius: 7px; padding: 4px 10px;" title="Lead score = 60% engagement + 40% fit"><dt class="lbl">Lead score</dt><dd style="margin: 0; display: flex; align-items: baseline; gap: 4px;"><strong style="font-family: Manrope, sans-serif; font-size: 16px;">{{lead.score}}</strong><span style="font-size: 10px; color: #3D8A22; font-weight: 700;">{{lead.delta}}</span></dd></div>
+<div style="border: 1px solid #E2E8E1; border-radius: 7px; padding: 4px 10px;"><dt class="lbl">Engagement</dt><dd style="margin: 2px 0 0; display: flex; align-items: center; gap: 4px;"><span class="pill" style="height: 18px; background: #274B3C; color: #FBFCF8;">Hot</span><span role="img" aria-label="4 of 5" style="display: inline-flex; gap: 2px;"><span style="width: 4px; height: 12px; border-radius: 1px; background: #58B936;"></span><span style="width: 4px; height: 12px; border-radius: 1px; background: #58B936;"></span><span style="width: 4px; height: 12px; border-radius: 1px; background: #58B936;"></span><span style="width: 4px; height: 12px; border-radius: 1px; background: #58B936;"></span><span style="width: 4px; height: 12px; border-radius: 1px; background: #E2E8E1;"></span></span></dd></div>
+<div style="border: 1px solid #E2E8E1; border-radius: 7px; padding: 4px 10px;"><dt class="lbl">Lifetime value</dt><dd style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 16px;">₦514,000</dd></div>
+<div style="border: 1px solid #F0E0B0; background: #FFFBF0; border-radius: 7px; padding: 4px 10px;"><dt class="lbl">Balance due</dt><dd style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 16px; color: #8A5300;">₦440,000</dd></div>
+<div style="border: 1px solid #E2E8E1; border-radius: 7px; padding: 4px 10px;"><dt class="lbl">Portal</dt><dd style="margin: 2px 0 0; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700;"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #58B936;"></span>Active · 2h ago</dd></div>
+</dl>
+</section>
+
+<div class="vp-body" style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 16px 12px; box-sizing: border-box; align-content: stretch;">
+
+<aside class="vp-col scroll" style="flex: 1 1 250px; max-width: 300px; height: 100%; display: flex; flex-direction: column; gap: 10px;">
+<section class="card" style="padding: 10px 12px; flex: none;">
+<h2 class="h" style="margin-bottom: 6px;">Details</h2>
+<dl class="kv">
+<dt>Email</dt><dd><a href="mailto:adaeze.okafor@example.com">adaeze.okafor@example.com</a></dd>
+<dt>WhatsApp</dt><dd>+234 800 555 1000</dd>
+<dt>Business</dt><dd><a href="Business.dc.html" style="font-weight: 600;">Bloom Skincare</a> <span style="color: #5C6962;">· 4 people</span></dd>
+<dt>Industry</dt><dd>Health and beauty</dd>
+<dt>Location</dt><dd>Lekki, Lagos</dd>
+<dt>Source</dt><dd>Resource popup</dd>
+<dt>First seen</dt><dd>1 Nov 2026</dd>
+<dt>Client since</dt><dd>2 Nov 2026 · first order</dd>
+<dt>Portal</dt><dd><a href="#portal" onClick="{{toPortal}}" style="font-weight: 600;">Active</a> <span style="color: #5C6962;">· 18 sign-ins in 30 days</span></dd>
+<dt>Prefers</dt><dd>WhatsApp, evenings</dd>
+</dl>
+</section>
+<section class="card" style="padding: 10px 12px; flex: none;">
+<h2 class="h" style="margin-bottom: 6px;">Segments <span style="font-weight: 500; color: #5C6962;">7</span></h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 12px;">
+<li style="display: flex; justify-content: space-between; gap: 6px;"><strong>Downloaded a resource</strong><span style="color: #5C6962;">Auto · 2+ downloads</span></li>
+<li style="display: flex; justify-content: space-between; gap: 6px;"><strong>Completed a quiz</strong><span style="color: #5C6962;">Auto · any quiz</span></li>
+<li style="display: flex; justify-content: space-between; gap: 6px;"><strong>Health and beauty</strong><span style="color: #5C6962;">Industry field</span></li>
+<li style="display: flex; justify-content: space-between; gap: 6px;"><strong>Business Launch prospects</strong><span style="color: #5C6962;">In pipeline</span></li>
+<li style="display: flex; justify-content: space-between; gap: 6px;"><strong>Portal active</strong><span style="color: #5C6962;">Auto · signed in 30 days</span></li>
+<li style="display: flex; justify-content: space-between; gap: 6px;"><strong>Students · Automation School</strong><span style="color: #5C6962;">Auto · enrolled</span></li>
+<li style="display: flex; justify-content: space-between; gap: 6px;"><strong>Has an unpaid invoice</strong><span style="color: #5C6962;">Auto · Payments</span></li>
+</ul>
+</section>
+<section class="card" style="flex: 1 1 auto; min-height: 200px; display: flex; flex-direction: column; overflow: hidden;">
+<div style="flex: none; display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #EEF1EC;"><h2 class="h">Pipelines <span style="font-weight: 500; color: #5C6962;">{{pipeCount}}</span></h2><button type="button" onClick="{{toggleAdd}}" class="tb" aria-expanded="{{addOpenAttr}}" style="height: 22px; border: 1px dashed #274B3C; background: #FFFFFF; color: #274B3C;">{{addLabel}}</button></div>
+<div class="scroll" style="flex: 1; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px;">
+<sc-if value="{{addOpen}}" hint-placeholder-val="{{false}}">
+<form onSubmit="{{addPipe}}" style="flex: none; background: #F4F6F1; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px;">
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #5C6962;">Pipeline<select class="ctl" value="{{newPipe}}" onChange="{{onNewPipe}}"><sc-for list="{{pipeChoices}}" as="o" hint-placeholder-count="3"><option value="{{o.id}}">{{o.name}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #5C6962;">Add at stage<select class="ctl" value="{{newStage}}" onChange="{{onNewStage}}"><sc-for list="{{newStageOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: #5C6962;">Opportunity value<input class="ctl" value="{{newValue}}" onChange="{{onNewValue}}" placeholder="₦0" style="padding: 0 6px;"></label>
+<button type="submit" class="tb" style="justify-content: center; border: 0; background: #274B3C; color: #FBFCF8; font-weight: 700;">Add to pipeline</button>
+</form>
+</sc-if>
+<sc-for list="{{pipes}}" as="p" hint-placeholder-count="3">
+<a href="#" style="flex: none; display: flex; flex-direction: column; gap: 5px; padding: 8px; border: 1px solid #E2E8E1; border-radius: 8px; text-decoration: none; color: #1C2A26;">
+<span style="display: flex; justify-content: space-between; gap: 6px; font-size: 12px;"><strong>{{p.name}}</strong><span style="color: #5C6962;">{{p.value}}</span></span>
+<span aria-hidden="true" style="display: flex; gap: 2px;"><sc-for list="{{p.steps}}" as="st" hint-placeholder-count="5"><span style="flex: 1; height: 4px; border-radius: 2px; background: {{st.c}};"></span></sc-for></span>
+<span style="display: flex; justify-content: space-between; align-items: center; font-size: 11px;"><span class="pill" style="height: 18px; background: {{p.stBg}}; color: {{p.stFg}};">{{p.stage}}</span><span style="color: #274B3C; font-weight: 600;">Open deal ›</span></span>
+</a>
+</sc-for>
+</div>
+</section>
+
+</aside>
+
+<section class="card vp-col" style="flex: 999 1 460px; min-width: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
+<div role="tablist" aria-label="Contact history" style="flex: none; display: flex; gap: 0; padding: 0 6px; border-bottom: 1px solid #DDE4DB; overflow-x: auto;">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="7"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex: none; height: 34px; padding: 0 9px; margin-bottom: -1px; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: {{t.weight}}; color: {{t.color}}; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: {{t.dot}};"></span>{{t.label}}<span style="font-size: 10px; font-weight: 700; color: #5C6962;">{{t.n}}</span></button></sc-for>
+</div>
+
+<sc-if value="{{tabActivity}}" hint-placeholder-val="{{true}}">
+<div style="flex: none; padding: 6px 10px; display: flex; flex-direction: column; gap: 5px; border-bottom: 1px solid #EEF1EC; background: #FBFCF8;">
+<div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center;">
+<span class="lbl">Views</span>
+<sc-for list="{{savedViews}}" as="sv" hint-placeholder-count="2"><button type="button" onClick="{{sv.pick}}" aria-pressed="{{sv.on}}" class="tb" style="height: 22px; border: 1px solid {{sv.bd}}; background: {{sv.bg}}; color: {{sv.fg}};">{{sv.label}}</button></sc-for>
+<sc-if value="{{canSave}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{saveFilter}}" class="tb" style="height: 22px; border: 1px dashed #274B3C; background: #FFFFFF; color: #274B3C;">+ Save filter</button></sc-if>
+<label style="margin-left: auto;"><span class="sr">Time range</span><select class="ctl" value="{{range}}" onChange="{{onRange}}" style="height: 22px; font-size: 11px;"><option value="all">All time</option><option value="7d">Last 7 days</option><option value="24h">Last 24 hours</option></select></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 3px;">
+<sc-for list="{{typeChips}}" as="c" hint-placeholder-count="9"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" class="tb" style="height: 22px; padding: 0 7px; font-size: 11px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}};"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 2px; background: {{c.dot}};"></span>{{c.label}} <span style="opacity: 0.75;">{{c.n}}</span></button></sc-for>
+</div>
+</div>
+<ol aria-label="Activity" class="scroll" style="flex: 1; margin: 0; padding: 0 10px 8px; list-style: none;">
+<sc-for list="{{feed}}" as="a" hint-placeholder-count="14">
+<sc-if value="{{a.dayStart}}" hint-placeholder-val="{{false}}"><li aria-hidden="true" style="position: sticky; top: 0; z-index: 1; background: #FFFFFF; padding: 6px 0 3px; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #5C6962; border-bottom: 1px solid #EEF1EC;">{{a.day}}</li></sc-if>
+<li style="display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; border-bottom: 1px solid #F4F6F1;">
+<span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 5px; background: {{a.bg}}; color: {{a.fg}}; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px;">{{a.icon}}</span>
+<div style="flex: 1; min-width: 0; line-height: 1.35;">
+<sc-if value="{{a.hasLink}}" hint-placeholder-val="{{false}}"><a href="{{a.href}}" onClick="{{a.go}}" style="font-size: 13px; font-weight: 600; color: #1C2A26; text-decoration: underline; text-decoration-color: #B9C4BC; text-underline-offset: 2px;">{{a.title}}</a></sc-if>
+<sc-if value="{{a.noLink}}" hint-placeholder-val="{{true}}"><span style="font-size: 13px; font-weight: 600;">{{a.title}}</span></sc-if>
+<sc-if value="{{a.hasDetail}}" hint-placeholder-val="{{false}}"><span style="display: block; font-size: 12px; color: #5C6962; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{a.detail}}</span></sc-if>
+</div>
+<sc-if value="{{a.hasLink}}" hint-placeholder-val="{{false}}"><span style="flex: none; font-size: 11px; color: #274B3C; font-weight: 600;">{{a.linkLabel}}</span></sc-if>
+<span style="flex: none; width: 38px; text-align: right; font-size: 11px; color: #5C6962;">{{a.time}}</span>
+</li>
+</sc-for>
+<sc-if value="{{feedEmpty}}" hint-placeholder-val="{{false}}"><li style="padding: 24px 0; text-align: center; color: #5C6962;">No activity for this filter.</li></sc-if>
+</ol>
+<div style="flex: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 10px; border-top: 1px solid #DDE4DB; background: #FBFCF8;"><span style="font-size: 12px; color: #5C6962;">Reply to Adaeze:</span>
+<sc-for list="{{quickChannels}}" as="qc" hint-placeholder-count="3"><button type="button" onClick="{{qc.go}}" class="tb" style="border: 1px solid #274B3C; background: #FFFFFF; color: #274B3C;">{{qc.label}}</button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{tabChannel}}" hint-placeholder-val="{{false}}">
+<div style="flex: none; padding: 6px 10px; border-bottom: 1px solid #EEF1EC; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;"><div role="group" aria-label="Channel" style="display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #DDE4DB; border-radius: 7px; background: #FFFFFF;"><sc-for list="{{chSw}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="height: 26px; padding: 0 10px; border: 0; border-radius: 5px; background: {{c.bg}}; color: {{c.fg}}; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">{{c.label}}<span style="font-weight: 500; opacity: .75;">{{c.n}}</span></button></sc-for></div><sc-if value="{{isTk}}" hint-placeholder-val="{{false}}"><a href="#" style="margin-left: auto; font-size: 12px; font-weight: 700; color: #274B3C;">Open in Tickets ›</a></sc-if></div>
+<sc-if value="{{isTk}}" hint-placeholder-val="{{false}}"><div class="scroll" style="flex: none; display: flex; gap: 6px; padding: 6px 10px; border-bottom: 1px solid #EEF1EC; overflow-x: auto;"><sc-for list="{{tkChips}}" as="k" hint-placeholder-count="3"><button type="button" aria-pressed="{{k.on}}" onClick="{{k.pick}}" style="flex: none; max-width: 240px; height: 28px; padding: 0 10px; border: 1px solid {{k.bd}}; border-radius: 999px; background: {{k.bg}}; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; color: #1C2A26; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{k.label}}</button></sc-for></div></sc-if>
+<div style="flex: none; padding: 5px 10px; border-bottom: 1px solid #EEF1EC; background: #FBFCF8; display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #5C6962;"><span>{{channelHeader}}</span><span>{{channelStatus}}</span></div>
+<ol aria-label="{{channelName}} conversation" class="scroll" style="flex: 1; margin: 0; padding: 10px; list-style: none; display: flex; flex-direction: column; gap: 6px; background: {{threadBg}};">
+<sc-for list="{{thread}}" as="m" hint-placeholder-count="6">
+<li style="align-self: {{m.align}}; max-width: 76%; display: flex; flex-direction: column; gap: 2px;">
+<sc-if value="{{m.hasSubject}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 700; text-align: {{m.textAlign}};">{{m.subject}}</span></sc-if>
+<span style="padding: 6px 10px; border-radius: 10px; background: {{m.bg}}; color: {{m.fg}}; font-size: 13px; line-height: 1.4; white-space: pre-line; border: 1px solid {{m.bd}};">{{m.text}}</span>
+<sc-if value="{{m.hasAtt}}" hint-placeholder-val="{{false}}"><span style="display: flex; flex-wrap: wrap; gap: 4px; justify-content: {{m.align}};"><sc-for list="{{m.att}}" as="a" hint-placeholder-count="1"><a href="{{a.href}}" style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border: 1px solid #DDE4DB; border-radius: 7px; background: #FFFFFF; font-family: 'DM Sans', sans-serif; font-size: 12px; color: #1C2A26; text-decoration: none;">{{a.label}}<strong style="color: #274B3C;">{{a.act}}</strong></a></sc-for></span></sc-if>
+<span style="font-size: 10px; color: #5C6962; text-align: {{m.textAlign}};">{{m.meta}}</span>
+</li>
+</sc-for>
+<sc-if value="{{threadEmpty}}" hint-placeholder-val="{{false}}"><li style="margin: auto; text-align: center; color: #5C6962; font-size: 12px;">No {{channelName}} messages yet. Start the conversation below.</li></sc-if>
+</ol>
+<form onSubmit="{{send}}" aria-label="Send {{channelName}}" style="flex: none; border-top: 1px solid #DDE4DB; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF;">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+<span style="font-size: 11px; color: #5C6962;">To <strong style="color: #1C2A26;">{{to}}</strong></span>
+<sc-if value="{{isEmail}}" hint-placeholder-val="{{false}}"><label style="flex: 1 1 200px; display: flex;"><span class="sr">Subject</span><input class="ctl" value="{{subject}}" onChange="{{onSubject}}" placeholder="Subject" style="flex: 1; padding: 0 8px;"></label></sc-if>
+<label style="margin-left: auto;"><span class="sr">Template</span><select class="ctl" onChange="{{useTemplate}}" style="height: 24px; font-size: 11px;"><option value="">Template…</option><sc-for list="{{templates}}" as="tp" hint-placeholder-count="3"><option value="{{tp.i}}">{{tp.name}}</option></sc-for></select></label>
+</div>
+<div style="display: flex; gap: 6px; align-items: flex-end;">
+<label for="cmp" class="sr">Message</label>
+<textarea id="cmp" rows="2" value="{{body}}" onChange="{{onBody}}" placeholder="{{placeholder}}" style="flex: 1; padding: 6px 8px; border: 1px solid {{bodyBd}}; border-radius: 7px; font-family: 'DM Sans', sans-serif; font-size: 13px; line-height: 1.4; color: #1C2A26; resize: none;"></textarea>
+<button type="submit" class="tb" style="height: 32px; padding: 0 14px; border: 0; background: #274B3C; color: #FBFCF8; font-weight: 700;">Send</button>
+</div>
+<span style="font-size: 11px; color: {{noteColor}};">{{channelNote}}</span>
+</form>
+</sc-if>
+
+<sc-if value="{{tabNotes}}" hint-placeholder-val="{{false}}">
+<form onSubmit="{{addNote}}" style="flex: none; display: flex; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #EEF1EC;"><label for="nt" class="sr">New note</label><input id="nt" class="ctl" value="{{noteDraft}}" onChange="{{onNote}}" placeholder="Add a private note for your team" style="flex: 1; padding: 0 8px; height: 30px;"><button type="submit" class="tb" style="height: 30px; border: 0; background: #274B3C; color: #FBFCF8;">Add note</button></form>
+<div class="scroll" style="flex: 1; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;">
+<sc-for list="{{notes}}" as="nt" hint-placeholder-count="2"><div style="flex: none; border: 1px solid #F0E6C8; border-radius: 8px; padding: 6px 10px; background: #FFFDF5;"><p style="margin: 0; font-size: 13px; line-height: 1.45;">{{nt.text}}</p><p style="margin: 3px 0 0; font-size: 11px; color: #5C6962;">{{nt.meta}}</p></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{tabResources}}" hint-placeholder-val="{{false}}">
+<div class="scroll" style="flex: 1;">
+<table class="mini"><caption class="sr">Resource activity</caption>
+<thead><tr><th scope="col">Resource</th><th scope="col">Document</th><th scope="col">Action</th><th scope="col">When</th><th scope="col"><span class="sr">Open</span></th></tr></thead>
+<tbody><sc-for list="{{resRows}}" as="r" hint-placeholder-count="6"><tr><td>{{r.resource}}</td><td style="max-width: 260px; overflow: hidden; text-overflow: ellipsis;">{{r.doc}}</td><td><span class="pill" style="background: {{r.bg}}; color: {{r.fg}};">{{r.action}}</span></td><td style="color: #5C6962;">{{r.when}}</td><td><a href="{{r.href}}" class="tb" style="height: 22px; border: 1px solid #DDE4DB; color: #274B3C;">{{r.linkLabel}}</a></td></tr></sc-for></tbody>
+</table>
+</div>
+</sc-if>
+
+<sc-if value="{{tabPurchases}}" hint-placeholder-val="{{false}}">
+<div style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 10px; border-bottom: 1px solid #EEF1EC; background: #FBFCF8; font-size: 12px;">
+<span><strong>₦514,000</strong> <span style="color: #5C6962;">paid</span></span><span><strong style="color: #8A5300;">₦440,000</strong> <span style="color: #5C6962;">due on 2 invoices</span></span><span><strong>1,200 pts</strong> <span style="color: #5C6962;">used on INV-0438</span></span>
+<a href="Purchases.dc.html" class="tb" style="margin-left: auto; height: 24px; border: 0; background: #274B3C; color: #FBFCF8; text-decoration: none;">+ New invoice</a>
+</div>
+<div class="scroll" style="flex: 1;">
+<table class="mini"><caption class="sr">Invoices</caption>
+<thead><tr><th scope="col">Invoice</th><th scope="col">For</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Made by</th><th scope="col">Due / paid on</th><th scope="col"><span class="sr">Open</span></th></tr></thead>
+<tbody><sc-for list="{{invoices}}" as="p" hint-placeholder-count="5"><tr><td style="font-family: 'DM Mono', monospace; font-size: 11px; white-space: nowrap;">{{p.inv}}</td><td style="font-weight: 600; max-width: 230px; overflow: hidden; text-overflow: ellipsis;">{{p.product}}</td><td style="white-space: nowrap;">{{p.amount}}</td><td><span class="pill" style="background: {{p.bg}}; color: {{p.fg}};">{{p.status}}</span></td><td style="color: #5C6962; white-space: nowrap;">{{p.src}}</td><td style="color: #5C6962; white-space: nowrap;">{{p.date}}</td><td><a href="Purchases.dc.html" class="tb" style="height: 22px; border: 1px solid #274B3C; color: #274B3C; text-decoration: none;">View</a></td></tr></sc-for></tbody>
+</table>
+<p style="margin: 0; padding: 8px 10px; font-size: 12px; color: #5C6962;">🔒 Invoices made by a sale, payment plan or renewal are locked. Edit or void them in Payments › Invoices. She sees the same invoices in her portal and can pay in naira or dollars where the invoice allows it.</p>
+</div>
+</sc-if>
+<sc-if value="{{tabPortal}}" hint-placeholder-val="{{false}}">
+<div class="scroll" style="flex: 1; padding: 8px 10px; display: flex; flex-direction: column; gap: 10px;">
+<div style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 10px; border: 1px solid #DDE4DB; border-radius: 8px; background: #FBFCF8; font-size: 12px;">
+<span class="pill" style="background: #E6F5DE; color: #274B3C;">Portal active</span>
+<span><span style="color: #5C6962;">Invited</span> 1 Nov · <span style="color: #5C6962;">first sign-in</span> 1 Nov · <span style="color: #5C6962;">last</span> 2h ago on her phone</span>
+<span style="margin-left: auto; display: inline-flex; gap: 4px;"><a href="ContactClient.dc.html" class="tb" style="height: 24px; border: 0; background: #274B3C; color: #FBFCF8; text-decoration: none;">Open her portal view</a><button type="button" onClick="{{sendLink}}" class="tb" style="height: 24px; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C;">Send sign-in link</button></span>
+</div>
+<div style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;">
+<sc-for list="{{portalCards}}" as="pc" hint-placeholder-count="8"><a href="{{pc.href}}" style="display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border: 1px solid #E2E8E1; border-radius: 8px; text-decoration: none; color: #1C2A26;"><span style="font-size: 10px; color: #5C6962;">{{pc.label}}</span><strong style="font-family: Manrope, sans-serif; font-size: 15px; color: {{pc.fg}};">{{pc.value}}</strong><span style="font-size: 10px; color: #5C6962; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{pc.note}}</span></a></sc-for>
+</div>
+<section style="flex: none;"><h3 class="h" style="margin: 0 0 4px;">Courses</h3>
+<table class="mini"><caption class="sr">Courses</caption><thead><tr><th scope="col">Course</th><th scope="col">Access</th><th scope="col">Progress</th><th scope="col">Last lesson</th><th scope="col">Payment</th><th scope="col"><span class="sr">Open</span></th></tr></thead>
+<tbody><sc-for list="{{courses}}" as="c" hint-placeholder-count="2"><tr><td style="font-weight: 600;">{{c.name}}</td><td>{{c.acc}}</td><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span aria-hidden="true" style="width: 60px; height: 5px; border-radius: 999px; background: #EEF1EC; overflow: hidden;"><span style="display: block; height: 100%; width: {{c.pct}}; background: #58B936;"></span></span>{{c.pct}}</span></td><td style="color: #5C6962; max-width: 200px; overflow: hidden; text-overflow: ellipsis;">{{c.last}}</td><td style="color: #5C6962;">{{c.pay}}</td><td><a href="#" class="tb" style="height: 22px; border: 1px solid #DDE4DB; color: #274B3C; text-decoration: none;">Enrolment</a></td></tr></sc-for></tbody></table></section>
+<section style="flex: none;"><h3 class="h" style="margin: 0 0 4px;">Tickets</h3>
+<table class="mini"><caption class="sr">Tickets</caption><thead><tr><th scope="col">Ticket</th><th scope="col">Subject</th><th scope="col">Status</th><th scope="col">Last update</th><th scope="col"><span class="sr">Open</span></th></tr></thead>
+<tbody><sc-for list="{{tkRows}}" as="t" hint-placeholder-count="3"><tr><td style="font-family: 'DM Mono', monospace; font-size: 11px;">{{t.id}}</td><td style="font-weight: 600; max-width: 260px; overflow: hidden; text-overflow: ellipsis;">{{t.subj}}</td><td><span class="pill" style="background: {{t.bg}}; color: {{t.fg}};">{{t.st}}</span></td><td style="color: #5C6962;">{{t.when}}</td><td><button type="button" onClick="{{t.open}}" class="tb" style="height: 22px; border: 1px solid #274B3C; background: #FFFFFF; color: #274B3C;">{{t.act}}</button></td></tr></sc-for></tbody></table></section>
+<section style="flex: none;"><h3 class="h" style="margin: 0 0 4px;">Portal visits <span style="font-weight: 500; color: #5C6962;">last 5 of 18</span></h3>
+<table class="mini"><caption class="sr">Portal visits</caption><thead><tr><th scope="col">When</th><th scope="col">Device</th><th scope="col">What she did</th><th scope="col">Time</th></tr></thead>
+<tbody><sc-for list="{{visits}}" as="v" hint-placeholder-count="5"><tr><td style="white-space: nowrap;">{{v.when}}</td><td style="color: #5C6962;">{{v.dev}}</td><td style="max-width: 320px; overflow: hidden; text-overflow: ellipsis;">{{v.what}}</td><td style="color: #5C6962;">{{v.len}}</td></tr></sc-for></tbody></table></section>
+</div>
+</sc-if>
+<sc-if value="{{tabBookings}}" hint-placeholder-val="{{false}}">
+<div style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid #EEF1EC; background: #FBFCF8;">
+<div role="tablist" aria-label="Bookings view" style="display: flex; background: #EEF1EC; border-radius: 6px; padding: 2px; gap: 2px;"><sc-for list="{{bkViews}}" as="v" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{v.on}}" onClick="{{v.pick}}" style="height: 24px; padding: 0 10px; border: 0; border-radius: 4px; background: {{v.bg}}; color: {{v.fg}}; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer;">{{v.label}}</button></sc-for></div>
+<sc-if value="{{bkCal}}" hint-placeholder-val="{{true}}"><div style="display: flex; align-items: center; gap: 4px;"><button type="button" onClick="{{prevMonth}}" aria-label="Previous month" class="tb" style="width: 24px; height: 24px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C;">‹</button><strong style="font-size: 13px; min-width: 110px; text-align: center;">{{monthLabel}}</strong><button type="button" onClick="{{nextMonth}}" aria-label="Next month" class="tb" style="width: 24px; height: 24px; padding: 0; justify-content: center; border: 1px solid #DDE4DB; background: #FFFFFF; color: #274B3C;">›</button></div></sc-if>
+<div role="group" aria-label="Status" style="display: flex; gap: 3px;"><sc-for list="{{bkFilters}}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" class="tb" style="height: 22px; padding: 0 7px; font-size: 11px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}};">{{f.label}} {{f.n}}</button></sc-for></div>
+<button type="button" onClick="{{bookNew}}" class="tb" style="margin-left: auto; height: 24px; border: 0; background: #274B3C; color: #FBFCF8;">+ Book appointment</button>
+</div>
+<sc-if value="{{bkCal}}" hint-placeholder-val="{{true}}">
+<div class="scroll" style="flex: 1; display: flex; flex-direction: column; padding: 8px 10px; gap: 8px;">
+<div role="grid" aria-label="{{monthLabel}}" style="flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid #E2E8E1; border-left: 1px solid #E2E8E1;">
+<sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7"><div role="columnheader" style="height: 22px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6962; background: #EEF1EC; border-right: 1px solid #E2E8E1; border-bottom: 1px solid #E2E8E1;">{{w.v}}</div></sc-for>
+<sc-for list="{{calDays}}" as="d" hint-placeholder-count="35"><div role="gridcell" aria-label="{{d.aria}}" style="min-height: 62px; padding: 3px 4px; box-sizing: border-box; border-right: 1px solid #E2E8E1; border-bottom: 1px solid #E2E8E1; background: {{d.bg}}; display: flex; flex-direction: column; gap: 2px; overflow: hidden;">
+<span style="align-self: flex-end; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: {{d.weight}}; color: {{d.color}}; background: {{d.numBg}}; display: flex; align-items: center; justify-content: center;">{{d.num}}</span>
+<sc-for list="{{d.items}}" as="b" hint-placeholder-count="1"><button type="button" onClick="{{b.pick}}" style="width: 100%; text-align: left; height: 18px; padding: 0 4px; border: 0; border-left: 3px solid {{b.edge}}; border-radius: 3px; background: {{b.bg}}; color: #1C2A26; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{b.time}} {{b.short}}</button></sc-for>
+</div></sc-for>
+</div>
+<sc-if value="{{hasPicked}}" hint-placeholder-val="{{true}}">
+<div style="flex: none; border: 1px solid #DDE4DB; border-radius: 8px; padding: 8px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;">
+<div style="min-width: 0; flex: 1 1 220px;"><strong style="font-size: 13px;">{{picked.title}}</strong> <span class="pill" style="height: 18px; background: {{picked.stBg}}; color: {{picked.stFg}};">{{picked.status}}</span><span style="display: block; font-size: 12px; color: #5C6962;">{{picked.when}} · {{picked.length}} · {{picked.where}} · with {{picked.host}}</span><span style="display: block; font-size: 12px; color: #5C6962;">{{picked.note}}</span></div>
+<div style="display: flex; gap: 4px;"><sc-for list="{{picked.actions}}" as="a" hint-placeholder-count="2"><button type="button" onClick="{{a.go}}" class="tb" style="height: 24px; border: 1px solid {{a.bd}}; background: {{a.bg}}; color: {{a.fg}};">{{a.label}}</button></sc-for></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{bkList}}" hint-placeholder-val="{{false}}">
+<div class="scroll" style="flex: 1;">
+<table class="mini"><caption class="sr">Appointments</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Appointment</th><th scope="col">With</th><th scope="col">Where</th><th scope="col">Status</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+<tbody><sc-for list="{{bkRows}}" as="b" hint-placeholder-count="4"><tr><td style="font-weight: 600;">{{b.date}}</td><td>{{b.time}}</td><td>{{b.title}}</td><td>{{b.host}}</td><td style="color: #5C6962;">{{b.where}}</td><td><span class="pill" style="height: 18px; background: {{b.stBg}}; color: {{b.stFg}};">{{b.status}}</span></td><td style="padding: 0 6px;"><span style="display: inline-flex; gap: 3px;"><sc-for list="{{b.actions}}" as="a" hint-placeholder-count="2"><button type="button" onClick="{{a.go}}" class="tb" style="height: 22px; border: 1px solid {{a.bd}}; background: {{a.bg}}; color: {{a.fg}};">{{a.label}}</button></sc-for></span></td></tr></sc-for></tbody>
+</table>
+<sc-if value="{{bkEmpty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 20px; text-align: center; font-size: 12px; color: #5C6962;">No appointments for this filter.</p></sc-if>
+</div>
+</sc-if>
+<div style="flex: none; padding: 5px 10px; border-top: 1px solid #EEF1EC; font-size: 11px; color: #5C6962; background: #FBFCF8;" role="status">{{bkToast}}</div>
+</sc-if>
+</section>
+
+<aside class="vp-col scroll" style="flex: 1 1 240px; max-width: 290px; height: 100%; display: flex; flex-direction: column; gap: 10px;">
+<section class="card" style="padding: 10px 12px; flex: none;">
+<h2 class="h" style="margin-bottom: 6px;">Key metrics</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px;">
+<sc-for list="{{metrics}}" as="k" hint-placeholder-count="6"><div style="background: #F4F6F1; border-radius: 6px; padding: 4px 7px;"><dt style="font-size: 10px; color: #5C6962;">{{k.label}}</dt><dd style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 13px; white-space: nowrap;">{{k.value}}</dd></div></sc-for>
+</dl>
+</section>
+<section class="card" aria-label="Assigned rep" style="padding: 10px 12px; flex: none;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;"><h2 class="h">Assigned rep</h2><span style="font-size: 11px; color: #5C6962;">{{repSince}}</span></div>
+<div style="display: flex; gap: 8px; align-items: center;">
+<span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: {{repBg}}; color: {{repFg}}; font-family: Manrope, sans-serif; font-weight: 800; font-size: 11px; display: flex; align-items: center; justify-content: center;">{{repInitials}}</span>
+<div style="flex: 1; min-width: 0;"><label><span class="sr">Assigned rep</span><select class="ctl" value="{{rep}}" onChange="{{onRep}}" style="height: 24px; font-weight: 700; padding: 0 2px; border-color: transparent; max-width: 100%;"><option>Joseph A.</option><option>Tolu B.</option><option>Unassigned</option></select></label><span style="display: block; font-size: 11px; color: #5C6962; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{repRole}}</span></div>
+<a href="{{repWa}}" class="tb" style="flex: none; height: 24px; border: 1px solid #DDE4DB; color: #274B3C;">Message</a>
+</div>
+<p style="margin: 6px 0 0; font-size: 11px; color: #5C6962;">{{repLine}}</p>
+</section>
+<section class="card" style="padding: 10px 12px; flex: none;">
+<h2 class="h" style="margin-bottom: 6px;">Upcoming</h2>
+<a href="#bookings" onClick="{{toBookings}}" style="display: flex; gap: 8px; align-items: center; text-decoration: none; color: #1C2A26; font-size: 12px;"><span style="flex: none; width: 34px; text-align: center; border-radius: 6px; background: #E6F5DE; padding: 3px 0; line-height: 1.1;"><span style="display: block; font-size: 9px; font-weight: 700; color: #3D8A22;">NOV</span><strong style="font-size: 14px;">10</strong></span><span><strong>Discovery call</strong><span style="display: block; color: #5C6962;">Tue 11:00 · 30 min · Google Meet</span></span></a>
+<a href="#invoices" onClick="{{toInvoices}}" style="margin-top: 6px; display: flex; gap: 8px; align-items: center; text-decoration: none; color: #1C2A26; font-size: 12px;"><span style="flex: none; width: 34px; text-align: center; border-radius: 6px; background: #FFF4DB; padding: 3px 0; line-height: 1.1;"><span style="display: block; font-size: 9px; font-weight: 700; color: #8A5300;">NOV</span><strong style="font-size: 14px;">14</strong></span><span><strong>INV-0447 due · ₦50,000</strong><span style="display: block; color: #5C6962;">Automation School · instalment 2 of 3</span></span></a>
+<a href="#invoices" onClick="{{toInvoices}}" style="margin-top: 6px; display: flex; gap: 8px; align-items: center; text-decoration: none; color: #1C2A26; font-size: 12px;"><span style="flex: none; width: 34px; text-align: center; border-radius: 6px; background: #FFF4DB; padding: 3px 0; line-height: 1.1;"><span style="display: block; font-size: 9px; font-weight: 700; color: #8A5300;">NOV</span><strong style="font-size: 14px;">20</strong></span><span><strong>INV-0441 due · ₦390,000</strong><span style="display: block; color: #5C6962;">Website balance · she can pay in $</span></span></a>
+</section>
+<section class="card" aria-label="Lead profile" style="padding: 10px 12px; flex: none;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;"><h2 class="h">Lead profile</h2><a href="ContactScoring.dc.html" style="font-size: 11px; font-weight: 600;">Scoring rules ›</a></div>
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;"><strong style="font-family: Manrope, sans-serif; font-size: 22px; line-height: 1;">{{lead.score}}</strong><span style="font-size: 11px; color: #5C6962; line-height: 1.3;">Lead score · {{lead.band}}<br>60% engagement {{lead.eng}} + 40% fit {{lead.fit}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 8px;"><sc-for list="{{lead.stages}}" as="st" hint-placeholder-count="3"><span class="pill" style="height: 18px; background: {{st.bg}}; color: {{st.fg}};">{{st.v}}</span></sc-for></div>
+<p class="lbl" style="margin: 0 0 4px;">Engagement by source · last 30 days</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.3;">
+<sc-for list="{{lead.parts}}" as="sp" hint-placeholder-count="7"><li title="{{sp.why}}"><span style="display: flex; justify-content: space-between; gap: 6px;"><span>{{sp.label}}</span><strong>{{sp.pts}}<span style="font-weight: 500; color: #5C6962;"> / {{sp.max}}</span></strong></span><span aria-hidden="true" style="display: block; height: 4px; border-radius: 2px; background: #EEF1EC; overflow: hidden; margin-top: 2px;"><span style="display: block; height: 100%; width: {{sp.pct}}; background: {{sp.c}};"></span></span><span style="display: block; font-size: 10px; color: #5C6962;">{{sp.why}}</span></li></sc-for>
+<li style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #EEF1EC; padding-top: 3px;"><strong>Engagement</strong><strong>{{lead.eng}} / 100</strong></li>
+</ul>
+<p class="lbl" style="margin: 8px 0 3px;">Fit {{lead.fit}} / 100</p>
+<p style="margin: 0; font-size: 11px; color: #5C6962; line-height: 1.4;">{{lead.fitWhy}}</p>
+<p class="lbl" style="margin: 8px 0 3px;">Signals</p>
+<ul style="margin: 0; padding-left: 14px; font-size: 11px; line-height: 1.45; color: #1C2A26;"><sc-for list="{{lead.signals}}" as="sg" hint-placeholder-count="3"><li>{{sg.v}}</li></sc-for></ul>
+<p style="margin: 6px 0 0; font-size: 10px; color: #5C6962;">{{lead.minus}}</p>
+</section>
+<section class="card" style="padding: 10px 12px; flex: none; background: #274B3C; border-color: #274B3C; color: #FBFCF8;">
+<p class="lbl" style="margin: 0; color: #74CC52;">Suggested next step</p>
+<p style="margin: 3px 0 0; font-size: 12px; line-height: 1.4;">2 tickets are waiting on us and INV-0447 is due Sat. Reply to T-0312 (new photos) first, then send the payment link in the same reply.</p>
+<button type="button" onClick="{{useSuggestion}}" class="tb" style="margin-top: 6px; border: 0; background: #74CC52; color: #1C2A26; font-weight: 700;">Reply to T-0312</button>
+</section>
+</aside>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.pipeDefs = {
+      launch: { name: 'Business Launch Package', stages: ['New lead', 'Contacted', 'Call booked', 'Proposal sent', 'Won'] },
+      school: { name: 'Automation School', stages: ['Interested', 'Applied', 'Interview', 'Enrolled'] },
+      website: { name: 'Website + AI Agent', stages: ['Deposit paid', 'Brief received', 'Building', 'Review', 'Live'] },
+      kit: { name: 'Customer Acquisition System', stages: ['Downloaded', 'Nurturing', 'Offer made', 'Customer'] }
+    };
+    this.state = {
+      tab: props.startTab || 'activity', lastCh: props.startTab && props.startTab !== 'activity' ? props.startTab : 'wa', tkSel: 'T-0312', tks: {
+        'T-0312': { subj: 'New photos and price list for the website', st: 'Waiting on us', when: 'Today 10:05', msgs: [['in', 'Hi Ruth! Sending the new product photos and our December price list for the website.', 'Today 10:05', [['img', 'serum-bottle.jpg'], ['img', 'cleanser-flatlay.jpg']]], ['in', 'Here is a short clip of how we pack orders. Could it go on the About page?', 'Today 10:07', [['video', 'packing-orders.mp4 · 0:42']]], ['in', 'Price list attached. Prices change from 1 December.', 'Today 10:09', [['doc', 'price-list-december.pdf'], ['doc', 'product-descriptions.docx']]], ['in', 'All the other photos are in this folder', 'Today 10:10', [['link', 'Google Drive · Website photos']]], ['note', 'Video is 14 MB. Compress to under 5 MB first.', 'Ruth E. · Today 10:22', []], ['out', 'Got everything, thank you! I will add the photos and new prices today and send you a preview link.', 'Ruth E. · Today 10:25', []]] },
+        'T-0311': { subj: 'Can we add Instagram to the chat agent?', st: 'Waiting on us', when: 'Today 09:10', msgs: [['in', 'Can the AI agent also answer Instagram DMs? Like this one', 'Today 09:10', [['img', 'instagram-dm.png']]], ['out', 'Checking the cost now. Back to you today.', 'Ruth E. · Today 09:40', []]] },
+        'T-0306': { subj: 'Receipt for INV-0438', st: 'Closed', when: '09 Nov', msgs: [['in', 'Please send the receipt for the last payment.', '09 Nov 12:40', []], ['out', 'Here you go.', 'Joseph A. · 09 Nov 12:52', [['doc', 'receipt-INV-0438.pdf']]]] } }, types: [], range: 'all', bkView: 'cal', bkFilter: 'all', month: 10, picked: 'b2', bkToast: 'Bookings sync with the calendar on your booking page.',
+      bookings: [
+        { id: 'b1', title: 'Website brief review', short: 'Brief review', day: 3, month: 10, time: '14:00', length: '20 min', where: 'WhatsApp call', host: 'Joseph A.', status: 'Completed', note: 'Went through her brief answers. Photos to follow.' },
+        { id: 'b2', title: 'Discovery call', short: 'Discovery', day: 10, month: 10, time: '11:00', length: '30 min', where: 'Google Meet', host: 'Joseph A.', status: 'Confirmed', note: 'Booked by Adaeze from the calendar link. Confirmed by SMS.' },
+        { id: 'b3', title: 'Onboarding call', short: 'Onboarding', day: 17, month: 10, time: '10:00', length: '45 min', where: 'Google Meet', host: 'Tolu B.', status: 'Pending', note: 'Proposed by Tolu. Waiting for Adaeze to accept.' },
+        { id: 'b4', title: 'Intro call', short: 'Intro call', day: 2, month: 10, time: '16:30', length: '15 min', where: 'Phone', host: 'Joseph A.', status: 'Cancelled', note: 'Cancelled by Adaeze. Rebooked as the brief review.' }
+      ], views: [{ id: 'content', label: 'Content engagement', types: ['resource', 'quiz', 'page', 'form'] }, { id: 'client', label: 'Client portal', types: ['portal', 'ticket', 'course', 'invoice', 'loyalty'] }], viewOn: null,
+      subject: 'Before our call', body: '', tried: false, rep: 'Joseph A.',
+      tags: ['CAS Kit', 'Cookbook', 'Quiz: Readiness', 'Call booked'],
+      inPipes: [{ id: 'launch', stage: 'Call booked', value: '₦350,000' }, { id: 'website', stage: 'Brief received', value: '₦390,000 paid' }, { id: 'school', stage: 'Enrolled', value: '₦150,000 · pay in 3' }],
+      addOpen: false, newPipe: 'kit', newStage: 'Downloaded', newValue: '',
+      extra: [], notes: [{ text: 'Runs 2 skincare shops in Lekki. Wants WhatsApp replies automated first. Budget conversation went well.', meta: 'Joseph A. · Yesterday' }], noteDraft: ''
+    };
+    this.base = [
+      [120, 'msg', 'WhatsApp from Adaeze', 'Thanks! I\'ll go through the website kit tonight. Can we talk about the Business Launch Package on our call?', 'in', 'wa'],
+      [135, 'msg', 'WhatsApp sent by Joseph A.', 'Here\'s your private link and access code for the Customer Acquisition System Kit. Start with Kit 01.', 'out', 'wa'],
+      [180, 'resource', 'Downloaded 01-6 Pre-Launch Conversion Checklist', 'Customer Acquisition System Kit · Kit 01'],
+      [184, 'resource', 'Downloaded 01-1 Guide: The Anatomy of a High-Converting Website', 'Customer Acquisition System Kit · Kit 01'],
+      [190, 'resource', 'Opened the Customer Acquisition System Kit viewer', 'Previewed 6 documents · 11 min'],
+      [240, 'pipeline', 'Moved to Call booked', 'Business Launch Package · from Contacted'],
+      [241, 'booking', 'Booked a discovery call', 'Tue 10 Nov, 11:00 · 30 min · Google Meet'],
+      [290, 'email', 'Email sent: Your kit is ready', 'Hi Adaeze, your Customer Acquisition System Kit is ready. Use the link and code we sent on WhatsApp.', 'out', 'email', 'Your kit is ready'],
+      [300, 'email', 'Opened email “Your kit is ready”', 'Opened 2 times'],
+      [1500, 'page', 'Visited /business-launch.html', '4 min 12 s · scrolled 90% · from email link'],
+      [1520, 'quiz', 'Completed Automation readiness quiz', 'Scored 64% · Result: Ready to automate follow-up'],
+      [1530, 'quiz', 'Started Automation readiness quiz', 'From /quiz/automation-readiness'],
+      [1540, 'system', 'Added to segment Completed a quiz', 'Automatic rule'],
+      [1600, 'sms', 'SMS sent: call reminder', 'Hi Adaeze, reminder: your Butterflystack call is on Tue 10 Nov at 11:00. Reply 1 to confirm.', 'out', 'sms'],
+      [1590, 'sms', 'SMS from Adaeze', '1', 'in', 'sms'],
+      [2900, 'form', 'Requested Customer Acquisition System Kit', 'Resource popup on /customer-acquisition.html · Ref BFS-4821'],
+      [2901, 'system', 'Tag added: CAS Kit', 'Automatic rule'],
+      [2950, 'msg', 'WhatsApp from Adaeze', 'Hello, I am Adaeze Okafor. Please send me the Customer Acquisition System Kit. Request: BFS-4821', 'in', 'wa'],
+      [4400, 'page', 'Visited /resources.html', '2 min 05 s'],
+      [4410, 'page', 'Landed on /customer-acquisition.html', 'From Facebook ad “Get more enquiries”'],
+      [8700, 'email', 'Clicked newsletter “21 automations every SME needs”', 'Link: /automation-cookbook'],
+      [8990, 'purchase', 'Paid ₦390,000 · Website + AI Agent · Growth (deposit)', 'INV-0431 · made by order ORD-1031 · Paystack card'],
+      [9000, 'pipeline', 'Added to Website + AI Agent at Deposit paid', 'Automatic on payment'],
+      [9010, 'purchase', 'Started checkout: Website + AI Agent · Growth', '/checkout/website-ai-growth'],
+      [9060, 'form', 'Submitted Website + AI brief', '6 sections · 58 answers · /ghl-website-ai.html'],
+      [10100, 'resource', 'Downloaded Automation Cookbook for SMEs', 'Single document · PDF'],
+      [10110, 'form', 'Requested Automation Cookbook for SMEs', 'Resource popup on /'],
+      [10112, 'system', 'Contact created', 'Source: Resource popup'],
+      [40, 'portal', 'Signed in to her client portal', 'Phone · 6 min · Projects, Invoices, Tickets'],
+      [48, 'invoice', 'Viewed invoice INV-0441 in her portal', 'Website + AI Agent · balance ₦390,000 · switched to US dollars, then back'],
+      [70, 'ticket', 'Opened ticket T-0312 · New photos and price list for the website', 'From her portal · 6 files · waiting on us'],
+      [95, 'course', 'Finished lesson 6 · Missed-call text-back', 'Automation School · 42% complete · watched 100%'],
+      [420, 'loyalty', 'Earned 20 points', 'Replied within a day · balance 2,400 points (₦24,000)'],
+      [700, 'ticket', 'Opened ticket T-0311 · Can we add Instagram to the chat agent?', 'From her portal · upsell signal'],
+      [1460, 'portal', 'Downloaded homepage-v2.pdf', 'Files & links · shared by Ruth E.'],
+      [2010, 'course', 'Watched lesson 5 twice', 'Automation School · 14 min · left a comment at 06:12'],
+      [3020, 'invoice', 'Invoice INV-0441 sent', 'Added by hand by Joseph A. · client picks ₦ or $ · email, SMS and portal'],
+      [4300, 'loyalty', 'Referred Funmi Bakes', 'Funmi paid for a website · Adaeze earned 1,000 points'],
+      [5620, 'invoice', 'Paid ₦50,000 · Automation School instalment 1 of 3', 'INV-0436 · payment plan · Paystack bank transfer'],
+      [5625, 'course', 'Enrolled in Automation School', 'Pay in 3 · added by the payment plan'],
+      [6900, 'portal', 'First sign-in to her client portal', 'Invited 1 Nov by Joseph A. · +200 points'],
+      [6950, 'system', 'Client portal access given', 'By Joseph A. · invite sent by email and WhatsApp']
+    ];
+  }
+  when(t) {
+    const ref = Date.UTC(2026, 10, 8, 3, 38);
+    const d = new Date(ref - t * 60000);
+    const y = new Date(ref - 86400000);
+    const same = (a, b) => a.getUTCDate() === b.getUTCDate() && a.getUTCMonth() === b.getUTCMonth();
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const day = same(d, new Date(ref)) ? 'Today' : same(d, y) ? 'Yesterday' : d.getUTCDate() + ' ' + months[d.getUTCMonth()];
+    return { day, time: t < 1 ? 'Now' : String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0') };
+  }
+  bookingVals(s) {
+    const st = { Confirmed: ['#E6F5DE', '#274B3C', '#58B936'], Pending: ['#FFF4DB', '#6B4100', '#E0A100'], Completed: ['#EEF1EC', '#5C6962', '#8FB3A3'], Cancelled: ['#F4F4F2', '#5C6962', '#C9D3CB'] };
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const pass = (b) => s.bkFilter === 'all' || (s.bkFilter === 'upcoming' ? (b.status === 'Confirmed' || b.status === 'Pending') : b.status === 'Completed' || b.status === 'Cancelled');
+    const upd = (id, obj, msg) => this.setState({ bookings: s.bookings.map((b) => (b.id === id ? { ...b, ...obj } : b)), bkToast: msg });
+    const actionsFor = (b) => {
+      if (b.status === 'Confirmed' || b.status === 'Pending') return [
+        { label: b.where === 'Google Meet' ? 'Join' : 'Call', bg: '#274B3C', fg: '#FBFCF8', bd: '#274B3C', go: () => this.setState({ bkToast: 'Opening ' + b.where + '…' }) },
+        { label: 'Reschedule', bg: '#FFFFFF', fg: '#274B3C', bd: '#DDE4DB', go: () => this.setState({ bkToast: 'Reschedule link sent to Adaeze on WhatsApp' }) },
+        { label: 'Cancel', bg: '#FFFFFF', fg: '#5C6962', bd: '#DDE4DB', go: () => upd(b.id, { status: 'Cancelled' }, b.title + ' cancelled. Adaeze was notified.') }];
+      if (b.status === 'Completed') return [{ label: 'Add notes', bg: '#FFFFFF', fg: '#274B3C', bd: '#DDE4DB', go: () => this.setState({ tab: 'notes' }) }];
+      return [{ label: 'Rebook', bg: '#FFFFFF', fg: '#274B3C', bd: '#DDE4DB', go: () => this.setState({ bkToast: 'Booking link sent to Adaeze' }) }];
+    };
+    const year = 2026, m = s.month;
+    const first = new Date(Date.UTC(year, m, 1)).getUTCDay();
+    const lead = (first + 6) % 7;
+    const daysIn = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+    const cells = Math.ceil((lead + daysIn) / 7) * 7;
+    const calDays = [];
+    for (let i = 0; i < cells; i++) {
+      const day = i - lead + 1; const inM = day >= 1 && day <= daysIn;
+      const today = inM && m === 10 && day === 8;
+      const items = inM ? s.bookings.filter((b) => b.month === m && b.day === day && pass(b)).map((b) => ({ time: b.time, short: b.short, edge: st[b.status][2], bg: s.picked === b.id ? '#E6F5DE' : '#F4F6F1', pick: () => this.setState({ picked: b.id }) })) : [];
+      calDays.push({ num: inM ? day : '', aria: inM ? day + ' ' + months[m] + (items.length ? ', ' + items.length + ' appointment' : '') : '', items,
+        bg: inM ? '#FFFFFF' : '#F7F8F5', weight: today ? 800 : 500, color: today ? '#FBFCF8' : '#1C2A26', numBg: today ? '#274B3C' : 'transparent' });
+    }
+    const pb = s.bookings.find((b) => b.id === s.picked && b.month === m);
+    const view = (b) => ({ ...b, date: wd[new Date(Date.UTC(year, b.month, b.day)).getUTCDay()] + ' ' + b.day + ' ' + months[b.month].slice(0, 3), stBg: st[b.status][0], stFg: st[b.status][1], actions: actionsFor(b) });
+    const counts = { all: s.bookings.length, upcoming: s.bookings.filter((b) => b.status === 'Confirmed' || b.status === 'Pending').length, past: s.bookings.filter((b) => b.status === 'Completed' || b.status === 'Cancelled').length };
+    return {
+      bkViews: [['cal', 'Calendar'], ['list', 'List']].map(([id, label]) => { const on = s.bkView === id; return { label, on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1C2A26' : '#5C6962', pick: () => this.setState({ bkView: id }) }; }),
+      bkCal: s.bkView === 'cal', bkList: s.bkView === 'list',
+      bkFilters: [['all', 'All'], ['upcoming', 'Upcoming'], ['past', 'Past']].map(([id, label]) => { const on = s.bkFilter === id; return { label, n: counts[id], on: on ? 'true' : 'false', bg: on ? '#274B3C' : '#FFFFFF', fg: on ? '#FBFCF8' : '#1C2A26', bd: on ? '#274B3C' : '#DDE4DB', pick: () => this.setState({ bkFilter: id }) }; }),
+      monthLabel: months[m] + ' ' + year, prevMonth: () => this.setState({ month: Math.max(0, m - 1) }), nextMonth: () => this.setState({ month: Math.min(11, m + 1) }),
+      weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((v) => ({ v })), calDays,
+      hasPicked: !!pb, picked: pb ? { ...view(pb), when: view(pb).date + ', ' + pb.time } : { actions: [] },
+      bkRows: s.bookings.filter(pass).slice().sort((a, b) => (a.month * 100 + a.day) - (b.month * 100 + b.day)).map(view), bkEmpty: !s.bookings.filter(pass).length,
+      bkToast: s.bkToast, bookNew: () => this.setState({ bkToast: 'Booking link sent to Adaeze on WhatsApp. New bookings appear here automatically.' })
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const navLabels = ['Calendar Embeds', 'Webhook counters', 'Pricing & FAQs', 'Calculator reports', 'One-time products', 'Payments', 'Staff access', 'Launch applications', 'Pages & SEO', 'Sales Playbook', 'Contacts', 'Pipelines', 'Resources', 'Footer Banners', 'Checkouts', 'Scripts & Tracking Pixels', 'Website + AI Briefs', 'Prototype demos', 'Quizzes & Surveys', 'Reporting'];
+    const hrefs = { Contacts: 'Contacts.dc.html', Pipelines: 'Pipeline.dc.html', Resources: 'People.dc.html', 'Prototype demos': 'Backoffice.dc.html', 'Website + AI Briefs': 'FormRecord.dc.html', Payments: 'Purchases.dc.html' };
+    const nav = navLabels.map((label, i) => { const on = label === 'Contacts'; return { label, href: hrefs[label] || '#nav' + i, current: on ? 'page' : 'false', bg: on ? '#1F3D31' : 'transparent', bd: on ? '#74CC52' : 'transparent' }; });
+
+    const all = s.extra.concat(this.base.map((b) => ({ t: b[0], type: b[1], title: b[2], detail: b[3], dir: b[4], ch: b[5], subject: b[6] }))).sort((a, b) => a.t - b.t);
+    const typeDefs = [
+      ['msg', 'WhatsApp', 'W', '#E6F5DE', '#274B3C'], ['email', 'Email', '@', '#EAF0F5', '#2F4A60'], ['sms', 'SMS', 'S', '#F1ECF7', '#4B3570'],
+      ['resource', 'Resources', 'R', '#274B3C', '#74CC52'], ['quiz', 'Quizzes', 'Q', '#FFF4DB', '#6B4100'], ['page', 'Pages', 'P', '#F4F6F1', '#274B3C'],
+      ['form', 'Forms', 'F', '#74CC52', '#1C2A26'], ['purchase', 'Payments', '₦', '#1C2A26', '#74CC52'], ['pipeline', 'Pipeline', '→', '#DDE4DB', '#1C2A26'],
+      ['booking', 'Bookings', 'B', '#FFF4DB', '#6B4100'], ['portal', 'Portal', 'C', '#E6F5DE', '#274B3C'], ['ticket', 'Tickets', 'T', '#FFF4DB', '#8A5300'], ['course', 'Courses', 'L', '#DCF3CF', '#1C2A26'], ['invoice', 'Invoices', '₦', '#274B3C', '#A3D98B'], ['loyalty', 'Points', '★', '#FFFBF0', '#8A5300'], ['system', 'System', '·', '#EEF1EC', '#5C6962']
+    ];
+    const tdef = {}; typeDefs.forEach((d) => { tdef[d[0]] = d; });
+    const links = {
+      form: ['FormRecord.dc.html', 'View form'], quiz: ['FormRecord.dc.html', 'View answers'], resource: ['People.dc.html', 'View'],
+      purchase: ['Purchases.dc.html', 'Invoice'], pipeline: ['Opportunity.dc.html', 'Open deal'], booking: ['Opportunity.dc.html', 'Open deal'],
+      portal: ['ContactClient.dc.html', 'Portal view'], ticket: ['Tickets.dc.html', 'Open ticket'], course: ['CoursesEnrol.dc.html', 'Enrolment'], invoice: ['Purchases.dc.html', 'Invoice'], loyalty: ['ContactClientPoints.dc.html', 'Points']
+    };
+    const chTab = { msg: 'wa', email: 'email', sms: 'sms' };
+    const inRange = (a) => s.range === 'all' || (s.range === '7d' ? a.t <= 10080 : a.t <= 1440);
+    const ranged = all.filter(inRange);
+    const typeChips = [{ id: '', label: 'All', n: ranged.length, dot: '#B9C4BC' }].concat(typeDefs.map(([id, label, , bg]) => ({ id, label, n: ranged.filter((a) => a.type === id).length, dot: bg === '#F4F6F1' || bg === '#EEF1EC' || bg === '#DDE4DB' ? '#8FB3A3' : bg })))
+      .filter((c) => c.n > 0 || !c.id)
+      .map((c) => { const on = c.id ? s.types.includes(c.id) : !s.types.length; return { ...c, on: on ? 'true' : 'false', bg: on ? '#274B3C' : '#FFFFFF', fg: on ? '#FBFCF8' : '#1C2A26', bd: on ? '#274B3C' : '#DDE4DB',
+        pick: () => this.setState({ types: !c.id ? [] : (s.types.includes(c.id) ? s.types.filter((x) => x !== c.id) : s.types.concat(c.id)), viewOn: null }) }; });
+    const shown = ranged.filter((a) => !s.types.length || s.types.includes(a.type));
+    let lastDay = null;
+    const feed = shown.map((a) => {
+      const w = this.when(a.t); const d = tdef[a.type]; const dayStart = w.day !== lastDay; lastDay = w.day;
+      const lk = links[a.type]; const tabTarget = chTab[a.type] && a.dir;
+      return { title: a.title, detail: a.detail || '', hasDetail: !!a.detail, time: w.time, day: w.day, dayStart, icon: d[2], bg: d[3], fg: d[4],
+        hasLink: !!(lk || tabTarget), noLink: !(lk || tabTarget), href: lk ? lk[0] : '#thread', linkLabel: lk ? lk[1] : 'Open thread',
+        go: tabTarget ? (e) => { e.preventDefault(); this.setState({ tab: chTab[a.type] }); } : null };
+    });
+    const savedViews = s.views.map((v) => { const on = s.viewOn === v.id; return { label: v.label, on: on ? 'true' : 'false', bg: on ? '#274B3C' : '#FFFFFF', fg: on ? '#FBFCF8' : '#274B3C', bd: on ? '#274B3C' : '#C9D3CB', pick: () => this.setState({ types: on ? [] : v.types.slice(), viewOn: on ? null : v.id }) }; });
+
+    const chDefs = { wa: ['WhatsApp', '+234 800 555 1000', 'msg', '#EFEAE2'], email: ['Email', 'adaeze.okafor@example.com', 'email', '#FBFCF8'], sms: ['SMS', '+234 800 555 1000', 'sms', '#FBFCF8'], tickets: ['Tickets', 'her client portal', 'ticket', '#F1F4EE'] };
+    const isCh = !!chDefs[s.tab];
+    const cd = chDefs[s.tab] || chDefs.wa;
+    const threadItems = all.filter((a) => a.dir && a.type === cd[2]).slice().reverse();
+    const isTk = s.tab === 'tickets'; const tk = s.tks[s.tkSel] || s.tks['T-0312'];
+    const ATI = { img: '🖼', video: '▶', doc: '📄', link: '🔗' };
+    const tkThread = tk.msgs.map(([dir, text, meta, att]) => { const out = dir === 'out', note = dir === 'note'; return { text, subject: note ? 'Team note (she does not see this)' : '', hasSubject: note, meta: (dir === 'in' ? 'Adaeze · ' : '') + meta + (out ? ' · Seen' : ''), align: out || note ? 'flex-end' : 'flex-start', textAlign: out || note ? 'right' : 'left', bg: note ? '#FFF4DB' : out ? '#DCF3CF' : '#FFFFFF', fg: note ? '#6B4100' : '#1C2A26', bd: note ? '#E0A100' : out ? 'transparent' : '#E2E8E1', hasAtt: att.length > 0, att: att.map(([k, n]) => ({ label: ATI[k] + ' ' + n, act: k === 'link' ? 'Open' : k === 'doc' ? 'Preview' : 'View', href: k === 'img' ? 'TicketPreviewImage.dc.html' : 'TicketPreview.dc.html' })) }; });
+    const thread0 = threadItems.map((m) => { const w = this.when(m.t); const out = m.dir === 'out'; const wa = s.tab === 'wa';
+      return { text: m.detail, subject: m.subject || '', hasSubject: !!m.subject, meta: (out ? 'Joseph A. · ' : '') + w.day + ' ' + w.time + (out && wa ? ' · Read' : ''),
+        align: out ? 'flex-end' : 'flex-start', textAlign: out ? 'right' : 'left', bg: out ? (wa ? '#D9FDD3' : '#274B3C') : '#FFFFFF', fg: out ? (wa ? '#1C2A26' : '#FBFCF8') : '#1C2A26', bd: out ? 'transparent' : '#E2E8E1' }; });
+    const thread = isTk ? tkThread : thread0.map((m) => ({ ...m, hasAtt: false, att: [] }));
+    const smsParts = Math.max(1, Math.ceil(s.body.length / 160));
+    const notesTxt = { tickets: 'Replies go to ' + s.tkSel + ' in her portal and she gets a push notification. Open in Tickets for the full view.', wa: 'She messaged 2h ago, so free-form WhatsApp is open for 22h. After that, use an approved template.', email: 'Sends from hello@butterflystack.com. Opens and clicks show in Activity.', sms: s.body.length + ' characters · ' + smsParts + ' SMS' };
+    const statusTxt = { tickets: s.tkSel + ' · ' + tk.st, wa: 'Reply window open · 22h left', email: 'Opened 2 of 2 emails', sms: 'Delivered · opted in' };
+    const templates = [
+      ['Share the offer before her call', 'Hi Adaeze, ahead of Tuesday\'s call, here\'s the Business Launch Package breakdown so you can see everything included. Any questions, just reply here.'],
+      ['Check in after download', 'Hi Adaeze, how are you finding the Website Kit so far? Happy to point you to the most useful pages for Bloom Skincare.'],
+      ['Confirm the call', 'Hi Adaeze, confirming our discovery call on Tue 10 Nov at 11:00. I\'ll send the Google Meet link an hour before.']
+    ];
+    const send = (e) => {
+      e.preventDefault();
+      if (!s.body.trim()) { this.setState({ tried: true }); return; }
+      if (isTk) { this.setState({ tks: { ...s.tks, [s.tkSel]: { ...tk, st: 'Waiting on client', msgs: tk.msgs.concat([['out', s.body.trim(), 'Joseph A. · Just now', []]]) } }, body: '', tried: false }); return; }
+      const item = { t: 0, type: cd[2], title: (s.tab === 'email' ? 'Email sent: ' + s.subject : cd[0] + ' sent by ' + s.rep), detail: s.body.trim(), dir: 'out', ch: s.tab, subject: s.tab === 'email' ? s.subject : '' };
+      this.setState({ extra: [item].concat(s.extra), body: '', tried: false });
+    };
+
+    const pipes = s.inPipes.map((ip) => {
+      const def = this.pipeDefs[ip.id]; const idx = def.stages.indexOf(ip.stage); const last = idx === def.stages.length - 1;
+      return { name: def.name, stage: ip.stage, value: ip.value, stBg: last ? '#74CC52' : '#E6F5DE', stFg: last ? '#1C2A26' : '#274B3C', steps: def.stages.map((v, i) => ({ c: i <= idx ? '#58B936' : '#E2E8E1' })) };
+    });
+    const pipeChoices = Object.keys(this.pipeDefs).filter((k) => !s.inPipes.some((p) => p.id === k)).map((id) => ({ id, name: this.pipeDefs[id].name }));
+    const np = this.pipeDefs[s.newPipe] ? s.newPipe : (pipeChoices[0] && pipeChoices[0].id);
+
+    const tabDefs = [['activity', 'Activity', all.length, '#B9C4BC'], ['inbox', 'Inbox', all.filter((a) => a.dir && ['msg', 'email', 'sms'].includes(a.type)).length + Object.keys(s.tks).length, '#58B936'], ['notes', 'Notes', s.notes.length, '#E0A100'], ['resources', 'Resources', 5, '#274B3C'], ['portal', 'Portal & courses', 5, '#274B3C'], ['purchases', 'Invoices', 6, '#1C2A26'], ['bookings', 'Bookings', s.bookings.filter((b) => b.status !== 'Cancelled').length, '#E0A100']];
+    const allTags = ['CAS Kit', 'Cookbook', 'Workbooks', 'Quiz: Readiness', 'Webinar', 'Referral', 'Business Launch', 'Call booked', 'VIP'];
+    return {
+      nav,
+      rep: s.rep, onRep: (e) => this.setState({ rep: e.target.value, extra: [{ t: 0, type: 'system', title: 'Assigned to ' + e.target.value, detail: 'Changed by Joseph A.' }].concat(s.extra) }),
+      repInitials: s.rep === 'Unassigned' ? '?' : s.rep.split(' ').map((w) => w[0]).slice(0, 2).join(''),
+      tags: s.tags.map((v) => ({ v, remove: () => this.setState({ tags: s.tags.filter((x) => x !== v) }) })),
+      tagOpts: allTags.filter((t) => !s.tags.includes(t)).map((v) => ({ v })),
+      addTag: (e) => { const v = e.target.value; if (v) this.setState({ tags: s.tags.concat(v), extra: [{ t: 0, type: 'system', title: 'Tag added: ' + v, detail: 'By ' + s.rep }].concat(s.extra) }); },
+      segments: ['Downloaded a resource', 'Completed a quiz', 'Health and beauty', 'Business Launch prospects'].map((v) => ({ v })),
+      pipes, pipeCount: pipes.length,
+      addOpen: s.addOpen, addOpenAttr: s.addOpen ? 'true' : 'false', addLabel: s.addOpen ? 'Cancel' : '+ Add to pipeline',
+      toggleAdd: () => this.setState({ addOpen: !s.addOpen, newPipe: np, newStage: np ? this.pipeDefs[np].stages[0] : '' }),
+      pipeChoices, newPipe: np, onNewPipe: (e) => this.setState({ newPipe: e.target.value, newStage: this.pipeDefs[e.target.value].stages[0] }),
+      newStageOpts: np ? this.pipeDefs[np].stages.map((v) => ({ v })) : [], newStage: s.newStage, onNewStage: (e) => this.setState({ newStage: e.target.value }),
+      newValue: s.newValue, onNewValue: (e) => this.setState({ newValue: e.target.value }),
+      addPipe: (e) => { e.preventDefault(); if (!np) return; this.setState({ inPipes: [{ id: np, stage: s.newStage, value: s.newValue || '—' }].concat(s.inPipes), addOpen: false, newValue: '', extra: [{ t: 0, type: 'pipeline', title: 'Added to ' + this.pipeDefs[np].name + ' at ' + s.newStage, detail: 'By ' + s.rep }].concat(s.extra) }); },
+      tabs: tabDefs.map(([id, label, n, dot]) => { const on = id === 'inbox' ? isCh : s.tab === id; return { label, n, dot, on: on ? 'true' : 'false', line: on ? '#274B3C' : 'transparent', weight: on ? 700 : 500, color: on ? '#1C2A26' : '#5C6962', pick: () => this.setState({ tab: id === 'inbox' ? s.lastCh : id, tried: false }) }; }),
+      chSw: [['wa', 'WhatsApp', all.filter((a) => a.type === 'msg' && a.dir).length], ['email', 'Email', all.filter((a) => a.type === 'email' && a.dir).length], ['sms', 'SMS', all.filter((a) => a.type === 'sms' && a.dir).length], ['tickets', 'Tickets', Object.values(s.tks).filter((x) => x.st !== 'Closed').length + ' open']].map(([id, label, n]) => { const on = s.tab === id; return { label, n, on: on ? 'true' : 'false', bg: on ? '#274B3C' : 'transparent', fg: on ? '#FBFCF8' : '#1C2A26', pick: () => this.setState({ tab: id, lastCh: id, tried: false }) }; }),
+      isTk, tkChips: Object.keys(s.tks).map((id) => { const x = s.tks[id]; const on = s.tkSel === id; return { label: id + ' · ' + x.subj, st: x.st, on: on ? 'true' : 'false', bg: on ? '#E6F5DE' : '#FFFFFF', bd: on ? '#58B936' : '#DDE4DB', pick: () => this.setState({ tkSel: id }) }; }),
+      tabActivity: s.tab === 'activity', tabChannel: isCh, tabNotes: s.tab === 'notes', tabResources: s.tab === 'resources', tabPurchases: s.tab === 'purchases', tabPortal: s.tab === 'portal',
+      toPortal: (e) => { e.preventDefault(); this.setState({ tab: 'portal' }); }, toInvoices: (e) => { e.preventDefault(); this.setState({ tab: 'purchases' }); }, sendLink: () => this.setState({ extra: [{ t: 0, type: 'portal', title: 'Sign-in link sent', detail: 'By ' + s.rep + ' · email and WhatsApp' }].concat(s.extra), tab: 'activity' }), tabBookings: s.tab === 'bookings',
+      ...this.bookingVals(s), toBookings: (e) => { e.preventDefault(); this.setState({ tab: 'bookings', bkView: 'cal', month: 10, picked: 'b2' }); },
+      repSince: s.rep === 'Unassigned' ? 'Nobody yet' : 'Since 6 Nov', repRole: { 'Joseph A.': 'Founder · lead consultant', 'Tolu B.': 'Sales executive', Unassigned: 'Pick someone to own this lead' }[s.rep] || '',
+      repBg: s.rep === 'Tolu B.' ? '#E6F5DE' : '#274B3C', repFg: s.rep === 'Tolu B.' ? '#274B3C' : '#74CC52',
+      repStats: (s.rep === 'Tolu B.' ? [['Open leads', '17'], ['Reply time', '25 min'], ['Win rate', '28%']] : s.rep === 'Unassigned' ? [['Open leads', '—'], ['Reply time', '—'], ['Win rate', '—']] : [['Open leads', '23'], ['Reply time', '18 min'], ['Win rate', '34%']]).map(([label, value]) => ({ label, value })),
+      repLine: (s.rep === 'Tolu B.' ? '17 open leads · replies in 25 min · 28% win rate' : s.rep === 'Unassigned' ? 'Assign someone so this lead gets a reply.' : '23 open leads · replies in 18 min · 34% win rate'),
+      repWa: 'https://wa.me/?text=' + encodeURIComponent('About Adaeze Okafor (Bloom Skincare): '),
+      typeChips, range: s.range, onRange: (e) => this.setState({ range: e.target.value }),
+      feed, feedEmpty: feed.length === 0, savedViews, canSave: s.types.length > 0 && !s.viewOn,
+      saveFilter: () => { const id = 'v' + Date.now(); this.setState({ views: s.views.concat({ id, label: s.types.map((t) => tdef[t][1]).join(' + '), types: s.types.slice() }), viewOn: id }); },
+      quickChannels: [['wa', 'WhatsApp'], ['email', 'Email'], ['sms', 'SMS']].map(([id, label]) => ({ label, go: () => this.setState({ tab: id }) })),
+      channelName: cd[0], channelHeader: cd[0] + ' · ' + cd[1], channelStatus: statusTxt[s.tab] || '', threadBg: cd[3], thread, threadEmpty: thread.length === 0,
+      to: cd[1], isEmail: s.tab === 'email', subject: s.subject, onSubject: (e) => this.setState({ subject: e.target.value }),
+      body: s.body, onBody: (e) => this.setState({ body: e.target.value }), bodyBd: s.tried ? '#8A5300' : '#DDE4DB',
+      placeholder: isTk ? 'Reply in ' + s.tkSel + '…' : 'Write a ' + cd[0] + ' message…', channelNote: s.tried ? 'Write a message before sending.' : (notesTxt[s.tab] || ''), noteColor: s.tried ? '#8A5300' : '#5C6962', send,
+      templates: templates.map((t, i) => ({ i: String(i), name: t[0] })),
+      useTemplate: (e) => { const i = e.target.value; if (i !== '') this.setState({ body: templates[Number(i)][1] }); },
+      useSuggestion: () => this.setState({ tab: 'tickets', lastCh: 'tickets', tkSel: 'T-0312', body: 'Thank you Adaeze! Got all 6 files. I will add the photos and new prices today and send a preview link. Also a reminder that INV-0447 (₦50,000) is due Saturday. You can pay it in your portal: butterflystack.com/portal/invoices/INV-0447' }),
+      notes: s.notes, noteDraft: s.noteDraft, onNote: (e) => this.setState({ noteDraft: e.target.value }),
+      addNote: (e) => { e.preventDefault(); if (!s.noteDraft.trim()) return; this.setState({ notes: [{ text: s.noteDraft.trim(), meta: s.rep + ' · Just now' }].concat(s.notes) }); this.setState({ noteDraft: '' }); },
+      resRows: [
+        ['Customer Acquisition System Kit', '01-6 Pre-Launch Conversion Checklist', 'Downloaded', 'Today 00:38'],
+        ['Customer Acquisition System Kit', '01-1 Guide: The Anatomy of a High-Converting Website', 'Downloaded', 'Today 00:34'],
+        ['Customer Acquisition System Kit', 'Collection viewer · 6 previewed', 'Opened', 'Today 00:28'],
+        ['Customer Acquisition System Kit', 'Request BFS-4821', 'Requested', '6 Nov 03:18'],
+        ['Automation Cookbook for SMEs', 'Automation_Cookbook_for_SMEs.pdf', 'Downloaded', '1 Nov 03:18']
+      ].map(([resource, doc, action, when]) => ({ resource, doc, action, when, bg: action === 'Downloaded' ? '#274B3C' : action === 'Opened' ? '#E6F5DE' : '#FFF4DB', fg: action === 'Downloaded' ? '#FBFCF8' : action === 'Opened' ? '#274B3C' : '#6B4100', href: action === 'Requested' ? 'FormRecord.dc.html' : 'People.dc.html', linkLabel: action === 'Requested' ? 'View form' : 'View' })),
+      invoices: [
+        ['INV-0447', 'Automation School · instalment 2 of 3', '₦50,000', 'Due', '🔒 Payment plan', '14 Nov'],
+        ['INV-0441', 'Website + AI Agent · balance', '₦390,000 or $260', 'Due', 'By hand · Joseph A.', '20 Nov'],
+        ['INV-0438', 'Hosting and AI agent · November', '₦29,000', 'Paid', '🔒 Renewal', '09 Nov'],
+        ['INV-0436', 'Automation School · instalment 1 of 3', '₦50,000', 'Paid', '🔒 Payment plan', '06 Nov'],
+        ['INV-0434', 'Logo and brand identity · Essential', '₦45,000', 'Paid', '🔒 Order ORD-1036', '05 Nov'],
+        ['INV-0431', 'Website + AI Agent · Growth (deposit)', '₦390,000', 'Paid', '🔒 Order ORD-1031', '02 Nov']
+      ].map(([inv, product, amount, status, src, date]) => ({ inv, product, amount, status, src, date, bg: status === 'Paid' ? '#E6F5DE' : '#FFF4DB', fg: status === 'Paid' ? '#274B3C' : '#6B4100' })),
+      portalCards: [['Projects', '3', '2 tasks waiting on her', 'ContactClientProjects.dc.html'], ['Orders & requests', '4', '1 brief skipped', 'ContactClientOrders.dc.html'], ['Tickets', '2 open', '1 closed · replies in 1h', 'ContactInbox.dc.html'], ['Invoices', '₦440,000', '2 due · pays in her portal', 'Purchases.dc.html'], ['Courses', '2', 'Automation School 42%', 'CoursesEnrol.dc.html'], ['Rewards & points', '2,400', 'worth ₦24,000', 'ContactClientPoints.dc.html'], ['Files & links', '7', '6 visible to her', 'ContactClient.dc.html'], ['Reviews', '1', '5 stars · website', 'ContactClient.dc.html']].map(([label, value, note, href]) => ({ label, value, note, href, fg: label === 'Invoices' ? '#8A5300' : '#1C2A26' })),
+      courses: [['Automation School', 'Pay in 3', 42, 'Lesson 6 · yesterday', '2 of 3 due 14 Nov'], ['AI for small business (free)', 'Free', 100, 'Finished · certificate', '—']].map(([name, acc, p, last, pay]) => ({ name, acc, pct: p + '%', last, pay })),
+      tkRows: Object.keys(s.tks).map((id) => { const x = s.tks[id]; const closed = x.st === 'Closed'; return { id, subj: x.subj, st: x.st, when: x.when, bg: closed ? '#EEF1EC' : '#FFF4DB', fg: closed ? '#5C6962' : '#6B4100', act: closed ? 'View' : 'Reply', open: () => this.setState({ tab: 'tickets', lastCh: 'tickets', tkSel: id }) }; }),
+      visits: [['Today 01:58', 'Phone · Chrome', 'Projects › Website + AI Agent, Invoices › INV-0441, Tickets › T-0312', '6 min'], ['Yesterday 21:40', 'Phone · app', 'Courses › Automation School lesson 6', '18 min'], ['Yesterday 09:15', 'Laptop · Safari', 'Files & links › homepage-v2.pdf', '4 min'], ['6 Nov 20:02', 'Phone · app', 'Rewards › points history', '2 min'], ['5 Nov 19:30', 'Laptop · Safari', 'Orders › Logo and brand identity brief', '11 min']].map(([when, dev, what, len]) => ({ when, dev, what, len })),
+      metrics: [['Portal sign-ins', '18 · 30 days'], ['Website visits', '14 pages'], ['Email opens', '80% · 1 click'], ['Messages', '3 in · 3 out'], ['Open tickets', '2 · 1h reply'], ['Course progress', '42% · 1 done'], ['Points', '2,400'], ['Last seen', '2h ago · portal']].map(([label, value]) => ({ label, value })),
+      lead: (() => {
+        const parts = [['Website', 11, 15, '14 page visits, 1 quiz, 2 forms', '#274B3C'], ['Email & SMS', 9, 15, '80% opens, 1 click, 1 SMS reply', '#58B936'], ['Client portal', 17, 20, '18 sign-ins, viewed an invoice twice, 1 download', '#1C2A26'], ['Tickets', 6, 10, '3 opened, replies within a day', '#E0A100'], ['Courses', 11, 15, '2 courses, 42% of Automation School, 1 finished', '#74CC52'], ['Payments', 13, 15, '5 paid, none late, 2 due', '#8FB3A3'], ['Loyalty', 7, 10, '1 referral, 2,400 points', '#C9D3CB']];
+        const eng = parts.reduce((a, p) => a + p[1], 0); const fit = 96; const score = Math.round(eng * 0.6 + fit * 0.4);
+        return { score, eng, fit, delta: '+4', band: score >= 60 ? 'Hot' : score >= 40 ? 'Warm' : 'Cold',
+          parts: parts.map(([label, pts, max, why, c]) => ({ label, pts, max, why, c, pct: Math.round(pts / max * 100) + '%' })),
+          stages: [['Client', '#274B3C', '#FBFCF8'], ['Student', '#E6F5DE', '#274B3C'], ['Referrer', '#FFF4DB', '#6B4100']].map(([v, bg, fg]) => ({ v, bg, fg })),
+          fitWhy: 'Owner of a 2-shop business in Lagos (+30) · health and beauty, a core industry (+20) · has paid over ₦100,000 (+26) · WhatsApp-first (+20).',
+          signals: ['Asked about Instagram for her AI agent (T-0311): upsell to Growth+', 'Viewed the ₦390,000 balance twice and tried US dollars', 'Back in Automation School 3 days in a row'].map((v) => ({ v })),
+          minus: 'Nothing taking points off. Points come off for an overdue invoice (−10), no sign-in for 14 days (−10), a low ticket rating (−5) or an unsubscribe (−20). Activity older than 30 days counts half.' };
+      })()
+    };
+  }
+}
+
+;(() => { const PR = Component.prototype; if (PR.__sp) return; PR.__sp = true;
+  const NAV = [{"name": "Pinned", "items": [{"href": "https://claude.ai/artifact/7ziUVZwmVKc1ZfhiRKMLpa", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2011l9-7%209%207v9a1%201%200%200%201-1%201h-5v-6H9v6H4a1%201%200%200%201-1-1z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Dashboard"}, {"href": "https://claude.ai/artifact/7ziUVZwmVKc1ZfhiRKMLpa", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020V10M10%2020V4M16%2020v-7M22%2020H2%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Reports"}, {"href": "https://claude.ai/artifact/7ziUVZwmVKc1ZfhiRKMLpa", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%208a6%206%200%200%200-12%200c0%207-3%209-3%209h18s-3-2-3-9%22%2F%3E%3Cpath%20d%3D%22M13.7%2021a2%202%200%200%201-3.4%200%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Targets & alerts"}, {"href": "Contacts.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Contacts"}]}, {"name": "Sell", "items": [{"href": "Pipelines.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2211%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%224%22%20width%3D%224%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Pipelines"}, {"href": "SalesTeam.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Sales team"}, {"href": "Payments.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%225%22%20width%3D%2219%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M2.5%2010h19M7%2015h3%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Payments"}, {"href": "Loyalty.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%2218%22%20height%3D%224%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M12%208v13M19%2012v9H5v-9%22%2F%3E%3Cpath%20d%3D%22M12%208c-2-4-6-4-6-1.5S10%208%2012%208zM12%208c2-4%206-4%206-1.5S14%208%2012%208z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Loyalty & referrals"}, {"href": "Promotion.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010v4h4l8%205V5L7%2010z%22%2F%3E%3Cpath%20d%3D%22M19%209a4%204%200%200%201%200%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Promotion library"}]}, {"name": "Market", "items": [{"href": "Email.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22m3%207%209%206%209-6%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Email & messaging"}, {"href": "Notifications.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%208a6%206%200%200%200-12%200c0%207-3%209-3%209h18s-3-2-3-9%22%2F%3E%3Cpath%20d%3D%22M13.7%2021a2%202%200%200%201-3.4%200%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Notifications"}, {"href": "Reviews.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l2.8%205.7%206.2.9-4.5%204.4%201%206.2L12%2017.3%206.5%2020.2l1-6.2L3%209.6l6.2-.9z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Reviews"}, {"href": "PagesSEO.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M7%206.5h.01M10%206.5h.01%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Pages & SEO"}, {"href": "Library2.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204.5A1.5%201.5%200%200%201%205.5%203H11v18H5.5A1.5%201.5%200%200%201%204%2019.5z%22%2F%3E%3Cpath%20d%3D%22M13%203h5.5A1.5%201.5%200%200%201%2020%204.5v15a1.5%201.5%200%200%201-1.5%201.5H13z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Resources"}, {"href": "Quizzes.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M9.5%209a2.5%202.5%200%201%201%203.5%202.3c-.6.3-1%20.9-1%201.6v.6M12%2017h.01%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Quizzes & Surveys"}, {"href": "Forms.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013l2%202%204-4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Forms & submissions"}]}, {"name": "Deliver", "items": [{"href": "Projects.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M8%2012l3%203%205-6%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Projects & tasks"}, {"href": "Tickets.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%208a2%202%200%200%200%202-2h14a2%202%200%200%200%202%202v2a2%202%200%200%200%200%204v2a2%202%200%200%200-2%202H5a2%202%200%200%200-2-2v-2a2%202%200%200%200%200-4z%22%2F%3E%3Cpath%20d%3D%22M9%206v12%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Tickets"}, {"href": "ClientPortal.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M8%2014h4%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2214%22%20r%3D%221.5%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Client portal"}, {"href": "Bookings.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224.5%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209.5h18M8%202.5v4M16%202.5v4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Bookings"}, {"href": "FormRecord.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013l2%202%204-4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Website + AI Briefs"}, {"href": "DemosModule.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%2020h8M12%2016v4M10%208.5l4%201.5-4%201.5z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Prototype demos"}]}, {"name": "Content", "items": [{"href": "Courses.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205z%22%2F%3E%3Cpath%20d%3D%22M6%2011v5c3%202%209%202%2012%200v-5%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Courses"}, {"href": "Community.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v11H9l-5%204z%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Community"}, {"href": "SalesContent.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2019.5V5a2%202%200%200%201%202-2h14v15H6a2%202%200%200%200-2%202zM8%207h8M8%2011h6%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Sales Playbook"}]}, {"name": "Team", "items": [{"href": "MyHR.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013l2%202%204-4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "My HR"}, {"href": "TeamLearn.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205z%22%2F%3E%3Cpath%20d%3D%22M6%2011v5c3%202%209%202%2012%200v-5%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Learn"}]}, {"name": "Admin", "items": [{"href": "TeamAccess.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Team & access"}, {"href": "HRAttendance.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22%2F%3E%3Cpath%20d%3D%22M14%203v5h5M9%2013l2%202%204-4%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "HR"}, {"href": "Performance.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020V10M10%2020V4M16%2020v-7M22%2020H2%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Performance"}, {"href": "TeamLearning.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%209l10-5%2010%205-10%205z%22%2F%3E%3Cpath%20d%3D%22M6%2011v5c3%202%209%202%2012%200v-5%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Team learning"}, {"href": "Corps.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Corps & interns"}, {"href": "Recruit.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M2.5%2020a6.5%206.5%200%200%201%2013%200%22%2F%3E%3Cpath%20d%3D%22M16%204.5a3.5%203.5%200%200%201%200%207M18%2014a6%206%200%200%201%203.5%206%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Recruitment"}, {"href": "Payroll.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%225%22%20width%3D%2219%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M2.5%2010h19M7%2015h3%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Payroll"}, {"href": "Books.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%225%22%20width%3D%2219%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M2.5%2010h19M7%2015h3%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Bank & books"}, {"href": "Audit.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%208l-4%204%204%204M16%208l4%204-4%204M13.5%205l-3%2014%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Audit log"}, {"href": "Scripts.dc.html", "icon": "url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%208l-4%204%204%204M16%208l4%204-4%204M13.5%205l-3%2014%22%2F%3E%3C%2Fsvg%3E) center / 16px 16px no-repeat", "label": "Scripts & tracking"}]}];
+  const ACTIVE = 'Contacts';
+  const ICON = (p) => 'url(data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>') + ') center / 16px 16px no-repeat';
+  const IC = { collapse: ICON('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 10l-2 2 2 2"/>'), expand: ICON('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 10l2 2-2 2"/>'), search: ICON('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'), pin: ICON('<path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3z"/>'), chev: ICON('<path d="M6 9l6 6 6-6"/>') };
+  const ALL = []; NAV.forEach((g, gi) => g.items.forEach((it, ii) => ALL.push({ ...it, id: 'n' + gi + '_' + ii, home: gi === 0 ? 'General' : g.name })));
+  const DEF = { c: false, f: { Team: true, Admin: true }, p: NAV[0].items.map((it, ii) => 'n0_' + ii) };
+  const RV = PR.renderVals;
+  PR.renderVals = function () {
+    const v = RV.call(this);
+    if (!this._sp) { let sv = {}; try { sv = JSON.parse(localStorage.getItem('bfs-sidepanel2') || '{}') || {}; } catch (e) { sv = {}; } const cs = (typeof SP0 !== 'undefined' && SP0) || {}; this._sp = { ...DEF, ...sv, ...cs, q: '' }; }
+    const S = this._sp;
+    const save = () => { try { const { c, f, p } = S; localStorage.setItem('bfs-sidepanel2', JSON.stringify({ c, f, p })); } catch (e) {} };
+    const re = () => this.setState({ spTick: (this.state.spTick || 0) + 1 });
+    const q = (S.q || '').trim().toLowerCase();
+    const item = (it) => { const pinned = S.p.includes(it.id); return { label: it.label, href: it.href, icon: it.icon, cur: it.label === ACTIVE ? 'page' : 'false', pinned: pinned ? 'true' : 'false', pinLabel: (pinned ? 'Unpin ' : 'Pin ') + it.label, pin: (e) => { e.preventDefault(); e.stopPropagation(); S.p = pinned ? S.p.filter((x) => x !== it.id) : S.p.concat(it.id); save(); re(); } }; };
+    const pins = S.p.map((id) => ALL.find((x) => x.id === id)).filter(Boolean).filter((it) => !q || it.label.toLowerCase().includes(q)).map(item);
+    const GN = ['General'].concat(NAV.slice(1).map((g) => g.name));
+    const groups = GN.map((name) => { const its = ALL.filter((it) => it.home === name && !S.p.includes(it.id) && (!q || it.label.toLowerCase().includes(q))); const folded = !!S.f[name] && !q; const act = its.some((it) => it.label === ACTIVE);
+      return { name, show: its.length > 0, open: !folded, expanded: folded ? 'false' : 'true', rot: folded ? '-90deg' : '0deg', hint: folded ? its.length + (act ? ' · you are here' : '') : '', items: its.map(item), toggle: () => { S.f = { ...S.f, [name]: !S.f[name] }; save(); re(); } }; });
+    const matches = ALL.filter((it) => q && it.label.toLowerCase().includes(q));
+    const railItems = []; const order = S.p.map((id) => ALL.find((x) => x.id === id)).filter(Boolean);
+    order.forEach((it) => railItems.push({ ...item(it), isItem: true, divider: false }));
+    GN.forEach((name) => { const its = ALL.filter((it) => it.home === name && !S.p.includes(it.id)); if (its.length) { railItems.push({ divider: true, isItem: false }); its.forEach((it) => railItems.push({ ...item(it), isItem: true, divider: false })); } });
+    const toggle = () => { S.c = !S.c; save(); re(); };
+    return { ...v, spOpen: !S.c, spRail: !!S.c, spW: S.c ? '56px' : '216px', spPins: pins, spHasPins: pins.length > 0, spGroups: groups, spQ: S.q, spOnQ: (e) => { S.q = e.target.value; re(); },
+      spKey: (e) => { if (e.key === 'Enter' && matches[0]) { try { window.location.href = matches[0].href; } catch (er) {} } if (e.key === 'Escape') { S.q = ''; re(); } },
+      spNoMatch: !!q && matches.length === 0, spRailItems: railItems, spToggle: toggle, spIcC: IC.collapse, spIcE: IC.expand, spIcS: IC.search, spIcP: IC.pin, spIcV: IC.chev };
+  };
+})();
+
+</script>
+</body>
+</html>

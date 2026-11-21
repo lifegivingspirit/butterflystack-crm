@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacts module · Butterflystack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#274B3C;--ink:#1C2A26;--lemon:#58B936;--light:#74CC52;--cream:#FBFCF8;--soft:#E6F5DE;--line:#DDE4DB;--mute:#5C6962}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F6F1;color:var(--ink);font:400 14px/1.45 'DM Sans',sans-serif}
+header{background:var(--green);color:var(--cream);padding:18px 20px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{height:26px}
+h1{margin:14px 0 2px;font:800 24px Manrope,sans-serif;letter-spacing:-.02em}
+header p{margin:0;color:#D9E6DE;font-size:13.5px}
+.bar{position:sticky;top:0;z-index:2;background:#F4F6F1;border-bottom:1px solid var(--line);padding:10px 20px}
+.bar .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{flex:1 1 220px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+input:focus{outline:2px solid var(--light);border-color:var(--green)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.seg button{height:32px;padding:0 14px;border:0;border-right:1px solid var(--line);background:#fff;font:600 13px 'DM Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--cream)}
+.count{font-size:12.5px;color:var(--mute)}
+main{padding:16px 20px 40px}
+h2{margin:22px 0 8px;font:800 16px Manrope,sans-serif;display:flex;align-items:center;gap:8px}
+h2 span{font:600 12px 'DM Sans',sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+a.card{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-decoration:none;min-height:56px}
+a.card:hover{border-color:var(--lemon);background:#F6FBF2}
+.ic{flex:none;width:26px;height:36px;border:2px solid var(--green);border-radius:6px}
+.ic.d{width:40px;height:28px;border-radius:4px}
+.t{flex:1;min-width:0;font-size:13px;font-weight:600}
+.pill{flex:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--green)}
+.pill.d{background:#E4EFF6;color:#2C5F7C}
+footer{padding:16px 20px 30px;color:var(--mute);font-size:12.5px}
+@media (max-width:640px){header{padding:14px 16px}main,.bar,footer{padding-left:16px;padding-right:16px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="top"><img src="assets/4734dcab52d698f16a5bc3dbfb8cfcdb.png" alt="Butterflystack"></div><h1>Contacts module</h1><p>People, businesses, contact and business records, invoices, what the client sees, and Settings (custom fields, tags, segments, field categories). Every screen has the collapsible side menu. Read <a href="CONTACTS-MODULE.md" style="color:#74CC52">CONTACTS-MODULE.md</a> first.</p></div></header>
+<div class="bar"><div class="wrap"><input id="q" type="search" placeholder="Find a screen (e.g. invoice, tags, business)" aria-label="Find a screen"><div class="seg" role="group" aria-label="Device"><button data-d="all" aria-pressed="true">All</button><button data-d="Phone" aria-pressed="false">Phone</button><button data-d="Desktop" aria-pressed="false">Desktop</button></div><span class="count" id="count"></span></div></div>
+<main class="wrap" id="list"></main>
+<footer class="wrap">Sample data only. Butterflystack Contacts module prototype.</footer>
+<script>
+var ITEMS = [{"f": "Contacts.dc.html", "t": "Contacts: lead score from 7 sources (activity mix), Portal, Tickets, Courses and Balance due columns, new views (Po", "d": "Desktop", "g": "Lists", "w": 1440}, {"f": "ContactsPortal.dc.html", "t": "Contacts › “Portal active” view: activity mix, portal, tickets, courses and balance due", "d": "Desktop", "g": "Lists", "w": 1440}, {"f": "Businesses.dc.html", "t": "Contacts › Businesses list", "d": "Desktop", "g": "Lists", "w": 1440}, {"f": "ContactScoring.dc.html", "t": "Contacts › Lead scoring & profile rules: 7 engagement sources with caps, points per event, fit rules, Hot/Warm/Col", "d": "Desktop", "g": "Lists", "w": 1440}, {"f": "ContactDetail.dc.html", "t": "Contact record: lead profile (engagement by source + fit), portal status, balance due, portal, ticket, course, invo", "d": "Desktop", "g": "Contact record", "w": 1440}, {"f": "ContactInbox.dc.html", "t": "Contact record › Inbox: Tickets (switch WhatsApp, Email, SMS, Tickets)", "d": "Desktop", "g": "Contact record", "w": 1440}, {"f": "ContactInboxWa.dc.html", "t": "Contact record › Inbox: WhatsApp", "d": "Desktop", "g": "Contact record", "w": 1440}, {"f": "ContactPortal.dc.html", "t": "Contact record › Portal & courses tab: access, what she sees, courses, tickets, portal visits", "d": "Desktop", "g": "Contact record", "w": 1440}, {"f": "ContactInvoices.dc.html", "t": "Contact record › Invoices tab: 6 invoices, who made them (sale, plan, renewal, by hand), locked", "d": "Desktop", "g": "Invoices", "w": 1440}, {"f": "Purchases.dc.html", "t": "Contact › Invoices: new invoice templates (Classic, Bold, Minimal), locked sale invoices, client picks ₦ or $, what", "d": "Desktop", "g": "Invoices", "w": 1440}, {"f": "PurchasesPaid.dc.html", "t": "Contact › Invoices: renewal invoice paid with card + points, Bold template, locked", "d": "Desktop", "g": "Invoices", "w": 1440}, {"f": "PurchasesUSD.dc.html", "t": "Contact › Invoices: client-picks invoice shown in US dollars (Stripe), Minimal template", "d": "Desktop", "g": "Invoices", "w": 1440}, {"f": "ContactClient.dc.html", "t": "Contact record › client portal view: files & links shared to her portal", "d": "Desktop", "g": "What the client sees (contact record › portal view)", "w": 1440}, {"f": "ContactClientOrders.dc.html", "t": "Contact record › orders & requests (skipped brief)", "d": "Desktop", "g": "What the client sees (contact record › portal view)", "w": 1440}, {"f": "ContactClientProjects.dc.html", "t": "Contact record › projects (what the client sees, post an update)", "d": "Desktop", "g": "What the client sees (contact record › portal view)", "w": 1440}, {"f": "ContactClientPoints.dc.html", "t": "Contact record › rewards & points (adjust)", "d": "Desktop", "g": "What the client sees (contact record › portal view)", "w": 1440}, {"f": "Business.dc.html", "t": "Business record with its people", "d": "Desktop", "g": "Business record", "w": 1440}, {"f": "BusinessPortal.dc.html", "t": "Business record › Portal access: the client’s collaborators (contacts, not team)", "d": "Desktop", "g": "Business record", "w": 1440}, {"f": "ContactSettings.dc.html", "t": "Contacts › Settings › Custom fields (a dropdown field with its options)", "d": "Desktop", "g": "Settings", "w": 1440}, {"f": "ContactSettingsList.dc.html", "t": "Contacts › Settings › Custom fields list (filters, no record open)", "d": "Desktop", "g": "Settings", "w": 1440}, {"f": "ContactSettingsTags.dc.html", "t": "Contacts › Settings › Tags (colour, category, modules, automations)", "d": "Desktop", "g": "Settings", "w": 1440}, {"f": "ContactSettingsSegments.dc.html", "t": "Contacts › Settings › Segments (rules that update by themselves)", "d": "Desktop", "g": "Settings", "w": 1440}, {"f": "ContactSettingsCategories.dc.html", "t": "Contacts › Settings › Field categories (fields and tags in each)", "d": "Desktop", "g": "Settings", "w": 1440}];
+var dev = 'all';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function draw(){
+  var q = document.getElementById('q').value.toLowerCase(), out = '', n = 0, groups = [];
+  ITEMS.forEach(function(it){ if (groups.indexOf(it.g) < 0) groups.push(it.g); });
+  groups.forEach(function(g){
+    var list = ITEMS.filter(function(it){ return it.g === g && (dev === 'all' || it.d === dev) && (!q || (it.t + ' ' + it.g + ' ' + it.f).toLowerCase().indexOf(q) >= 0); });
+    if (!list.length) return; n += list.length;
+    out += '<h2>' + esc(g) + ' <span>' + list.length + '</span></h2><div class="grid">' + list.map(function(it){
+      return '<a class="card" href="view.html?s=' + encodeURIComponent(it.f) + '"><span class="ic' + (it.d === 'Desktop' ? ' d' : '') + '" aria-hidden="true"></span><span class="t">' + esc(it.t) + '</span><span class="pill' + (it.d === 'Desktop' ? ' d' : '') + '">' + it.d + '</span></a>';
+    }).join('') + '</div>';
+  });
+  document.getElementById('list').innerHTML = out || '<p>No screens match.</p>';
+  document.getElementById('count').textContent = n + ' of ' + ITEMS.length + ' screens';
+}
+document.getElementById('q').addEventListener('input', draw);
+document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ dev = b.getAttribute('data-d'); document.querySelectorAll('.seg button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); draw(); }); });
+draw();
+</script>
+</body>
+</html>
